@@ -210,6 +210,7 @@ Rotina diária (Vercel Cron, Authorization: Bearer CRON_SECRET): retenção, des
 | Extensão | Onde encaixa |
 | --- | --- |
 | SSO corporativo (OIDC/SAML) | Nova rota em `server/routes/auth.ts`, que cria a sessão com o mesmo `createSession`. O cadastro por convite e o MFA podem ser delegados ao provedor. |
+| Login com a senha do CRM (implementado) | `server/services/crm.ts` confere o e-mail e a senha no próprio CRM (`POST /api/login` com `x-requested-with: crm`, `GET /api/me` e `POST /api/logout`) quando `CRM_URL` está definido. A rota de login usa essa conferência quando a senha local não confere, cria a conta no primeiro acesso (perfil admin → administrador, gestor → líder, demais → colaborador) e mantém bloqueios, desligamentos e MFA da plataforma. |
 | Vídeos e áudios hospedados | Hoje são links `https` externos (`contents.external_url`). Para streaming protegido, um novo tipo de armazenamento com URLs de curta duração por sessão, autorizadas pela mesma política. |
 | CRM e indicadores comerciais | A seção "Resultados comerciais" de `/api/admin/reports/overview` já está reservada. A integração cruza a data de conclusão das trilhas com eventos do CRM, sem presumir causalidade. |
 | Matriz de competências e PDI | `practical_activities.competency` e o feedback do tipo "plano de desenvolvimento" são o ponto de partida. |

@@ -20,6 +20,8 @@ export async function publicRoutes(app: FastifyInstance) {
       defaultMode: b.defaultMode,
       logoUrl: b.logoFileId ? `/api/public/logo?v=${b.logoFileId.slice(0, 8)}` : null,
       logoDarkUrl: b.logoDarkFileId ? `/api/public/logo?variant=dark&v=${b.logoDarkFileId.slice(0, 8)}` : null,
+      // Com CRM_URL, o login aceita o mesmo e-mail e senha do CRM (a tela de login avisa).
+      loginWithCrm: !!config.crmUrl,
     };
   });
 
@@ -61,12 +63,20 @@ export async function publicRoutes(app: FastifyInstance) {
     }
     if (config.serverless && !config.cronSecret) warnings.push("CRON_SECRET não definido (mínimo de 16 caracteres): a rotina diária não roda.");
     if (process.env.BOOTSTRAP_ADMIN_PASSWORD && administrator) warnings.push("O administrador já existe: apague as variáveis BOOTSTRAP_ADMIN_* na Vercel.");
+    // Login pelo CRM: confere se o endereço configurado responde (sem enviar credenciais).
+    let crm: "desligado" | "ok" | "sem resposta" = "desligado";
+    if (config.crmUrl) {
+      crm = await fetch(`${config.crmUrl}/api/setup`, { headers: { accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(5000) })
+        .then((r) => (r.ok ? "ok" : "sem resposta"))
+        .catch(() => "sem resposta" as const);
+      if (crm !== "ok") warnings.push(`O CRM em ${new URL(config.crmUrl).host} não respondeu: o login com a senha do CRM fica indisponível até ele voltar. Confira a variável CRM_URL.`);
+    }
     reply.header("Cache-Control", "no-store");
     if (database !== "ok") reply.status(503);
     return {
       ok: problems.length === 0,
       time: new Date().toISOString(),
-      checks: { database, administrator, storage: storage.kind, environment: config.serverless ? "vercel" : config.env },
+      checks: { database, administrator, storage: storage.kind, environment: config.serverless ? "vercel" : config.env, crm },
       problems,
       warnings,
     };

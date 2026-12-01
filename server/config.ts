@@ -49,6 +49,8 @@ const EnvSchema = z.object({
   CRON_SECRET: z.string().optional(),
   /** Libera a configuração inicial (primeiro administrador) enquanto não houver administrador. */
   SETUP_TOKEN: z.string().optional(),
+  /** Endereço do CRM da Vero: com ele, o login aceita o mesmo e-mail e senha do CRM. */
+  CRM_URL: z.string().optional(),
 });
 
 export interface AppConfig {
@@ -87,6 +89,8 @@ export interface AppConfig {
   serverless: boolean;
   cronSecret: string | null;
   setupToken: string | null;
+  /** Endereço do CRM (sem barra no fim) para conferir o e-mail e a senha; null desliga o login pelo CRM. */
+  crmUrl: string | null;
 }
 
 function devSecret(dataDir: string): string {
@@ -120,6 +124,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     missing.push(serverless ? "DATABASE_URL (conecte o banco Neon ao projeto em Storage)" : "DATABASE_URL (PostgreSQL)");
   }
   if (missing.length) throw new Error(`Faltam variáveis de ambiente obrigatórias: ${missing.join("; ")}.`);
+
+  const crmUrl = parseCrmUrl(e.CRM_URL, production);
 
   const appSecret = e.APP_SECRET || devSecret(dataDir);
   if (appSecret.length < 32) throw new Error("APP_SECRET deve ter pelo menos 32 caracteres.");
@@ -177,5 +183,23 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     serverless,
     cronSecret: e.CRON_SECRET && e.CRON_SECRET.length >= 16 ? e.CRON_SECRET : null,
     setupToken: e.SETUP_TOKEN && e.SETUP_TOKEN.length >= 16 ? e.SETUP_TOKEN : null,
+    crmUrl,
   };
+}
+
+/** Endereço do CRM: aspas e espaços colados por engano são removidos; em produção, só HTTPS (exceto localhost). */
+function parseCrmUrl(raw: string | undefined, production: boolean): string | null {
+  const v = (raw ?? "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  if (!v) return null;
+  let url: URL;
+  try {
+    url = new URL(v);
+  } catch {
+    throw new Error(`CRM_URL inválida: use o endereço completo do CRM (ex.: https://crm.veroconsorciosbr.com.br).`);
+  }
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && (local || !production))) {
+    throw new Error("CRM_URL deve começar com https:// (a senha é conferida no CRM e não pode trafegar sem criptografia).");
+  }
+  return `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
 }

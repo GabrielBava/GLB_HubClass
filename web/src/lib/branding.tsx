@@ -14,6 +14,8 @@ export interface Branding {
   logoUrl: string | null;
   /** Logotipo para fundos escuros (menu lateral e telas de acesso). */
   logoDarkUrl: string | null;
+  /** O login aceita o mesmo e-mail e senha do CRM da Vero. */
+  loginWithCrm?: boolean;
 }
 
 export const FALLBACK_BRANDING: Branding = {

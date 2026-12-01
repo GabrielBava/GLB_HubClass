@@ -68,6 +68,7 @@ Abra **Settings → Environment Variables** e cadastre:
 | `APP_ORIGIN` | `https://seu-dominio.com.br`, só com domínio próprio | Production |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | e-mail corporativo (Google Workspace, Microsoft 365, Resend…) | Production |
 | `CLAMAV_HOST`, `CLAMAV_PORT` | antivírus externo, opcional | Production |
+| `CRM_URL` | endereço do CRM da Vero (ex.: `https://crm.veroconsorciosbr.com.br`), para entrar com o mesmo e-mail e senha do CRM | Production e Preview |
 
 Sem `APP_ORIGIN`, vale o domínio de produção da Vercel (`seu-projeto.vercel.app`).
 
@@ -104,6 +105,30 @@ Há duas formas. Escolha uma.
 3. Abra o link de convite, crie a senha e configure a verificação em duas etapas no aplicativo autenticador. Guarde também os códigos de recuperação.
 4. A tela de configuração inicial se desativa sozinha quando existe um administrador. Se quiser, apague o `SETUP_TOKEN` das variáveis.
 
+### 6.1. Login com o mesmo e-mail e senha do CRM (opcional)
+
+Com a variável `CRM_URL`, a tela de login passa a aceitar o mesmo e-mail e senha do CRM da Vero.
+
+1. Cadastre `CRM_URL` com o endereço do CRM, só com `https://`, sem `/api` no fim, e faça **Redeploy**.
+2. Abra `/api/health`: `"crm": "ok"` indica que o CRM respondeu. A tela de login mostra "Use o mesmo e-mail e senha do CRM da Vero."
+
+Como funciona:
+- **Senha:** fica só no CRM. A plataforma pergunta ao CRM se o e-mail e a senha conferem e fecha na hora a sessão aberta lá. Nada é copiado, e a plataforma não acessa o banco do CRM.
+- **Primeiro login:** quem ainda não tem conta aqui ganha uma, com o perfil equivalente:
+
+  | Perfil no CRM | Perfil aqui |
+  | --- | --- |
+  | Administrador | Administrador |
+  | Gestor | Líder |
+  | Especialista e leitura | Colaborador |
+
+  Se "novos convites aguardam liberação" estiver ligado (Configurações › Primeiro acesso), a conta nova também aguarda.
+- **Contas que já existem aqui:** passam a aceitar a senha do CRM, além da própria. O perfil e a equipe continuam os definidos aqui. Um convite ainda não ativado é ativado no primeiro login com a senha do CRM.
+- **Senha provisória do CRM:** é recusada até ser trocada no CRM.
+- **Contas desligadas aqui:** continuam bloqueadas, mesmo com a senha do CRM certa.
+- **Segurança:** administradores e líderes continuam configurando a verificação em duas etapas. As tentativas erradas contam para o bloqueio temporário como antes.
+- **CRM fora do ar:** quem entra com a senha do CRM vê "Não foi possível confirmar sua senha com o CRM agora". As senhas próprias da plataforma, como a do administrador inicial, continuam funcionando.
+
 ### 7. Primeiros ajustes no painel
 
 1. Em **Segurança e privacidade → Termos de uso**, publique os termos de uso e confidencialidade, com o texto aprovado pelo jurídico.
@@ -115,7 +140,7 @@ Há duas formas. Escolha uma.
 
 ### 8. Domínio próprio (opcional)
 
-1. Em **Settings → Domains**, adicione o domínio, por exemplo `lifeclass.grupolifebrasil.com.br`, e configure o DNS indicado.
+1. Em **Settings → Domains**, adicione o domínio, por exemplo `class.veroconsorciosbr.com.br`, e configure o DNS indicado.
 2. Atualize `APP_ORIGIN` com o novo endereço e faça um novo deploy.
 
 ## Como a plataforma se comporta na Vercel
@@ -202,6 +227,8 @@ Copie a **primeira linha em vermelho** do build e as cerca de 10 linhas ao redor
 | Login mostra "Plataforma ainda não configurada" | Falta `APP_SECRET` ou o banco (a mensagem diz qual). | Cadastre ou conecte o que falta e faça **Redeploy**. |
 | `/api/health` com "tabelas não existem" | O banco foi conectado depois do último deploy. | Faça **Redeploy**. |
 | `/api/health` com "Nenhum administrador" | As variáveis `BOOTSTRAP_ADMIN_*` não estavam cadastradas no deploy. | Cadastre e faça **Redeploy**, ou use `/configuracao-inicial`. |
+| "Não foi possível confirmar sua senha com o CRM agora" | O CRM não respondeu ao endereço de `CRM_URL`. | Abra `/api/health` (campo `crm`), confira o endereço e se o CRM está no ar. |
+| "Sua senha do CRM é provisória" | A conta foi criada no CRM com senha provisória. | Entre no CRM, troque a senha e use a nova aqui. |
 | Login recusado com e-mail e senha certos | A conta foi bloqueada por tentativas (15 min) ou o administrador já existia antes do `BOOTSTRAP_ADMIN_*`. | Aguarde 15 minutos. Se o administrador já existia, use "Esqueceu sua senha?" (precisa de SMTP) ou peça a outro administrador um link de redefinição. |
 | Envio de PDF grande falha | Loja Blob ausente, pública ou não conectada à produção. | Crie a loja como **Private**, conecte ao ambiente Production e faça **Redeploy**. |
 | Erros "Task timed out" / 504 ao enviar apostila | PDF muito longo para os 300 s da função. | Divida o PDF em partes. A rotina diária retoma o que ficou pendente. |

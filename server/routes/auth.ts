@@ -10,6 +10,7 @@ import { badRequest, forbidden, HttpError, notFound, unauthorized } from "../lib
 import { audit, currentUser } from "../lib/http.js";
 import { parse } from "../lib/validate.js";
 import { resetEmail } from "../services/emails.js";
+import { checkCrmLogin, roleFromCrm, type CrmCheck, type CrmUser } from "../services/crm.js";
 import { buildMe } from "../services/me.js";
 import { notifyMany } from "../services/notifications.js";
 import { executeOffboarding, offboardingDue } from "../services/offboarding.js";
@@ -17,6 +18,7 @@ import { sha256 } from "../lib/crypto.js";
 
 const INVALID_LOGIN = "E-mail ou senha inválidos.";
 const LOCKED_LOGIN = "Acesso temporariamente bloqueado por excesso de tentativas. Aguarde alguns minutos ou use “Esqueceu sua senha?”.";
+const CRM_UNAVAILABLE = "Não foi possível confirmar sua senha com o CRM agora. Tente novamente em instantes.";
 
 const emailSchema = z.string().trim().toLowerCase().email("Informe um e-mail válido.").max(254);
 
@@ -55,6 +57,66 @@ export async function authRoutes(app: FastifyInstance) {
     return { status };
   }
 
+  /**
+   * Senha conferida pelo CRM (CRM_URL). Recusas que não são "senha errada" viram mensagens próprias;
+   * a contagem de tentativas da plataforma continua valendo em todos os casos.
+   */
+  async function crmCheck(req: FastifyRequest, email: string, password: string): Promise<CrmCheck | null> {
+    if (!config.crmUrl) return null;
+    const result = await checkCrmLogin(config.crmUrl, email, password);
+    if (!result.ok && result.reason === "unavailable") req.log.warn({ detail: result.detail }, "CRM indisponível para conferir o login");
+    return result;
+  }
+
+  function crmRefusal(result: CrmCheck | null): HttpError | null {
+    if (!result || result.ok || result.reason === "invalid") return null;
+    if (result.reason === "locked") return new HttpError(429, "locked", "O CRM bloqueou novas tentativas para este e-mail. Aguarde alguns minutos e tente novamente.");
+    if (result.reason === "must_change_password") return new HttpError(403, "crm_password_change", "Sua senha do CRM é provisória. Troque-a no CRM e depois entre aqui com a nova senha.");
+    return new HttpError(503, "crm_unavailable", CRM_UNAVAILABLE);
+  }
+
+  /** Primeiro login de quem tem conta no CRM e ainda não na plataforma: cria a conta com o perfil equivalente. */
+  async function provisionFromCrm(req: FastifyRequest, crm: CrmUser) {
+    const onboarding = await settings.get("onboarding");
+    const role = roleFromCrm(crm.crmRole);
+    const status = onboarding.approvalRequired ? "pending_approval" : "active";
+    const [created] = await db
+      .insert(users)
+      .values({ name: crm.name, email: crm.email, role, status, approvalRequired: onboarding.approvalRequired, lastLoginAt: new Date() })
+      .onConflictDoNothing()
+      .returning();
+    if (!created) {
+      // Criada em paralelo por outra requisição: usa a conta existente.
+      const [existing] = await db.select().from(users).where(sql`lower(${users.email}) = ${crm.email}`).limit(1);
+      if (!existing || !SESSION_STATUSES.includes(existing.status)) throw new HttpError(401, "invalid_credentials", INVALID_LOGIN);
+      return existing;
+    }
+    await audit(req, "user.created_from_crm", {
+      actorId: created.id,
+      actorEmail: created.email,
+      targetType: "user",
+      targetId: created.id,
+      metadata: { crmRole: crm.crmRole, role, awaitingApproval: status === "pending_approval" },
+    });
+    if (status === "pending_approval") await notifyPendingApproval(created, "entrou pela primeira vez com o login do CRM");
+    return created;
+  }
+
+  async function notifyPendingApproval(user: typeof users.$inferSelect, what: string) {
+    const admins = await db.select({ id: users.id }).from(users).where(and(eq(users.role, "admin"), eq(users.status, "active")));
+    await notifyMany(
+      app.ctx,
+      admins.map((a) => a.id),
+      {
+        type: "access_pending",
+        title: "Acesso aguardando liberação",
+        body: `${user.name} ${what} e aguarda a sua liberação.`,
+        link: `/admin/usuarios/${user.id}`,
+        dedupeKey: `access-pending:${user.id}`,
+      },
+    );
+  }
+
   app.get("/api/auth/me", { config: { public: true, allowPartial: true } }, async (req) => {
     if (!req.auth) return { authenticated: false };
     return buildMe(app.ctx, req.auth);
@@ -70,16 +132,23 @@ export async function authRoutes(app: FastifyInstance) {
 
       const [user] = await db.select().from(users).where(sql`lower(${users.email}) = ${body.email}`).limit(1);
       if (!user) {
-        await dummyVerify(body.password);
         const key = sha256(body.email);
         const ghost = ghostFailures.get(key) ?? { count: 0, until: 0 };
         if (ghost.until > now) throw new HttpError(429, "locked", LOCKED_LOGIN);
+        // Sem conta na plataforma: com o CRM ligado, o mesmo e-mail e senha do CRM criam a conta no primeiro login.
+        const crm = await crmCheck(req, body.email, body.password);
+        if (crm?.ok) {
+          const created = await provisionFromCrm(req, crm.user);
+          await audit(req, "auth.login", { actorId: created.id, actorEmail: created.email, metadata: { via: "crm" } });
+          return loginResponse(req, reply, created);
+        }
+        if (!crm) await dummyVerify(body.password);
         ghost.count++;
         if (ghost.count >= security.maxFailedLogins) Object.assign(ghost, { count: 0, until: now + security.lockoutMinutes * 60_000 });
         ghostFailures.set(key, ghost);
         if (ghostFailures.size > 10_000) ghostFailures.clear();
-        await audit(req, "auth.login", { outcome: "failure", actorEmail: body.email, metadata: { reason: "unknown_email" } });
-        throw new HttpError(401, "invalid_credentials", INVALID_LOGIN);
+        await audit(req, "auth.login", { outcome: "failure", actorEmail: body.email, metadata: { reason: crm && !crm.ok && crm.reason !== "invalid" ? `crm_${crm.reason}` : "unknown_email" } });
+        throw crmRefusal(crm) ?? new HttpError(401, "invalid_credentials", INVALID_LOGIN);
       }
 
       if (user.lockedUntil && user.lockedUntil.getTime() > now) {
@@ -94,8 +163,13 @@ export async function authRoutes(app: FastifyInstance) {
         user.status = "inactive";
       }
 
-      const valid = user.passwordHash ? await verifyPassword(user.passwordHash, body.password) : await dummyVerify(body.password);
-      const canSignIn = SESSION_STATUSES.includes(user.status);
+      const validLocal = user.passwordHash ? await verifyPassword(user.passwordHash, body.password) : await dummyVerify(body.password);
+      // Senha da plataforma não confere: com o CRM ligado, vale também a senha do CRM (contas desligadas continuam recusadas).
+      const crm = !validLocal && user.status !== "inactive" ? await crmCheck(req, body.email, body.password) : null;
+      const viaCrm = !!crm?.ok;
+      const valid = validLocal || viaCrm;
+      // Convite ainda não ativado: o login pelo CRM ativa a conta (como a ativação pelo link do convite).
+      const canSignIn = SESSION_STATUSES.includes(user.status) || (viaCrm && user.status === "invited");
       if (!valid || !canSignIn) {
         if (canSignIn) {
           const failed = user.failedLoginCount + 1;
@@ -110,14 +184,22 @@ export async function authRoutes(app: FastifyInstance) {
           outcome: "failure",
           actorId: user.id,
           actorEmail: user.email,
-          metadata: { reason: !canSignIn ? `status_${user.status}` : "bad_password" },
+          metadata: { reason: !canSignIn ? `status_${user.status}` : crm && !crm.ok && crm.reason !== "invalid" ? `crm_${crm.reason}` : "bad_password" },
         });
-        throw new HttpError(401, "invalid_credentials", INVALID_LOGIN);
+        throw (canSignIn ? crmRefusal(crm) : null) ?? new HttpError(401, "invalid_credentials", INVALID_LOGIN);
       }
 
-      await db.update(users).set({ failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() }).where(eq(users.id, user.id));
-      await audit(req, "auth.login", { actorId: user.id, actorEmail: user.email });
-      return loginResponse(req, reply, user);
+      let signedIn = user;
+      if (viaCrm && user.status === "invited") {
+        const status = user.approvalRequired ? "pending_approval" : "active";
+        [signedIn] = await db.update(users).set({ status, failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() }).where(eq(users.id, user.id)).returning();
+        await audit(req, "auth.invite.accepted", { actorId: user.id, actorEmail: user.email, metadata: { via: "crm", awaitingApproval: status === "pending_approval" } });
+        if (status === "pending_approval") await notifyPendingApproval(user, "ativou o acesso com o login do CRM");
+      } else {
+        await db.update(users).set({ failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() }).where(eq(users.id, user.id));
+      }
+      await audit(req, "auth.login", { actorId: user.id, actorEmail: user.email, metadata: viaCrm ? { via: "crm" } : undefined });
+      return loginResponse(req, reply, signedIn!);
     },
   );
 
@@ -310,20 +392,7 @@ export async function authRoutes(app: FastifyInstance) {
         .returning();
       await db.insert(passwordHistory).values({ userId: user.id, hash });
       await audit(req, "auth.invite.accepted", { actorId: user.id, actorEmail: user.email, metadata: { awaitingApproval: status === "pending_approval" } });
-      if (status === "pending_approval") {
-        const admins = await db.select({ id: users.id }).from(users).where(and(eq(users.role, "admin"), eq(users.status, "active")));
-        await notifyMany(
-          app.ctx,
-          admins.map((a) => a.id),
-          {
-            type: "access_pending",
-            title: "Acesso aguardando liberação",
-            body: `${user.name} concluiu a ativação do convite e aguarda a sua liberação.`,
-            link: `/admin/usuarios/${user.id}`,
-            dedupeKey: `access-pending:${user.id}`,
-          },
-        );
-      }
+      if (status === "pending_approval") await notifyPendingApproval(user, "concluiu a ativação do convite");
       return loginResponse(req, reply, activated!);
     },
   );
@@ -406,6 +475,7 @@ export async function authRoutes(app: FastifyInstance) {
     const me = currentUser(req);
     const body = parse(z.object({ currentPassword: z.string().min(1).max(200), newPassword: z.string().min(1).max(200) }), req.body);
     const user = await loadUser(me.id);
+    if (!user.passwordHash && config.crmUrl) throw badRequest("Você entra com a senha do CRM. Para trocá-la, use o próprio CRM.");
     if (!user.passwordHash || !(await verifyPassword(user.passwordHash, body.currentPassword))) {
       await audit(req, "auth.password.change", { outcome: "failure" });
       throw badRequest("Senha atual incorreta.");
