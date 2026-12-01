@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { ImageUp, Mail, Trash2 } from "lucide-react";
 import { NOTIFICATION_TYPES, NOTIFICATION_TYPE_LABEL } from "../../../../shared/domain";
-import { FONT_CHOICES, type AllSettings } from "../../../../shared/settings";
+import { DEFAULT_SETTINGS, FONT_CHOICES, type AllSettings } from "../../../../shared/settings";
 import { Brand } from "../../components/Brand";
 import { Alert, Button, Card, CardHeader, Checkbox, ErrorState, Field, Input, PageHeader, PageLoader, Select, Switch, Tabs, Textarea, cx } from "../../components/ui";
 import { api } from "../../lib/api";
-import { brandTones, readableOn } from "../../lib/branding";
+import { brandTones, isVeroPrimary, readableOn } from "../../lib/branding";
 import { useAction, useApi, useDocumentTitle } from "../../lib/hooks";
 import { NumberFields, SaveBar, useSettingsGroup, type SettingsResponse } from "./Security";
 
@@ -83,9 +83,20 @@ function BrandingTab({ data }: { data: SettingsResponse }) {
   if (!value) return null;
   const validHex = (h: string) => /^#[0-9a-fA-F]{6}$/.test(h);
   const colorsOk = validHex(value.colors.primary) && validHex(value.colors.brandSurface) && validHex(value.colors.accent);
-  const onSurface = colorsOk ? contrast(value.colors.primary, value.colors.brandSurface) : 0;
   const onWhite = colorsOk ? contrast(value.colors.primary, "#FFFFFF") : 0;
   const tones = colorsOk ? brandTones(value.colors.primary) : null;
+  // Prévia no tema escuro: com a cor padrão da Vero, o botão principal é névoa com texto azul-noite (manual).
+  const vero = colorsOk && isVeroPrimary(value.colors.primary);
+  const previewBtn = vero ? "#E0E1DD" : (tones?.btn ?? "#E0E1DD");
+  const previewBtnFg = vero ? "#0D1B2A" : readableOn(previewBtn);
+  const previewAccent = vero ? "#A9B8CB" : (tones?.textDark ?? "#A9B8CB");
+  const veroDefaults = DEFAULT_SETTINGS.branding;
+  const isVeroLook =
+    value.colors.primary.toUpperCase() === veroDefaults.colors.primary &&
+    value.colors.brandSurface.toUpperCase() === veroDefaults.colors.brandSurface &&
+    value.colors.accent.toUpperCase() === veroDefaults.colors.accent &&
+    value.fonts.heading === veroDefaults.fonts.heading &&
+    value.fonts.body === veroDefaults.fonts.body;
 
   const { logoFileId: _logo, logoDarkFileId: _logoDark, ...payload } = value;
   void _logo;
@@ -108,9 +119,9 @@ function BrandingTab({ data }: { data: SettingsResponse }) {
           <Field label="Mensagem da tela de login" htmlFor="b-login" className="sm:col-span-2">
             <Input id="b-login" value={value.loginMessage} onChange={(e) => setValue({ ...value, loginMessage: e.target.value })} />
           </Field>
-          <ColorField id="b-primary" label="Cor da marca" hint="Destaques, títulos, gráficos e botões. Os tons de texto e de botão são ajustados para manter o contraste." value={value.colors.primary} onChange={(v) => setValue({ ...value, colors: { ...value.colors, primary: v } })} />
-          <ColorField id="b-accent" label="Cor do degradê" hint="Início do degradê dos indicadores em destaque." value={value.colors.accent} onChange={(v) => setValue({ ...value, colors: { ...value.colors, accent: v } })} />
-          <ColorField id="b-surface" label="Fundo do tema escuro" hint="Preto no padrão do simulador; menu e cartões clareiam a partir dela. Use uma cor bem escura." value={value.colors.brandSurface} onChange={(v) => setValue({ ...value, colors: { ...value.colors, brandSurface: v } })} />
+          <ColorField id="b-primary" label="Cor da marca" hint="Azul-ardósia no padrão da Vero: destaques, links, gráficos e barras de progresso. Com outra cor, os tons de texto e de botão são ajustados para manter o contraste." value={value.colors.primary} onChange={(v) => setValue({ ...value, colors: { ...value.colors, primary: v } })} />
+          <ColorField id="b-accent" label="Cor de apoio" hint="Azul-aço no padrão da Vero: detalhes e elementos secundários." value={value.colors.accent} onChange={(v) => setValue({ ...value, colors: { ...value.colors, accent: v } })} />
+          <ColorField id="b-surface" label="Fundo do tema escuro" hint="Azul-noite no padrão da Vero; menu e cartões partem dela. Use uma cor bem escura." value={value.colors.brandSurface} onChange={(v) => setValue({ ...value, colors: { ...value.colors, brandSurface: v } })} />
           <Field label="Modo padrão" htmlFor="b-mode" hint="Cada pessoa pode trocar no próprio menu.">
             <Select id="b-mode" value={value.defaultMode} onChange={(e) => setValue({ ...value, defaultMode: e.target.value as AllSettings["branding"]["defaultMode"] })} options={[{ value: "light", label: "Claro" }, { value: "dark", label: "Escuro" }, { value: "system", label: "Seguir o sistema" }]} />
           </Field>
@@ -126,36 +137,47 @@ function BrandingTab({ data }: { data: SettingsResponse }) {
             <Alert tone="warning">A cor principal tem pouco contraste com fundos claros ({onWhite.toFixed(1)}:1). Textos sobre ela são ajustados automaticamente, mas ícones e bordas podem ficar pouco visíveis.</Alert>
           </div>
         )}
+        {!isVeroLook && (
+          <div className="mt-4">
+            <Button variant="outline" size="sm" onClick={() => setValue({ ...value, colors: { ...veroDefaults.colors }, fonts: { ...veroDefaults.fonts } })}>
+              Usar as cores e fontes da Vero
+            </Button>
+          </div>
+        )}
         <SaveBar dirty={dirty} loading={save.isPending} onSave={() => save.mutate(payload)} />
       </Card>
 
       <div className="space-y-5">
         <Card className="p-5">
-          <CardHeader flush title="Prévia" description="Cartão, indicador em destaque e botão no tema escuro." />
+          <CardHeader flush title="Prévia" description="Título, indicador, progresso e botão principal no tema escuro." />
           {colorsOk && (
-            <div className="dark mt-4 overflow-hidden rounded-[22px] border border-border p-5 text-fg" style={{ background: `radial-gradient(400px 220px at 0% 0%, ${value.colors.primary}33, transparent 70%), ${value.colors.brandSurface}` }}>
+            <div className="dark mt-4 overflow-hidden rounded-[18px] border border-border p-5 text-fg" style={{ background: `radial-gradient(400px 220px at 50% -20%, rgba(65,90,119,.55), transparent 70%), ${value.colors.brandSurface}` }}>
               <p className="eyebrow">Visão geral</p>
-              <p className="life-title mt-1 text-2xl" style={{ fontFamily: `"${value.fonts.heading}", system-ui` }}>
-                {value.platformName.split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="font-bold" style={{ color: value.colors.primary }}>{value.platformName.split(" ").slice(-1)[0]}</span>
+              <p className="mt-1 text-2xl font-medium tracking-[-0.02em]" style={{ fontFamily: `"${value.fonts.heading}", system-ui` }}>
+                {value.platformName}
               </p>
-              <div className="mt-4 rounded-[18px] p-4" style={{ background: `linear-gradient(135deg, ${value.colors.accent} 0%, ${value.colors.primary} 100%)`, color: readableOn(value.colors.primary) }}>
-                <p className="text-xs">Conclusão</p>
-                <p className="num text-2xl">86%</p>
+              <div className="mt-4 rounded-[14px] border border-border bg-[#1b263b] p-4" style={{ fontFamily: `"${value.fonts.body}", system-ui` }}>
+                <p className="text-xs text-muted">Conclusão</p>
+                <p className="mt-1 text-2xl font-semibold" style={{ fontFamily: `"${value.fonts.heading}", system-ui` }}>
+                  86%
+                </p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track">
+                  <div className="h-full w-[86%] rounded-full" style={{ background: previewAccent }} />
+                </div>
               </div>
-              <button type="button" tabIndex={-1} className="mt-4 rounded-full px-5 py-2 text-sm font-medium text-white" style={{ background: tones!.btn, fontFamily: `"${value.fonts.body}", system-ui` }}>
+              <button type="button" tabIndex={-1} className="mt-4 rounded-full px-5 py-2 text-sm font-semibold" style={{ background: previewBtn, color: previewBtnFg, fontFamily: `"${value.fonts.body}", system-ui` }}>
                 Entrar
               </button>
             </div>
           )}
           {colorsOk && (
-            <p className="mt-2 text-xs text-muted">
-              Texto branco no botão: {contrast(tones!.btn, "#FFFFFF").toFixed(1)}:1 · laranja sobre o fundo escuro: {onSurface.toFixed(1)}:1
+            <p className="mt-2 text-xs font-light text-muted">
+              Texto do botão: {contrast(previewBtn, previewBtnFg).toFixed(1)}:1 · destaque sobre o card escuro: {contrast(previewAccent, "#1B263B").toFixed(1)}:1
             </p>
           )}
         </Card>
         <Card className="p-5">
-          <CardHeader flush title="Logotipo" description="PNG, JPEG ou WebP de até 1 MB, com fundo transparente. Sem envio, vale o logotipo padrão do Grupo Life Brasil." />
+          <CardHeader flush title="Logotipo" description="PNG, JPEG ou WebP de até 1 MB, com fundo transparente. Sem envio, vale o logotipo padrão da Vero Consórcios." />
           <div className="mt-4 space-y-4">
             <LogoSlot
               variant="light"
@@ -187,7 +209,7 @@ function LogoSlot({ variant, label, custom, uploading, onUpload, onReset }: { va
   return (
     <div>
       <p className="mb-1.5 text-sm font-medium">{label}</p>
-      <div className={cx("flex min-h-[76px] items-center justify-center rounded-[14px] border p-4", variant === "dark" ? "dark border-transparent bg-[var(--bg-dark)]" : "light-scope border-border bg-[#f7f5f2]")}>
+      <div className={cx("flex min-h-[76px] items-center justify-center rounded-[14px] border p-4", variant === "dark" ? "dark border-transparent bg-[var(--shell-dark)]" : "light-scope border-border bg-[#ecedea]")}>
         {/* Prévia fixa de cada versão, independente do tema atual. */}
         <Brand variant={variant} />
       </div>

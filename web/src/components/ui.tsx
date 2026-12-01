@@ -22,18 +22,19 @@ export function cx(...parts: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg" | "icon";
 
-// Botões em pílula, como no simulador: o principal em laranja com texto branco, os demais translúcidos com borda.
+// Botões em pílula, como no CRM: o principal em azul-noite no claro e névoa no escuro (uma ação principal
+// por tela); os demais translúcidos com borda de vidro; o de perigo tingido, com o texto na cor de status.
 const variants: Record<Variant, string> = {
-  primary: "bg-btn text-btn-fg hover:bg-btn-hover shadow-soft",
-  secondary: "bg-pill-hover text-fg hover:bg-active",
-  outline: "border border-border bg-pill text-fg hover:bg-pill-hover",
-  ghost: "text-fg hover:bg-pill-hover",
-  danger: "bg-danger-btn text-white hover:brightness-110",
+  primary: "bg-btn text-btn-fg font-semibold hover:bg-btn-hover shadow-soft",
+  secondary: "bg-active text-fg hover:bg-pill-active",
+  outline: "border border-glass-border bg-pill text-fg hover:bg-pill-active",
+  ghost: "text-fg hover:bg-pill",
+  danger: "border border-danger/35 bg-danger/15 text-danger hover:bg-danger/25",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-sm gap-1.5 rounded-full",
-  md: "h-10 px-[18px] text-sm gap-2 rounded-full",
-  lg: "h-12 px-6 text-base gap-2 rounded-full",
+  sm: "h-8 px-3.5 text-[13px] gap-1.5 rounded-full",
+  md: "h-10 px-[18px] text-[13px] gap-2 rounded-full",
+  lg: "h-12 px-6 text-sm gap-2 rounded-full",
   icon: "h-9 w-9 rounded-full",
 };
 
@@ -71,7 +72,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 // ---------------------------------------------------------------- Campos
 const fieldBase =
-  "w-full rounded-[10px] border border-border bg-input px-3 text-sm text-fg placeholder:text-muted transition hover:border-btn-hover focus:border-brand focus:outline-none focus:ring-[3px] focus:ring-[var(--ring)] disabled:opacity-60";
+  "w-full rounded-[8px] border border-border bg-input px-3 text-sm text-fg placeholder:font-light placeholder:text-muted/80 transition hover:border-border-strong focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-[var(--ring)] disabled:bg-pill disabled:text-muted";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input(
   { className, invalid, ...props },
@@ -148,9 +149,9 @@ export function Field({
 }) {
   return (
     <div className={cx("space-y-1.5", className)}>
-      <label htmlFor={htmlFor} className="block text-[13px] text-muted">
+      <label htmlFor={htmlFor} className="block text-[13px] font-medium text-fg">
         {label}
-        {required && <span className="ml-0.5 text-primary" aria-hidden>*</span>}
+        {required && <span className="ml-0.5 text-danger" aria-hidden>*</span>}
       </label>
       {children}
       {error ? (
@@ -158,7 +159,7 @@ export function Field({
           {error}
         </p>
       ) : hint ? (
-        <p className="text-xs text-muted">{hint}</p>
+        <p className="text-xs font-light text-muted">{hint}</p>
       ) : null}
     </div>
   );
@@ -174,7 +175,7 @@ export function Checkbox({ label, description, checked, onChange, disabled }: { 
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[var(--brand)]"
+        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[var(--primary)]"
       />
       <label htmlFor={id} className="text-sm leading-snug">
         <span className="font-medium">{label}</span>
@@ -201,7 +202,7 @@ export function Switch({ checked, onChange, label, description, disabled }: { ch
         onClick={() => onChange(!checked)}
         className={cx("relative h-6 w-11 shrink-0 rounded-full border transition", checked ? "border-transparent bg-brand" : "border-border bg-track", disabled && "opacity-50")}
       >
-        <span className={cx("absolute top-[1px] h-5 w-5 rounded-full bg-white shadow transition", checked ? "left-[21px]" : "left-[1px]")} />
+        <span className={cx("absolute top-[1px] h-5 w-5 rounded-full shadow transition", checked ? "left-[21px] bg-on-brand" : "left-[1px] bg-white dark:bg-muted")} />
       </button>
     </div>
   );
@@ -222,13 +223,13 @@ export function CardHeader({ title, description, action, icon: Icon, flush }: { 
     <div className={cx("flex items-start justify-between gap-3", !flush && "px-5 pt-5")}>
       <div className="flex items-start gap-3 min-w-0">
         {Icon && (
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong text-icon">
+          <span className="icon-tile h-9 w-9 shrink-0 rounded-[10px]">
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden />
           </span>
         )}
         <div className="min-w-0 self-center">
-          <h2 className="font-heading text-[1.05rem] font-semibold leading-tight">{title}</h2>
-          {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
+          <h2 className="font-heading text-[1.05rem] font-semibold leading-tight tracking-[-0.01em]">{title}</h2>
+          {description && <p className="mt-0.5 text-sm font-light text-muted">{description}</p>}
         </div>
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -236,32 +237,13 @@ export function CardHeader({ title, description, action, icon: Icon, flush }: { 
   );
 }
 
-/**
- * Título no Modelo Life: caixa alta e fino, com a última palavra em negrito e laranja
- * (ex.: "PAINEL DO **LÍDER**"). Textos que não são string ficam como estão.
- */
-export function LifeTitle({ text }: { text: ReactNode }) {
-  if (typeof text !== "string") return <>{text}</>;
-  const t = text.trim();
-  const cut = t.lastIndexOf(" ");
-  if (cut < 0) return <span className="acento">{t}</span>;
-  return (
-    <>
-      {t.slice(0, cut)} <span className="acento">{t.slice(cut + 1)}</span>
-    </>
-  );
-}
-
 export function PageHeader({ title, description, actions, eyebrow, children }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; eyebrow?: ReactNode; children?: ReactNode }) {
   return (
     <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-        <h1 className="life-title break-words text-[28px] sm:text-[2.1rem]">
-          <LifeTitle text={title} />
-        </h1>
-        <span className="life-rule mt-3" aria-hidden />
-        {description && <p className="mt-3 max-w-3xl text-sm text-muted sm:text-[0.94rem]">{description}</p>}
+        {eyebrow && <div className="eyebrow mb-1.5">{eyebrow}</div>}
+        <h1 className="display-title break-words text-[1.75rem] sm:text-[2rem]">{title}</h1>
+        {description && <p className="mt-1.5 max-w-3xl text-sm font-light text-muted">{description}</p>}
         {children}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -269,18 +251,15 @@ export function PageHeader({ title, description, actions, eyebrow, children }: {
   );
 }
 
-/** Seção no estilo das vitrines do simulador: rótulo, título laranja em caixa alta e traço fino. */
+/** Seção da página: rótulo opcional e título em Famels/Manrope seminegrito, como os subtítulos do manual. */
 export function Section({ title, description, action, children, className, eyebrow }: { title: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; eyebrow?: ReactNode }) {
   return (
     <section className={cx("space-y-4", className)}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          {eyebrow && <p className="eyebrow mb-1.5">{eyebrow}</p>}
-          <h2 className="life-title text-[1.45rem] text-brand sm:text-[1.6rem]">
-            <LifeTitle text={title} />
-          </h2>
-          <span className="life-rule mt-2.5" aria-hidden />
-          {description && <p className="mt-2.5 text-sm text-muted">{description}</p>}
+          {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
+          <h2 className="font-heading text-[1.15rem] font-semibold leading-tight tracking-[-0.01em]">{title}</h2>
+          {description && <p className="mt-1 text-sm font-light text-muted">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
@@ -291,18 +270,19 @@ export function Section({ title, description, action, children, className, eyebr
 
 // ---------------------------------------------------------------- Indicadores
 type Tone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
+// Etiquetas de status do CRM: fundo tingido a 15% e o texto na cor do status (sempre com texto, nunca só a cor).
 const tones: Record<Tone, string> = {
-  neutral: "bg-pill-hover text-muted border-transparent",
-  primary: "bg-active text-primary border-brand/30",
-  success: "bg-success/10 text-success border-success/25",
-  warning: "bg-warning/10 text-warning border-warning/25",
-  danger: "bg-danger/10 text-danger border-danger/25",
-  info: "bg-info/10 text-info border-info/25",
+  neutral: "bg-pill text-muted border-glass-border",
+  primary: "bg-active text-fg border-transparent",
+  success: "bg-success/15 text-success border-transparent",
+  warning: "bg-warning/15 text-warning border-transparent",
+  danger: "bg-danger/15 text-danger border-transparent",
+  info: "bg-info/15 text-info border-transparent",
 };
 
 export function Badge({ tone = "neutral", children, icon: Icon, className }: { tone?: Tone; children: ReactNode; icon?: LucideIcon; className?: string }) {
   return (
-    <span className={cx("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", tones[tone], className)}>
+    <span className={cx("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] whitespace-nowrap", tones[tone], className)}>
       {Icon && <Icon className="h-3 w-3" aria-hidden />}
       {children}
     </span>
@@ -320,7 +300,7 @@ export function Progress({ value, label, className, size = "md" }: { value: numb
       aria-label={label ?? "Progresso"}
       className={cx("w-full overflow-hidden rounded-full bg-track", size === "sm" ? "h-1.5" : "h-2.5", className)}
     >
-      <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${v}%` }} />
+      <div className="progress-fill h-full rounded-full transition-[width] duration-500" style={{ width: `${v}%` }} />
     </div>
   );
 }
@@ -360,7 +340,7 @@ const iconTone: Record<Tone, string> = {
   info: "text-info",
 };
 
-/** Indicador (KPI) do simulador: bloco interno arredondado; `highlight` usa o degradê laranja da marca. */
+/** Indicador (KPI) como no CRM: número em Famels/Manrope 600, rótulo e apoio leves, ícone em quadrado suave. */
 export function StatCard({
   label,
   value,
@@ -377,18 +357,17 @@ export function StatCard({
   highlight?: boolean;
 }) {
   return (
-    <div
-      className={cx(
-        "flex flex-col gap-1.5 rounded-[22px] border p-[18px] transition hover:-translate-y-0.5 hover:shadow-lift",
-        highlight ? "lc-highlight" : "border-border bg-subtle",
-      )}
-    >
+    <div className={cx("lc-card flex flex-col gap-1.5 p-[18px] transition hover:-translate-y-0.5 hover:shadow-lift", highlight && "lc-highlight")}>
       <div className="flex items-start justify-between gap-2">
-        <p className={cx("text-xs", highlight ? "text-on-brand" : "text-muted")}>{label}</p>
-        {Icon && <Icon className={cx("h-[18px] w-[18px] shrink-0", highlight ? "text-on-brand" : iconTone[tone])} strokeWidth={1.7} aria-hidden />}
+        <p className="min-h-[2.4em] text-xs leading-[1.3] text-muted">{label}</p>
+        {Icon && (
+          <span className={cx("icon-tile h-[30px] w-[30px] shrink-0", iconTone[tone])}>
+            <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden />
+          </span>
+        )}
       </div>
-      <p className="num text-[1.85rem] leading-[1.1] tracking-[-0.02em]">{value}</p>
-      {hint && <p className={cx("text-xs", highlight ? "text-on-brand" : "text-muted")}>{hint}</p>}
+      <p className="num text-[1.75rem] leading-[1.1]">{value}</p>
+      {hint && <p className="text-xs font-light text-muted">{hint}</p>}
     </div>
   );
 }
@@ -397,7 +376,7 @@ export function Avatar({ name, size = 36, className }: { name: string; size?: nu
   return (
     <span
       aria-hidden
-      className={cx("inline-grid shrink-0 place-items-center rounded-full bg-active font-semibold text-primary", className)}
+      className={cx("inline-grid shrink-0 place-items-center rounded-full bg-[var(--avatar)] font-heading font-semibold text-[#e0e1dd]", className)}
       style={{ width: size, height: size, fontSize: size * 0.38 }}
     >
       {initials(name)}
@@ -424,17 +403,17 @@ export function PageLoader({ label }: { label?: string }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cx("animate-pulse rounded-[14px] bg-track", className)} aria-hidden />;
+  return <div className={cx("animate-pulse rounded-[12px] bg-track", className)} aria-hidden />;
 }
 
 export function EmptyState({ icon: Icon = Inbox, title, description, action }: { icon?: LucideIcon; title: string; description?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-[22px] border border-dashed border-border px-6 py-10 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-full border border-border-strong text-icon">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-[18px] border border-dashed border-border px-6 py-10 text-center">
+      <span className="icon-tile h-11 w-11 rounded-[12px]">
         <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
       </span>
       <p className="font-medium">{title}</p>
-      {description && <p className="max-w-md text-sm text-muted">{description}</p>}
+      {description && <p className="max-w-md text-sm font-light text-muted">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
@@ -442,7 +421,7 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action }: {
 
 export function ErrorState({ error, retry }: { error: unknown; retry?: () => void }) {
   return (
-    <div role="alert" className="flex flex-col items-center gap-2 rounded-[22px] border border-danger/30 bg-danger/5 px-6 py-8 text-center">
+    <div role="alert" className="flex flex-col items-center gap-2 rounded-[18px] border border-danger/30 bg-danger/5 px-6 py-8 text-center">
       <AlertTriangle className="h-6 w-6 text-danger" aria-hidden />
       <p className="font-medium">Não foi possível carregar</p>
       <p className="text-sm text-muted">{errorMessage(error)}</p>
@@ -455,10 +434,20 @@ export function ErrorState({ error, retry }: { error: unknown; retry?: () => voi
   );
 }
 
+// Avisos do CRM: bloco interno com filete colorido à esquerda e um leve tom do status no fundo.
+const alertTones: Record<Tone, string> = {
+  neutral: "border-l-border-strong bg-subtle",
+  primary: "border-l-primary bg-subtle",
+  info: "border-l-primary bg-subtle",
+  success: "border-l-success bg-[color-mix(in_srgb,var(--success)_9%,var(--subtle))]",
+  warning: "border-l-warning bg-[color-mix(in_srgb,var(--warning)_9%,var(--subtle))]",
+  danger: "border-l-danger bg-[color-mix(in_srgb,var(--danger)_9%,var(--subtle))]",
+};
+
 export function Alert({ tone = "info", title, children, icon: Icon }: { tone?: Tone; title?: ReactNode; children?: ReactNode; icon?: LucideIcon }) {
   return (
-    <div className={cx("flex gap-3 rounded-[14px] border px-4 py-3 text-sm", tones[tone])} role={tone === "danger" ? "alert" : undefined}>
-      {Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
+    <div className={cx("flex gap-3 rounded-[12px] border border-l-[3px] border-border px-4 py-3 text-sm", alertTones[tone])} role={tone === "danger" ? "alert" : undefined}>
+      {Icon && <Icon className={cx("mt-0.5 h-4 w-4 shrink-0", iconTone[tone])} aria-hidden />}
       <div className="text-fg">
         {title && <p className="font-medium">{title}</p>}
         {children && <div className={cx(title ? "mt-0.5" : "", "text-muted")}>{children}</div>}
@@ -516,14 +505,14 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={cx("lc-card flex max-h-[92vh] w-full flex-col rounded-b-none shadow-float sm:rounded-[22px]", widths[size])}
+        className={cx("flex max-h-[92vh] w-full flex-col rounded-t-[20px] border border-glass-border bg-card shadow-float sm:rounded-[20px]", widths[size])}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border-soft px-[22px] py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border-soft px-[22px] py-[18px]">
           <div>
-            <h2 id={titleId} className="font-heading text-xl font-semibold">
+            <h2 id={titleId} className="font-heading text-[1.05rem] font-semibold tracking-[-0.01em]">
               {title}
             </h2>
-            {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
+            {description && <p className="mt-0.5 text-sm font-light text-muted">{description}</p>}
           </div>
           <button data-close onClick={onClose} className="rounded-full p-1.5 text-muted hover:bg-pill-hover hover:text-fg" aria-label="Fechar">
             <X className="h-5 w-5" />
@@ -601,11 +590,11 @@ export function ConfirmButton({
 }
 
 // ---------------------------------------------------------------- Abas e tabelas
-/** Abas segmentadas em pílula (como "Consórcio | Carta Contemplada" no simulador). */
+/** Abas em pílula, como no CRM: a selecionada fica em destaque suave, com sombra leve. */
 export function Tabs<T extends string>({ tabs, value, onChange, className }: { tabs: { id: T; label: ReactNode; count?: number }[]; value: T; onChange: (v: T) => void; className?: string }) {
   return (
     <div className={cx("max-w-full overflow-x-auto scrollbar-thin", className)}>
-      <div role="tablist" className="relative inline-flex gap-0.5 rounded-full border border-border bg-pill p-[3px]">
+      <div role="tablist" className="relative inline-flex gap-0.5 rounded-full border border-glass-border bg-pill p-1">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -613,12 +602,12 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
             aria-selected={value === t.id}
             onClick={() => onChange(t.id)}
             className={cx(
-              "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm transition",
-              value === t.id ? "bg-brand font-semibold text-on-brand shadow-soft" : "text-muted hover:text-fg",
+              "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] transition",
+              value === t.id ? "bg-pill-active font-medium text-fg shadow-soft" : "text-muted hover:text-fg",
             )}
           >
             {t.label}
-            {t.count !== undefined && <span className={cx("rounded-full px-1.5 text-xs", value === t.id ? "bg-on-brand/15" : "bg-pill-hover")}>{t.count}</span>}
+            {t.count !== undefined && <span className={cx("rounded-full px-1.5 text-xs", value === t.id ? "bg-active" : "bg-pill-hover")}>{t.count}</span>}
           </button>
         ))}
       </div>
@@ -628,12 +617,12 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
 
 export function TableWrap({ children }: { children: ReactNode }) {
   return (
-    <div className="relative overflow-x-auto rounded-[22px] border border-border bg-card shadow-card">
-      <table className="w-full min-w-[640px] text-left text-sm">{children}</table>
+    <div className="relative overflow-x-auto rounded-[18px] border border-border bg-card shadow-card">
+      <table className="w-full min-w-[640px] text-left text-sm [&_tbody_tr:hover]:bg-active [&_tbody_tr:last-child>td]:border-b-0 [&_tbody_tr]:transition-colors">{children}</table>
     </div>
   );
 }
-export const th = "px-4 py-3 text-xs font-medium text-muted bg-pill border-b border-border-soft";
+export const th = "px-4 py-2.5 text-xs font-medium text-muted border-b border-border";
 export const td = "px-4 py-3 border-b border-border-soft align-middle";
 
 export function KeyValue({ items }: { items: [ReactNode, ReactNode][] }) {

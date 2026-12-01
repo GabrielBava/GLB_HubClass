@@ -40,7 +40,7 @@ export function AreasPage() {
                 className="flex h-full flex-col items-start gap-4 p-5"
                 aria-label={`${a.name}: ver trilhas`}
               >
-                <span className="grid h-12 w-12 place-items-center rounded-full border border-border-strong text-icon transition group-hover:border-transparent group-hover:bg-brand group-hover:text-on-brand">
+                <span className="icon-tile h-12 w-12 rounded-[12px] transition group-hover:bg-active group-hover:text-fg">
                   <AreaIcon name={a.icon} className="h-6 w-6" />
                 </span>
                 <h2 className="font-heading text-[1.12rem] font-semibold leading-snug">{a.name}</h2>

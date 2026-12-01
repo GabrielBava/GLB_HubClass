@@ -50,7 +50,7 @@ export function TrackCover({ color, icon, className, children }: { color: string
   return (
     <div
       className={cx("relative overflow-hidden", className)}
-      style={{ background: `linear-gradient(135deg, ${color} 0%, color-mix(in oklab, ${color} 55%, #050807) 100%)` }}
+      style={{ background: `linear-gradient(135deg, ${color} 0%, color-mix(in oklab, ${color} 55%, #0d1b2a) 100%)` }}
     >
       <AreaIcon name={icon} className="absolute -right-4 -bottom-6 h-28 w-28 text-white/15" />
       {children}

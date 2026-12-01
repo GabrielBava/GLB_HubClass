@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/
 import { useEffect, useState } from "react";
 import { api, errorMessage } from "./api";
 import { useToast } from "../components/toast";
+import { useBranding } from "./branding";
 
 /** Consulta GET simples: a chave da consulta é a própria URL. */
 export function useApi<T>(url: string | null, opts: { refetchInterval?: number | false; enabled?: boolean } = {}) {
@@ -50,7 +51,8 @@ export function useDebounced<T>(value: T, ms = 300): T {
   return v;
 }
 
-export function useDocumentTitle(title: string | undefined, platform = "LIFE CLASS") {
+export function useDocumentTitle(title: string | undefined) {
+  const platform = useBranding().branding.platformName;
   useEffect(() => {
     if (title) document.title = `${title} · ${platform}`;
   }, [title, platform]);

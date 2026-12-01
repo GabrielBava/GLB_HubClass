@@ -3,9 +3,10 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, MailCheck } from "lucide-react";
 import { AuthLayout, AuthTitle } from "../../components/AuthLayout";
-import { Button, Field, Input, LifeTitle, PasswordInput, Spinner } from "../../components/ui";
+import { Button, Field, Input, PasswordInput, Spinner } from "../../components/ui";
 import { api, errorMessage } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
+import { useBranding } from "../../lib/branding";
 
 const authField = "h-12";
 
@@ -130,24 +131,22 @@ export function ResetPasswordPage() {
   );
 }
 
-const steps = [
-  "Você receberá um convite no seu e-mail corporativo, enviado pelo administrador do LIFE CLASS. Não há cadastro aberto.",
+const steps = (platform: string) => [
+  `Você receberá um convite no seu e-mail corporativo, enviado pelo administrador do ${platform}. Não há cadastro aberto.`,
   "Abra o link do convite (ele é pessoal, de uso único e tem validade limitada).",
   "Crie uma senha segura seguindo as orientações da tela.",
   "Líderes e administradores configuram a verificação em duas etapas com um aplicativo autenticador.",
   "No primeiro acesso, conheça a plataforma, registre a ciência dos termos de confidencialidade e veja a sua jornada de formação.",
 ];
 
-export function OnboardingStepsAside({ title }: { title: string }) {
+export function OnboardingStepsAside({ title }: { title?: string }) {
+  const { branding } = useBranding();
   return (
     <div className="space-y-6">
-      <h2 className="life-title text-[1.6rem] sm:text-[1.85rem]">
-        <LifeTitle text={title} />
-      </h2>
-      <span className="life-rule" aria-hidden />
-      <p className="text-lg text-muted">Seja bem-vindo(a)! Siga os passos abaixo para ativar seu acesso:</p>
+      <h2 className="display-title text-[1.75rem] sm:text-[2rem]">{title ?? `Como ativar seu acesso ao ${branding.platformName}?`}</h2>
+      <p className="text-base font-light text-muted">Boas-vindas! Siga os passos abaixo para ativar seu acesso:</p>
       <ol className="space-y-4 text-[15px] leading-relaxed text-muted">
-        {steps.map((s, i) => (
+        {steps(branding.platformName).map((s, i) => (
           <li key={i}>
             <span className="font-semibold text-fg">{i + 1}.</span> {s}
           </li>
@@ -159,9 +158,10 @@ export function OnboardingStepsAside({ title }: { title: string }) {
 }
 
 export function FirstAccessManualPage() {
+  const { branding } = useBranding();
   return (
-    <AuthLayout aside={<OnboardingStepsAside title="Como ativar seu acesso ao LIFE CLASS?" />}>
-      <AuthTitle title="Primeiro acesso" subtitle="O acesso ao LIFE CLASS é liberado por convite. Se você ainda não recebeu, fale com seu líder ou com a área de Pessoas." />
+    <AuthLayout aside={<OnboardingStepsAside />}>
+      <AuthTitle title="Primeiro acesso" subtitle={`O acesso ao ${branding.platformName} é liberado por convite. Se você ainda não recebeu, fale com seu líder ou com a área de Pessoas.`} />
       <div className="space-y-3 text-sm text-muted">
         <p>Já recebeu o convite? Abra o link do e-mail para criar sua senha.</p>
         <p>Esqueceu a senha de uma conta já ativa? Use a recuperação de acesso.</p>
@@ -184,7 +184,7 @@ export function AcceptInvitePage() {
     retry: false,
   });
   return (
-    <AuthLayout aside={<OnboardingStepsAside title="Como ativar seu acesso ao LIFE CLASS?" />}>
+    <AuthLayout aside={<OnboardingStepsAside />}>
       <AuthTitle title="Ative sua conta" subtitle="Crie sua senha para começar" />
       {isLoading ? (
         <Spinner />

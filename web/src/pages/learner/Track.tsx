@@ -282,12 +282,12 @@ export function TrackPage() {
         </Link>
         <Card className="p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full border border-border-strong text-muted">
+            <span className="icon-tile h-11 w-11 rounded-[12px] text-muted">
               <Lock className="h-5 w-5" aria-hidden />
             </span>
             <div>
               <Badge>{TRACK_MODE_LABEL[data.track.mode]} · {LEVEL_LABEL[data.track.level]}</Badge>
-              <h1 className="mt-1 font-heading text-2xl font-bold">{data.track.title}</h1>
+              <h1 className="mt-1 display-title text-[1.75rem]">{data.track.title}</h1>
             </div>
           </div>
           <p className="mt-4 text-muted">{data.track.summary}</p>
@@ -320,7 +320,7 @@ export function TrackPage() {
       <Card className="overflow-hidden">
         <TrackCover color={track.coverColor} icon={area.icon} className="px-6 pb-6 pt-8 text-white sm:px-8">
           <p className="text-sm font-medium text-white/80">{area.name}</p>
-          <h1 className="mt-1 max-w-3xl font-heading text-2xl font-bold sm:text-3xl">{track.title}</h1>
+          <h1 className="mt-1 max-w-3xl display-title text-[1.75rem] sm:text-[2rem]">{track.title}</h1>
           {track.summary && <p className="mt-2 max-w-3xl text-white/85">{track.summary}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
             {data.isMandatory && <span className="rounded-full bg-black/30 px-2.5 py-1 text-xs font-semibold">Obrigatória</span>}
@@ -379,7 +379,7 @@ export function TrackPage() {
             return (
               <Card key={m.id} className="overflow-hidden">
                 <button className="flex w-full items-center gap-4 px-5 py-4 text-left" aria-expanded={open} onClick={() => toggle(m.id)}>
-                  <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl font-heading font-bold", m.status === "completed" ? "bg-success/15 text-success" : m.locked ? "bg-subtle text-muted" : "bg-primary/12 text-primary")}>
+                  <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl font-heading font-semibold", m.status === "completed" ? "bg-success/15 text-success" : m.locked ? "bg-subtle text-muted" : "bg-primary/12 text-primary")}>
                     {m.locked ? <Lock className="h-4 w-4" aria-hidden /> : m.code ?? i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -490,7 +490,7 @@ export function ModulePage() {
         <p className="text-sm font-medium" style={{ color: data.track.areaColor }}>
           {data.track.areaName} · Módulo {m.code ?? ""}
         </p>
-        <h1 className="mt-1 font-heading text-2xl font-bold sm:text-3xl">{m.title}</h1>
+        <h1 className="mt-1 display-title text-[1.75rem] sm:text-[2rem]">{m.title}</h1>
         {m.description && <p className="mt-2 max-w-3xl text-muted">{m.description}</p>}
         <div className="mt-3 flex max-w-md items-center gap-3">
           <Progress value={m.percent} label="Progresso no módulo" />
@@ -512,7 +512,7 @@ export function ModulePage() {
             <li key={step.key}>
               <Card>
                 <div className="flex items-start gap-4 px-5 pt-5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border-strong font-heading font-semibold text-primary">{i + 1}</span>
+                  <span className="icon-tile h-10 w-10 shrink-0 rounded-[12px] font-heading font-semibold text-fg">{i + 1}</span>
                   <div>
                     <h2 className="flex items-center gap-2 font-heading text-lg font-semibold">
                       <step.icon className="h-4 w-4 text-primary" aria-hidden /> {step.title}

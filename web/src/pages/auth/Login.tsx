@@ -44,7 +44,7 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <AuthTitle title="Bem-vindo de volta" subtitle={branding.loginMessage} />
+      <AuthTitle title="Entrar" subtitle={branding.loginMessage} />
       {params.get("expirou") && !error && (
         <p className="mb-5 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
           Sua sessão expirou. Entre novamente para continuar.

@@ -35,7 +35,7 @@ export function TocPanel({ outline, pages, current, onGo, readPages }: { outline
           </li>
         ))}
       </ul>
-      <p className="mt-4 px-2 text-xs font-semibold uppercase tracking-wide text-muted">Páginas</p>
+      <p className="mt-4 px-2 text-xs font-medium text-muted">Páginas</p>
       <div className="mt-2 grid grid-cols-6 gap-1 px-1">
         {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
           <button

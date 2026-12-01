@@ -8,7 +8,7 @@ export interface BrandingSettings {
   organizationName: string;
   tagline: string;
   loginMessage: string;
-  /** Logotipo para fundos claros enviado pelo administrador (PNG/JPEG/WebP). Sem ele, usa o padrão do Grupo Life Brasil. */
+  /** Logotipo para fundos claros enviado pelo administrador (PNG/JPEG/WebP). Sem ele, usa o padrão da Vero Consórcios. */
   logoFileId: string | null;
   /** Logotipo para fundos escuros (menu lateral e telas de acesso). */
   logoDarkFileId: string | null;
@@ -106,23 +106,24 @@ export type SettingsKey = keyof AllSettings;
 
 export const DEFAULT_SETTINGS: AllSettings = {
   branding: {
-    platformName: "LIFE CLASS",
-    organizationName: "Grupo Life Brasil",
-    tagline: "Universidade corporativa do Grupo Life Brasil. Aprender, praticar e executar.",
+    platformName: "Vero Class",
+    organizationName: "Vero Consórcios",
+    tagline: "Universidade corporativa da Vero Consórcios. Aprender, praticar e executar.",
     loginMessage: "Acesse seu ambiente de aprendizado e desenvolvimento.",
     logoFileId: null,
     logoDarkFileId: null,
-    // "Modelo Life" do simulador de consórcio: laranja Life, preto ou branco, Klavika/Titillium Web.
+    // Manual de identidade visual da Vero Consórcios (o mesmo do CRM): ardósia como destaque, azul-noite
+    // como fundo escuro e aço nos detalhes; Famels (substituta: Manrope) nos títulos e Poppins no texto.
     colors: {
-      primary: "#F05A00",
-      brandSurface: "#000000",
-      accent: "#F7A23A",
+      primary: "#415A77",
+      brandSurface: "#0D1B2A",
+      accent: "#778DA9",
     },
     fonts: {
-      heading: "Titillium Web",
-      body: "Titillium Web",
+      heading: "Manrope",
+      body: "Poppins",
     },
-    // Como no simulador: segue o tema do sistema de cada pessoa (claro ou escuro), que pode trocar no menu.
+    // Como no CRM: segue o tema do sistema de cada pessoa (claro ou escuro), que pode trocar no menu.
     defaultMode: "system",
   },
   catalog: {
@@ -168,8 +169,8 @@ export const DEFAULT_SETTINGS: AllSettings = {
   },
   onboarding: {
     welcomeMessage:
-      "Bem-vindo ao LIFE CLASS! Este é o seu ambiente de aprendizado e desenvolvimento dentro do Grupo Life Brasil. Aqui você encontrará o conhecimento, as metodologias e as ferramentas para evoluir profissionalmente e transformar aprendizado em resultados.",
-    supportContact: "suporte.lifeclass@exemplo.com.br",
+      "Boas-vindas ao Vero Class! Este é o seu ambiente de aprendizado e desenvolvimento dentro da Vero Consórcios. Aqui você encontrará o conhecimento, as metodologias e as ferramentas para evoluir profissionalmente e transformar aprendizado em resultados.",
+    supportContact: "suporte@exemplo.com.br",
     required: true,
     approvalRequired: false,
   },

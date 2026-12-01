@@ -1,4 +1,4 @@
-# Arquitetura do LIFE CLASS
+# Arquitetura do Vero Class
 
 ## Visão geral
 
@@ -21,7 +21,14 @@ em <canvas>, sem arquivo              Validação de entrada (zod)
 - **Arquivos:** `local` (pasta privada em `data/storage`, nunca servida diretamente) ou `s3` (bucket privado com criptografia SSE, sem URL assinada nem pública).
 - **Documentos:** pdf.js no servidor extrai texto, sumário e contagem de palavras, e as páginas são renderizadas em WebP com @napi-rs/canvas. A conversão de DOCX usa o LibreOffice, quando instalado. O antivírus é o ClamAV, opcional.
 
-- **Identidade visual ("Modelo Life", do simulador de consórcio):** laranja Life `#F05A00`, degradê `#F7A23A → #F05A00` nos indicadores em destaque, tema escuro preto (`#000`, cartões `#111`) e tema claro `#ECE9E5` com cartões brancos; fonte Klavika com Titillium Web como alternativa. Títulos em caixa alta e finos, com a última palavra em negrito e laranja e um traço fino abaixo (`LifeTitle`); cartões com cantos de 22 px, borda sutil e leve degradê; botões, abas e seletor de tema em pílula; ícones em laranja. Texto e links usam tons calculados para 6:1 de contraste (`#B03D00` no claro, `#FF7A2E` no escuro), e o botão principal é `#CC4800` com texto branco. Os tokens ficam em `web/src/index.css`; cores, fontes e os dois logotipos são ajustáveis em Configurações, e os tons acessíveis são recalculados a partir da cor escolhida. Por padrão o tema segue o sistema da pessoa, que pode trocar no topo da tela.
+- **Identidade visual (manual da Vero Consórcios v1.0, o mesmo do CRM):** paleta base azul-noite `#0D1B2A`, azul-marinho `#1B263B`, azul-ardósia `#415A77`, azul-aço `#778DA9` e névoa `#E0E1DD`, com o aço-claro `#A9B8CB` só na interface.
+  - **Temas:** os mesmos nomes de variáveis nos dois. No escuro, fundos em noite e marinho (`#08121D` atrás da moldura, cards `#1B263B`) e texto em névoa. No claro, névoa e branco com texto em azul-noite e o ardósia como destaque.
+  - **Status:** dessaturados (perigo, atenção e sucesso), mais escuros no claro.
+  - **Fontes:** Famels (Manrope como substituta oficial) em títulos e números, com peso 500 e espaçamento negativo. Poppins no texto, com Light 300 nos textos de apoio.
+  - **Estrutura:** moldura de vidro (`.app-frame`) com luz ambiente, menu lateral flutuante, cards com degradê de 160°, botões, abas e seletor de tema em pílula, e ícones em quadrados suaves.
+  - **Botão principal:** névoa com texto azul-noite no escuro e azul-noite com texto branco no claro.
+  - **Configuração:** os tokens ficam em `web/src/index.css`. Cores, fontes e os dois logotipos são ajustáveis em Configurações. Com os padrões da Vero valem os valores do manual; com outra cor, os tons acessíveis são recalculados.
+  - **Tema:** por padrão segue o sistema da pessoa, que pode trocar no topo da tela.
 - **Dicas de função:** botões só com ícone mostram, ao passar o mouse ou ao receber foco pelo teclado, o nome da ação (o mesmo `aria-label` lido por leitores de tela).
 
 O código compartilhado (`shared/`) concentra os rótulos, enums, o cálculo do tempo de leitura e as configurações padrão, para que interface e servidor não divirjam.

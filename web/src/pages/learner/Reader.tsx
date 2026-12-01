@@ -206,7 +206,7 @@ function TextPage({ contentId, page, fontScale, highlights, onSelection }: { con
         if (sel.length > 2) onSelection(sel.slice(0, 2000));
       }}
     >
-      <p className="mb-6 text-xs uppercase tracking-wider text-muted">Página {page} · modo texto</p>
+      <p className="mb-6 text-xs font-medium text-muted">Página {page} · modo texto</p>
       {text ? text.split(/\n{2,}|\n(?=\S)/).filter((p) => p.trim()).map(renderPara) : <p className="text-muted">Esta página não possui texto extraível (ex.: imagem ou digitalização).</p>}
     </article>
   );
@@ -227,7 +227,7 @@ function NonDocument({ data }: { data: ContentResponse }) {
       </Link>
       <Card className="p-6 sm:p-8">
         <p className="text-sm text-muted">{data.track.title}</p>
-        <h1 className="mt-1 font-heading text-2xl font-bold">{data.content.title}</h1>
+        <h1 className="mt-1 display-title text-[1.75rem]">{data.content.title}</h1>
         {data.content.description && <p className="mt-2 text-muted">{data.content.description}</p>}
         {data.content.type === "text" && data.content.bodyText && (
           <div className="mt-6 max-w-[68ch] space-y-4 leading-relaxed">
@@ -411,7 +411,7 @@ export function ReaderPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <Lock className="mx-auto h-10 w-10 text-muted" aria-hidden />
-        <h1 className="mt-4 font-heading text-2xl font-bold">{error.status === 404 ? "Conteúdo não encontrado" : error.code === "locked" ? "Conteúdo bloqueado" : "Acesso negado"}</h1>
+        <h1 className="mt-4 display-title text-[1.75rem]">{error.status === 404 ? "Conteúdo não encontrado" : error.code === "locked" ? "Conteúdo bloqueado" : "Acesso negado"}</h1>
         <p className="mt-2 text-muted">{error.message}</p>
         <div className="mt-6 flex justify-center gap-2">
           <Button variant="outline" onClick={() => navigate(-1)}>Voltar</Button>
@@ -454,7 +454,7 @@ export function ReaderPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <Lock className="mx-auto h-10 w-10 text-muted" aria-hidden />
-        <h1 className="mt-4 font-heading text-2xl font-bold">Acesso interrompido</h1>
+        <h1 className="mt-4 display-title text-[1.75rem]">Acesso interrompido</h1>
         <p className="mt-2 text-muted">{accessLost}</p>
         <Link to="/" className="mt-6 inline-block"><Button variant="outline">Voltar ao início</Button></Link>
       </div>
@@ -535,7 +535,7 @@ export function ReaderPage() {
               <TocPanel outline={v.outline} pages={total} current={page} onGo={go} readPages={readSet} />
               {bookmarks.length > 0 && (
                 <>
-                  <p className="mt-5 px-2 text-xs font-semibold uppercase tracking-wide text-muted">Marcadores</p>
+                  <p className="mt-5 px-2 text-xs font-medium text-muted">Marcadores</p>
                   <div className="mt-1">
                     <BookmarksPanel
                       bookmarks={bookmarks}

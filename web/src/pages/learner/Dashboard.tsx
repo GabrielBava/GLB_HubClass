@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Award, BookOpen, CalendarClock, ClipboardList, Clock, MessageSquareQuote, PlayCircle, Sparkles, Target, Timer } from "lucide-react";
 import { DueBadge, StatusBadge } from "../../components/learning";
-import { Alert, Badge, Button, Card, CardHeader, EmptyState, ErrorState, LifeTitle, PageLoader, Progress, ProgressRing, cx } from "../../components/ui";
+import { Alert, Badge, Button, Card, CardHeader, EmptyState, ErrorState, PageLoader, Progress, ProgressRing, cx } from "../../components/ui";
 import { useAuth } from "../../lib/auth";
 import { LIBRARY_TYPE_LABEL, type LearnerTrackStatus, type LibraryType } from "../../../../shared/domain";
 import { formatDate, formatMinutes, greeting, relativeTime } from "../../lib/format";
@@ -76,11 +76,12 @@ export function DashboardPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="eyebrow mb-2">{[data.user.jobTitle, data.user.department].filter(Boolean).join(" · ") || "Colaborador"}</p>
-        <h1 className="life-title text-[28px] sm:text-[2.1rem]">
-          <LifeTitle text={`${greeting()}, ${firstName}!`} />
+        <h1 className="display-title text-[2rem] tracking-[-0.025em] sm:text-[2.6rem]">
+          {greeting()}, {firstName}!
         </h1>
-        <span className="life-rule mt-3" aria-hidden />
+        <p className="mt-1 text-sm font-light text-muted">
+          {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })} · {[data.user.jobTitle, data.user.department].filter(Boolean).join(" · ") || "Colaborador"}
+        </p>
       </header>
 
       {firstAccessPending && (
@@ -99,11 +100,8 @@ export function DashboardPage() {
               <>
                 <div>
                   <p className="eyebrow">Continuar de onde parei</p>
-                  <h2 className="life-title mt-2 text-[1.6rem] text-brand sm:text-[1.85rem]">
-                    <LifeTitle text={data.continue.title} />
-                  </h2>
-                  <span className="life-rule mt-3" aria-hidden />
-                  <p className="mt-3 text-sm text-muted">
+                  <h2 className="display-title mt-1.5 text-[1.5rem] sm:text-[1.75rem]">{data.continue.title}</h2>
+                  <p className="mt-2 text-sm font-light text-muted">
                     {data.continue.trackTitle} · página {data.continue.lastPage} · {data.continue.percent}% lido
                   </p>
                 </div>
@@ -122,11 +120,8 @@ export function DashboardPage() {
               <>
                 <div>
                   <p className="eyebrow">Próxima atividade recomendada</p>
-                  <h2 className="life-title mt-2 text-[1.6rem] text-brand sm:text-[1.85rem]">
-                    <LifeTitle text={data.next.title} />
-                  </h2>
-                  <span className="life-rule mt-3" aria-hidden />
-                  <p className="mt-3 text-sm text-muted">
+                  <h2 className="display-title mt-1.5 text-[1.5rem] sm:text-[1.75rem]">{data.next.title}</h2>
+                  <p className="mt-2 text-sm font-light text-muted">
                     {nextLabel[data.next.kind]} · {data.next.trackTitle}
                   </p>
                 </div>
@@ -139,11 +134,8 @@ export function DashboardPage() {
             ) : (
               <div>
                 <p className="eyebrow">Seu ambiente de aprendizado</p>
-                <h2 className="life-title mt-2 text-[1.6rem] text-brand sm:text-[1.85rem]">
-                  <LifeTitle text="Explore o catálogo de trilhas" />
-                </h2>
-                <span className="life-rule mt-3" aria-hidden />
-                <p className="mt-3 text-sm text-muted">Quando você iniciar um conteúdo, ele aparecerá aqui para retomar.</p>
+                <h2 className="display-title mt-1.5 text-[1.5rem] sm:text-[1.75rem]">Explore o catálogo de trilhas</h2>
+                <p className="mt-2 text-sm font-light text-muted">Quando você iniciar um conteúdo, ele aparecerá aqui para retomar.</p>
                 <Link to="/trilhas" className="mt-5 inline-block">
                   <Button size="lg" glow icon={BookOpen}>
                     Ver trilhas
@@ -176,7 +168,7 @@ export function DashboardPage() {
       {data.next && data.continue && (
         <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border-strong text-icon">
+            <span className="icon-tile h-10 w-10 shrink-0 rounded-[12px]">
               <Sparkles className="h-5 w-5" strokeWidth={1.7} aria-hidden />
             </span>
             <div>

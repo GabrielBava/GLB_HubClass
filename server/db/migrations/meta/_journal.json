@@ -29,6 +29,13 @@
       "when": 1793044253790,
       "tag": "0003_cor_padrao_area",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796123680928,
+      "tag": "0004_identidade_vero",
+      "breakpoints": true
     }
   ]
 }

@@ -71,7 +71,7 @@ const [terms] = await db
     title: "Termos de uso, confidencialidade e aviso de privacidade",
     isCurrent: true,
     body: [
-      "1. Finalidade. O LIFE CLASS é o ambiente corporativo de capacitação do Grupo Life Brasil. O acesso é pessoal, intransferível e limitado aos conteúdos liberados para você.",
+      "1. Finalidade. O Vero Class é o ambiente corporativo de capacitação da Vero Consórcios. O acesso é pessoal, intransferível e limitado aos conteúdos liberados para você.",
       "2. Confidencialidade. Apostilas, metodologias, vídeos e demais materiais são de propriedade da empresa ou de seus licenciantes e destinam-se exclusivamente ao uso interno. É proibido copiar, fotografar, imprimir, gravar, distribuir ou compartilhar esses conteúdos com terceiros, dentro ou fora da empresa, sem autorização expressa.",
       "3. Rastreabilidade. As páginas exibidas contêm marca d'água com seu nome, identificador interno e data da sessão. Acessos e eventos relevantes (abertura de documentos, tentativas de impressão, downloads autorizados) são registrados para fins de segurança e auditoria.",
       "4. Dados tratados. Tratamos dados de identificação (nome, e-mail, cargo, área e equipe), dados de uso educacional (progresso, tempo ativo de leitura, notas, entregas e feedbacks) e registros de segurança (data, endereço IP e navegador das sessões). As anotações pessoais são privadas e não são compartilhadas com líderes.",
@@ -117,9 +117,9 @@ const team = (name: string) => teamRows.find((t) => t.name.startsWith(name))!.id
 const catalog: { code: string; name: string; icon: string; color: string; description: string; tracks: string[] }[] = [
   {
     code: "A",
-    name: "Institucional — Grupo Life Brasil",
+    name: "Institucional — Vero Consórcios",
     icon: "Landmark",
-    color: "#F05A00",
+    color: "#415A77",
     description: "Cultura, estrutura, processos, ferramentas, conduta e segurança da informação.",
     tracks: [
       "Boas-vindas e onboarding",
@@ -138,7 +138,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "B",
     name: "Planejamento Financeiro",
     icon: "LineChart",
-    color: "#201E1E",
+    color: "#1B263B",
     description: "Da qualificação ao plano financeiro e ao relacionamento de longo prazo.",
     tracks: [
       "Formação de Planejador Financeiro",
@@ -157,7 +157,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "C",
     name: "Consórcios",
     icon: "Building2",
-    color: "#C8203A",
+    color: "#2E3F58",
     description: "Conhecimento técnico e comercial para recomendar consórcios com segurança.",
     tracks: [
       "Formação de Especialista de Consórcios",
@@ -178,7 +178,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "D",
     name: "Seguros e Proteção",
     icon: "ShieldCheck",
-    color: "#B84300",
+    color: "#5B7290",
     description: "Análise de necessidades, produtos de proteção e pós-venda.",
     tracks: [
       "Formação de Especialista de Seguros",
@@ -197,7 +197,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "E",
     name: "Investimentos",
     icon: "TrendingUp",
-    color: "#2B2927",
+    color: "#22304A",
     description: "Mercado financeiro, produtos, suitability e responsabilidade profissional.",
     tracks: [
       "Formação de Assessor de Investimentos",
@@ -215,7 +215,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "F",
     name: "Academia Comercial",
     icon: "Target",
-    color: "#FF5A24",
+    color: "#778DA9",
     description: "Prospecção, discovery, negociação, CRM e fidelização.",
     tracks: [
       "Rampagem Comercial — 7 dias",
@@ -238,7 +238,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "G",
     name: "Liderança e Gestão",
     icon: "Users",
-    color: "#EE3F31",
+    color: "#34495F",
     description: "Gestão de pessoas, indicadores e desenvolvimento de equipes.",
     tracks: [
       "Formação de Líderes",
@@ -254,7 +254,7 @@ const catalog: { code: string; name: string; icon: string; color: string; descri
     code: "H",
     name: "Biblioteca e Desenvolvimento",
     icon: "Library",
-    color: "#6E6964",
+    color: "#4F6886",
     description: "Leituras, artigos, podcasts e materiais de desenvolvimento pessoal e profissional.",
     tracks: [],
   },
@@ -333,7 +333,7 @@ async function addUser(opts: { name: string; email: string; role: "admin" | "lea
   return u!;
 }
 
-const admin = await addUser({ name: "Administração LIFE CLASS", email: "admin.demo@exemplo.com.br", role: "admin", dept: "Gestão e Pessoas" });
+const admin = await addUser({ name: "Administração Vero Class", email: "admin.demo@exemplo.com.br", role: "admin", dept: "Gestão e Pessoas" });
 const leaderCons = await addUser({ name: "Renata Alves (Líder Consórcios)", email: "renata.lider@exemplo.com.br", role: "leader", job: "Líder de Equipe", dept: "Consórcios" });
 const leaderPlan = await addUser({ name: "Marcos Lima (Líder Planejamento)", email: "marcos.lider@exemplo.com.br", role: "leader", job: "Líder de Equipe", dept: "Planejamento Financeiro" });
 const ana = await addUser({ name: "Ana Souza", email: "ana.souza@exemplo.com.br", role: "collaborator", job: "Especialista de Consórcios", dept: "Consórcios", team: "Consórcios" });
@@ -439,12 +439,12 @@ async function addActivity(trackTitle: string, moduleId: string, title: string, 
 
 // Institucional: Boas-vindas (obrigatória para todos)
 const onb = "Boas-vindas e onboarding";
-const mOnb = await addModule(onb, "Conheça o LIFE CLASS e o Grupo", { sort: 0, description: "Primeiros passos na empresa e na plataforma." });
-const cOnb = await addDocument(mOnb.id, BOAS_VINDAS, { sort: 0, objective: "Entender como estudar no LIFE CLASS e as regras de confidencialidade." });
+const mOnb = await addModule(onb, "Conheça o Vero Class e a Vero", { sort: 0, description: "Primeiros passos na empresa e na plataforma." });
+const cOnb = await addDocument(mOnb.id, BOAS_VINDAS, { sort: 0, objective: "Entender como estudar no Vero Class e as regras de confidencialidade." });
 await addAssessment(onb, mOnb.id, "Fixação: primeiros passos", "fixation", [
   {
     type: "true_false",
-    prompt: "Minhas anotações no LIFE CLASS são privadas e não ficam visíveis para o líder.",
+    prompt: "Minhas anotações no Vero Class são privadas e não ficam visíveis para o líder.",
     options: {},
     answerKey: { value: true },
     explanation: "As anotações pessoais são privadas. Dúvidas só ficam visíveis quando você as publica no espaço de comentários.",
@@ -567,13 +567,13 @@ await addActivity(ramp, mRamp.id, "Registre a primeira atividade comercial no CR
 const library = await db
   .insert(libraryItems)
   .values([
-    { title: "A Psicologia Financeira", author: "Morgan Housel", category: "Finanças pessoais", theme: "Comportamento e dinheiro", type: "book", license: "external_only", level: "basico", estimatedMinutes: 360, description: "Indicação de leitura: como emoções e hábitos influenciam decisões financeiras. Consulte a obra em livrarias ou bibliotecas.", coverColor: "#201E1E", sortOrder: 2 },
-    { title: "Rápido e Devagar", author: "Daniel Kahneman", category: "Comportamento", theme: "Tomada de decisão", type: "book", license: "external_only", level: "intermediario", estimatedMinutes: 720, description: "Indicação de leitura sobre os dois sistemas de pensamento e vieses que afetam escolhas — útil para conversas com clientes.", coverColor: "#2B2927", sortOrder: 3 },
-    { title: "Alcançando Excelência em Vendas: SPIN Selling", author: "Neil Rackham", category: "Vendas", theme: "Venda consultiva", type: "book", license: "external_only", level: "intermediario", estimatedMinutes: 420, description: "Indicação de leitura sobre perguntas de Situação, Problema, Implicação e Necessidade de solução.", coverColor: "#B84300", sortOrder: 4 },
-    { title: "O Investidor Inteligente", author: "Benjamin Graham", category: "Investimentos", theme: "Investimento em valor", type: "book", license: "external_only", level: "avancado", estimatedMinutes: 900, description: "Indicação clássica sobre disciplina e margem de segurança em investimentos.", coverColor: "#6E6964", sortOrder: 5 },
-    { title: "Checklist de discovery", author: "Academia Comercial", category: "Vendas", theme: "Discovery", type: "article", license: "own", level: "basico", estimatedMinutes: 8, description: "Material interno (fictício) com perguntas de discovery para a primeira conversa. Disponível para download.", coverColor: "#111111", sortOrder: 0 },
-    { title: "Guia de boas-vindas", author: "Grupo Life Brasil", category: "Institucional", theme: "Integração", type: "publication", license: "own", level: "basico", estimatedMinutes: 10, description: "Publicação interna (fictícia) para os primeiros dias na empresa. Disponível para download.", coverColor: "#111111", sortOrder: 1 },
-    { title: "Podcast: rotina do planejador", author: "Grupo Life Brasil", category: "Desenvolvimento", theme: "Rotina profissional", type: "podcast", license: "own", level: "basico", estimatedMinutes: 25, description: "Episódio interno (fictício) sobre organização da agenda e acompanhamento de clientes.", coverColor: "#C8203A", sortOrder: 6 },
+    { title: "A Psicologia Financeira", author: "Morgan Housel", category: "Finanças pessoais", theme: "Comportamento e dinheiro", type: "book", license: "external_only", level: "basico", estimatedMinutes: 360, description: "Indicação de leitura: como emoções e hábitos influenciam decisões financeiras. Consulte a obra em livrarias ou bibliotecas.", coverColor: "#1B263B", sortOrder: 2 },
+    { title: "Rápido e Devagar", author: "Daniel Kahneman", category: "Comportamento", theme: "Tomada de decisão", type: "book", license: "external_only", level: "intermediario", estimatedMinutes: 720, description: "Indicação de leitura sobre os dois sistemas de pensamento e vieses que afetam escolhas — útil para conversas com clientes.", coverColor: "#22304A", sortOrder: 3 },
+    { title: "Alcançando Excelência em Vendas: SPIN Selling", author: "Neil Rackham", category: "Vendas", theme: "Venda consultiva", type: "book", license: "external_only", level: "intermediario", estimatedMinutes: 420, description: "Indicação de leitura sobre perguntas de Situação, Problema, Implicação e Necessidade de solução.", coverColor: "#5B7290", sortOrder: 4 },
+    { title: "O Investidor Inteligente", author: "Benjamin Graham", category: "Investimentos", theme: "Investimento em valor", type: "book", license: "external_only", level: "avancado", estimatedMinutes: 900, description: "Indicação clássica sobre disciplina e margem de segurança em investimentos.", coverColor: "#4F6886", sortOrder: 5 },
+    { title: "Checklist de discovery", author: "Academia Comercial", category: "Vendas", theme: "Discovery", type: "article", license: "own", level: "basico", estimatedMinutes: 8, description: "Material interno (fictício) com perguntas de discovery para a primeira conversa. Disponível para download.", coverColor: "#0D1B2A", sortOrder: 0 },
+    { title: "Guia de boas-vindas", author: "Vero Consórcios", category: "Institucional", theme: "Integração", type: "publication", license: "own", level: "basico", estimatedMinutes: 10, description: "Publicação interna (fictícia) para os primeiros dias na empresa. Disponível para download.", coverColor: "#1B263B", sortOrder: 1 },
+    { title: "Podcast: rotina do planejador", author: "Vero Consórcios", category: "Desenvolvimento", theme: "Rotina profissional", type: "podcast", license: "own", level: "basico", estimatedMinutes: 25, description: "Episódio interno (fictício) sobre organização da agenda e acompanhamento de clientes.", coverColor: "#415A77", sortOrder: 6 },
   ])
   .returning();
 for (const [title, subtitle, doc] of [
@@ -635,7 +635,7 @@ const file = path.join(config.dataDir, "demo-credentials.txt");
 writeFileSync(
   file,
   [
-    "LIFE CLASS — usuários FICTÍCIOS de demonstração (não versionar, não usar em produção)",
+    "Vero Class — usuários FICTÍCIOS de demonstração (não versionar, não usar em produção)",
     "Administradores e líderes configuram a verificação em duas etapas (MFA) no primeiro login.",
     "",
     ...credentials,

@@ -17,12 +17,12 @@ export interface Branding {
 }
 
 export const FALLBACK_BRANDING: Branding = {
-  platformName: "LIFE CLASS",
-  organizationName: "Grupo Life Brasil",
-  tagline: "Universidade corporativa do Grupo Life Brasil. Aprender, praticar e executar.",
+  platformName: "Vero Class",
+  organizationName: "Vero Consórcios",
+  tagline: "Universidade corporativa da Vero Consórcios. Aprender, praticar e executar.",
   loginMessage: "Acesse seu ambiente de aprendizado e desenvolvimento.",
-  colors: { primary: "#F05A00", brandSurface: "#000000", accent: "#F7A23A" },
-  fonts: { heading: "Titillium Web", body: "Titillium Web" },
+  colors: { primary: "#415A77", brandSurface: "#0D1B2A", accent: "#778DA9" },
+  fonts: { heading: "Manrope", body: "Poppins" },
   defaultMode: "system",
   logoUrl: null,
   logoDarkUrl: null,
@@ -39,15 +39,22 @@ interface BrandingContextValue {
 
 const BrandingContext = createContext<BrandingContextValue | null>(null);
 
-const INK = "#1A0E05";
+const INK = "#0D1B2A";
 const SERIF_FONTS = new Set(["Newsreader", "Fraunces"]);
-/** Laranja Life: com ele, valem exatamente os tons do simulador. */
-const LIFE_ORANGE = "#f05a00";
+/** Cores padrão da Vero (ardósia e azul-noite): com elas, valem exatamente os tons do manual (index.css). */
+const VERO_PRIMARY = "#415a77";
+const VERO_SURFACE = "#0d1b2a";
 /** Pesos de cada fonte no Google Fonts (pedir um peso inexistente faz a folha de estilos falhar). */
 const FONT_AXES: Record<string, string> = {
   "Titillium Web": "ital,wght@0,300;0,400;0,600;0,700;1,300",
   Lato: "wght@300;400;700;900",
+  Poppins: "ital,wght@0,300;0,400;0,500;0,600;0,700;1,400",
+  Manrope: "wght@400;500;600;700",
 };
+
+export function isVeroPrimary(hex: string) {
+  return hex.toLowerCase() === VERO_PRIMARY;
+}
 
 function rgb(hex: string): [number, number, number] | null {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -95,52 +102,89 @@ export function readableOn(hex: string): string {
 }
 
 /**
- * Tons derivados da cor da marca. Com o laranja Life valem exatamente os do simulador;
- * com outra cor, são calculados para manter o contraste.
+ * Tons derivados de uma cor da marca personalizada, calculados para manter o contraste
+ * (texto e links 6:1, botão com texto legível 4,5:1, ícones 3:1). Com a cor padrão da Vero,
+ * a interface usa os valores do manual e esta função serve só para a prévia.
  */
 export function brandTones(brand: string) {
-  const life = brand.toLowerCase() === LIFE_ORANGE;
-  const btn = life ? "#cc4800" : untilContrast(brand, "#000000", ["#ffffff"], 4.5);
+  const vero = isVeroPrimary(brand);
+  const btn = vero ? "#0D1B2A" : untilContrast(brand, "#000000", ["#ffffff"], 4.5);
   return {
-    // Texto e links: 6:1 sobre branco no claro; clareado sobre os cartões pretos no escuro.
-    textLight: life ? "#b03d00" : untilContrast(brand, "#000000", ["#ffffff", "#f7f5f2"], 6),
-    textDark: life ? "#ff7a2e" : untilContrast(brand, "#ffffff", ["#111111", "#181818"], 6),
-    // Botão principal com texto branco (4,5:1) e ícones (3:1, elemento gráfico).
+    textLight: vero ? "#415A77" : untilContrast(brand, "#000000", ["#ffffff", "#f3f4f2"], 6),
+    textDark: vero ? "#A9B8CB" : untilContrast(brand, "#ffffff", ["#1b263b", "#22304a"], 6),
     btn,
-    btnHover: life ? "#b84100" : mix(btn, "#000000", 0.1),
-    iconLight: life ? "#e05200" : untilContrast(brand, "#000000", ["#ffffff"], 3),
-    iconDark: life ? "#ff7a2e" : untilContrast(brand, "#ffffff", ["#111111"], 3),
+    btnHover: vero ? "#1B263B" : mix(btn, "#000000", 0.1),
+    iconLight: vero ? "#415A77" : untilContrast(brand, "#000000", ["#ffffff"], 3),
+    iconDark: vero ? "#A9B8CB" : untilContrast(brand, "#ffffff", ["#1b263b"], 3),
     onBrand: readableOn(brand),
   };
 }
 
+/** Variáveis que a identidade personalizada sobrescreve; com os padrões da Vero, ficam as do index.css. */
+const BRAND_VARS = [
+  "--brand-light",
+  "--brand-dark",
+  "--primary-light",
+  "--primary-dark",
+  "--icon-light",
+  "--icon-dark",
+  "--on-brand-light",
+  "--on-brand-dark",
+  "--btn-light",
+  "--btn-dark",
+  "--btn-hover-light",
+  "--btn-hover-dark",
+  "--btn-fg-light",
+  "--btn-fg-dark",
+] as const;
+const SURFACE_VARS = ["--bg-dark", "--shell-dark", "--sidebar-dark", "--card-dark", "--card-top-dark", "--subtle-dark"] as const;
+
 export function applyBrandingVars(b: Branding, target: HTMLElement = document.documentElement) {
-  const brand = b.colors.primary;
-  const t = brandTones(brand);
   const set = (k: string, v: string) => target.style.setProperty(k, v);
-  set("--brand", brand);
-  set("--accent", b.colors.accent);
-  set("--primary-light", t.textLight);
-  set("--primary-dark", t.textDark);
-  set("--btn", t.btn);
-  set("--btn-hover", t.btnHover);
-  set("--icon-light", t.iconLight);
-  set("--icon-dark", t.iconDark);
-  set("--on-brand", t.onBrand);
-  // Cor institucional: fundo do tema escuro; menu, cartões e campos clareiam a partir dela.
-  // Só cores bem escuras servem de fundo escuro; outras mantêm o preto do simulador.
-  const surface = rgb(b.colors.brandSurface) && luminance(b.colors.brandSurface) <= 0.03 ? b.colors.brandSurface : "#000000";
-  set("--bg-dark", surface);
-  set("--sidebar-dark", mix(surface, "#ffffff", 0.043));
-  set("--card-dark", mix(surface, "#ffffff", 0.067));
-  set("--card-top-dark", mix(surface, "#ffffff", 0.082));
-  set("--subtle-dark", mix(surface, "#ffffff", 0.094));
+  const brand = b.colors.primary;
+  if (isVeroPrimary(brand) || !rgb(brand)) {
+    for (const k of BRAND_VARS) target.style.removeProperty(k);
+  } else {
+    // Cor própria: o mesmo tom de botão nos dois temas, com o texto de maior contraste.
+    const t = brandTones(brand);
+    const btnFg = readableOn(t.btn);
+    set("--brand-light", brand);
+    set("--brand-dark", brand);
+    set("--primary-light", t.textLight);
+    set("--primary-dark", t.textDark);
+    set("--icon-light", t.iconLight);
+    set("--icon-dark", t.iconDark);
+    set("--on-brand-light", t.onBrand);
+    set("--on-brand-dark", t.onBrand);
+    set("--btn-light", t.btn);
+    set("--btn-dark", t.btn);
+    set("--btn-hover-light", t.btnHover);
+    set("--btn-hover-dark", t.btnHover);
+    set("--btn-fg-light", btnFg);
+    set("--btn-fg-dark", btnFg);
+  }
+  set("--accent", rgb(b.colors.accent) ? b.colors.accent : "#778da9");
+  // Fundo do tema escuro: a moldura usa a cor institucional; o fundo externo escurece e os cartões clareiam a partir dela.
+  // Só cores bem escuras servem de fundo escuro; outras mantêm o azul-noite.
+  const surface = b.colors.brandSurface;
+  if (!rgb(surface) || surface.toLowerCase() === VERO_SURFACE || luminance(surface) > 0.03) {
+    for (const k of SURFACE_VARS) target.style.removeProperty(k);
+  } else {
+    set("--bg-dark", mix(surface, "#000000", 0.35));
+    set("--shell-dark", surface);
+    set("--sidebar-dark", mix(surface, "#000000", 0.15));
+    set("--card-dark", mix(surface, "#ffffff", 0.07));
+    set("--card-top-dark", mix(surface, "#ffffff", 0.09));
+    set("--subtle-dark", mix(surface, "#ffffff", 0.11));
+  }
   set("--font-heading", fontStack(b.fonts.heading));
   set("--font-body", fontStack(b.fonts.body));
 }
 
-/** A Titillium Web entra depois da Klavika (fonte comercial da marca), como no simulador. */
+/** A Manrope entra depois da Famels (fonte comercial da marca), como no CRM; a Titillium Web, depois da Klavika. */
 function fontStack(f: string) {
+  if (f === "Manrope") return `"Famels", "Manrope", "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
+  if (f === "Poppins") return `"Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
   if (f === "Titillium Web") return `"Klavika", "Titillium Web", "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
   return `"${f}", ${SERIF_FONTS.has(f) ? `Georgia, "Times New Roman", serif` : `system-ui, -apple-system, "Segoe UI", sans-serif`}`;
 }

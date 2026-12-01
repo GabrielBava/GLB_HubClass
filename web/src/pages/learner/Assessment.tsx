@@ -57,7 +57,7 @@ export function AssessmentPage() {
       </Link>
       <Card className="p-6 sm:p-8">
         <Badge tone="primary" icon={ClipboardCheck}>{ASSESSMENT_KIND_LABEL[a.kind]}</Badge>
-        <h1 className="mt-3 font-heading text-2xl font-bold">{a.title}</h1>
+        <h1 className="mt-3 display-title text-[1.75rem]">{a.title}</h1>
         {a.description && <p className="mt-2 whitespace-pre-line text-muted">{a.description}</p>}
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-[1fr_auto]">
           <KeyValue
@@ -72,7 +72,7 @@ export function AssessmentPage() {
           />
           <div className="flex flex-col items-center gap-2">
             <ProgressRing value={data.bestScore ?? 0} size={96} label="Melhor nota">
-              <span className="font-heading text-lg font-bold">{data.bestScore === null ? "—" : `${data.bestScore}%`}</span>
+              <span className="num text-lg">{data.bestScore === null ? "—" : `${data.bestScore}%`}</span>
             </ProgressRing>
             <span className="text-xs text-muted">Melhor nota</span>
           </div>
@@ -277,15 +277,15 @@ export function AttemptPage() {
         {pending ? (
           <>
             <Clock className="mx-auto h-12 w-12 text-info" aria-hidden />
-            <h1 className="mt-4 font-heading text-2xl font-bold">Respostas enviadas</h1>
+            <h1 className="mt-4 display-title text-[1.75rem]">Respostas enviadas</h1>
             <p className="mt-2 text-muted">Esta avaliação tem questões discursivas ou exige validação do líder. Você será avisado quando a correção for concluída.</p>
           </>
         ) : (
           <>
             <ProgressRing value={attempt.score ?? 0} size={128} stroke={11} label={`Nota: ${attempt.score}%`}>
-              <span className="font-heading text-3xl font-bold">{attempt.score}%</span>
+              <span className="num text-3xl">{attempt.score}%</span>
             </ProgressRing>
-            <h1 className="mt-4 flex items-center justify-center gap-2 font-heading text-2xl font-bold">
+            <h1 className="mt-4 flex items-center justify-center gap-2 display-title text-[1.75rem]">
               {passed ? <CheckCircle2 className="h-6 w-6 text-success" aria-hidden /> : <XCircle className="h-6 w-6 text-danger" aria-hidden />}
               {passed ? "Aprovado!" : "Ainda não foi desta vez"}
             </h1>

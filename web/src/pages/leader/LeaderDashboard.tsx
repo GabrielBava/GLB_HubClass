@@ -254,7 +254,7 @@ export function MemberPage() {
       <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
         <Avatar name={m.name} size={56} />
         <div className="flex-1">
-          <h1 className="font-heading text-2xl font-bold">{m.name}</h1>
+          <h1 className="display-title text-[1.75rem]">{m.name}</h1>
           <p className="text-sm text-muted">{m.jobTitle ?? "—"}{m.team ? ` · ${m.team}` : ""} · {m.code} · última atividade {formatDate(m.lastActivityDate)}</p>
         </div>
         <Button icon={Plus} onClick={() => setAssign(true)} disabled={!tracks.length}>Atribuir trilha</Button>

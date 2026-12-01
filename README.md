@@ -1,8 +1,14 @@
-# LIFE CLASS
+# Vero Class
 
-Universidade corporativa do Grupo Life Brasil: trilhas de formação, apostilas protegidas, exercícios, avaliações, aplicação prática acompanhada pelo líder e indicadores de capacitação.
+Universidade corporativa da Vero Consórcios: trilhas de formação, apostilas protegidas, exercícios, avaliações, aplicação prática acompanhada pelo líder e indicadores de capacitação.
 
-O visual segue o "Modelo Life" do simulador de consórcio do Grupo Life Brasil: preto ou branco com o laranja Life, fonte Klavika (Titillium Web quando a Klavika não está instalada), títulos em caixa alta com a palavra-chave em laranja, cartões de cantos arredondados e botões em pílula. O tema acompanha o sistema de cada pessoa (claro ou escuro), e o contraste segue o WCAG AA.
+O visual segue o manual de identidade visual da Vero Consórcios (v1.0), o mesmo do CRM:
+- **Cores:** os cinco tons de azul (noite, marinho, ardósia, aço e névoa) e as cores de status dessaturadas.
+- **Fontes:** Famels nos títulos e números (Manrope enquanto a licença da Famels não for comprada) e Poppins no texto.
+- **Estrutura:** moldura de vidro com luz ambiente, menu lateral flutuante, cartões com degradê sutil, botões e abas em pílula, e títulos com só a inicial maiúscula.
+- **Logotipo:** Vero Consórcios, com a versão clara no tema escuro e a escura no tema claro.
+
+O tema acompanha o sistema de cada pessoa (claro ou escuro), e o contraste segue o WCAG AA.
 
 Esta é a **Fase 1 (MVP operacional)**: autenticação real, banco de dados relacional, regras de permissão verificadas no servidor e persistência de todo o histórico. Os dados de demonstração são fictícios.
 

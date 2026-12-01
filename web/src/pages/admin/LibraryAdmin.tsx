@@ -54,7 +54,7 @@ const blank: Form = {
   estimatedMinutes: null,
   type: "book",
   license: "own",
-  coverColor: "#201E1E",
+  coverColor: "#1B263B",
   externalUrl: "",
   allowDownload: true,
   areaId: null,
@@ -115,7 +115,7 @@ export function LibraryAdminPage() {
                 <td className={td}>
                   {i.file ? (
                     <p className="flex items-center gap-1.5 text-xs">
-                      <Paperclip className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
+                      <Paperclip className="h-3.5 w-3.5 shrink-0 text-icon" aria-hidden />
                       <span className="min-w-0 max-w-[200px] truncate" title={i.file.name}>{i.file.name}</span>
                       <span className="shrink-0 whitespace-nowrap text-muted">· {fileSize(i.file.size)}</span>
                       {i.allowDownload ? <Badge tone="success">Download</Badge> : <Badge>Sem download</Badge>}
@@ -163,7 +163,7 @@ function Cover({ item, className, preview }: { item: Pick<Item, "coverFileId" | 
   return src ? (
     <img src={src} alt="" className={`${className} shrink-0 rounded-md border border-border object-cover`} />
   ) : (
-    <span className={`${className} grid shrink-0 place-items-center rounded-md border border-border text-white/80`} style={{ background: item.coverColor ?? "#201e1e" }} aria-hidden>
+    <span className={`${className} grid shrink-0 place-items-center rounded-md border border-border text-white/80`} style={{ background: item.coverColor ?? "#1b263b" }} aria-hidden>
       <BookMarked className="h-4 w-4" />
     </span>
   );
@@ -274,7 +274,7 @@ function ItemModal({ initial, item, onClose }: { initial: Form; item: Item | nul
           </div>
           <p className="mt-1 text-xs text-muted">PNG, JPEG ou WebP, até 3 MB. Proporção de livro (3:4).</p>
           <Field label="Cor sem capa" htmlFor="l-color" className="mt-3">
-            <Input id="l-color" type="color" className="h-10 p-1" value={form.coverColor ?? "#201E1E"} onChange={(e) => setForm({ ...form, coverColor: e.target.value })} />
+            <Input id="l-color" type="color" className="h-10 p-1" value={form.coverColor ?? "#1B263B"} onChange={(e) => setForm({ ...form, coverColor: e.target.value })} />
           </Field>
         </div>
 
@@ -300,7 +300,7 @@ function ItemModal({ initial, item, onClose }: { initial: Form; item: Item | nul
           {/* Arquivo para download */}
           <div className="rounded-xl border border-border p-4 sm:col-span-2">
             <p className="flex items-center gap-2 text-sm font-medium">
-              <FileText className="h-4 w-4 text-brand" aria-hidden /> Arquivo para download
+              <FileText className="h-4 w-4 text-icon" aria-hidden /> Arquivo para download
             </p>
             {canHost ? (
               <>

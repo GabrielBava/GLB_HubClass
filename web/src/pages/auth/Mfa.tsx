@@ -2,10 +2,11 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router";
 import { Copy, Download, KeyRound, ShieldCheck, Smartphone } from "lucide-react";
 import { AuthLayout, AuthTitle } from "../../components/AuthLayout";
-import { Button, Checkbox, Field, Input, LifeTitle, Spinner } from "../../components/ui";
+import { Button, Checkbox, Field, Input, Spinner } from "../../components/ui";
 import { api, errorMessage, safeNext } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { useToast } from "../../components/toast";
+import { useBranding } from "../../lib/branding";
 
 function useMfaGuard() {
   const { me, loading } = useAuth();
@@ -85,6 +86,7 @@ export function MfaSetupPage() {
   const { refresh } = useAuth();
   const navigate = useNavigate();
   const toast = useToast();
+  const { branding } = useBranding();
   const [setup, setSetup] = useState<{ qrDataUrl: string; secret: string } | null>(null);
   const [code, setCode] = useState("");
   const [codes, setCodes] = useState<string[] | null>(null);
@@ -112,8 +114,8 @@ export function MfaSetupPage() {
         <div className="mt-3 flex gap-2">
           <Button variant="outline" size="sm" icon={Copy} onClick={() => { void navigator.clipboard?.writeText(text); toast.success("Códigos copiados."); }}>Copiar</Button>
           <Button variant="outline" size="sm" icon={Download} onClick={() => {
-            const url = URL.createObjectURL(new Blob([`Códigos de recuperação — LIFE CLASS\n\n${text}\n`], { type: "text/plain" }));
-            const a = document.createElement("a"); a.href = url; a.download = "codigos-recuperacao-lifeclass.txt"; a.click(); URL.revokeObjectURL(url);
+            const url = URL.createObjectURL(new Blob([`Códigos de recuperação — ${branding.platformName}\n\n${text}\n`], { type: "text/plain" }));
+            const a = document.createElement("a"); a.href = url; a.download = "codigos-de-recuperacao.txt"; a.click(); URL.revokeObjectURL(url);
           }}>Baixar</Button>
         </div>
         <div className="mt-6"><Checkbox checked={saved} onChange={setSaved} label="Guardei os códigos em local seguro" /></div>
@@ -145,9 +147,7 @@ export function MfaSetupPage() {
       aside={
         <div className="space-y-5 text-muted">
           <ShieldCheck className="h-10 w-10 text-primary" aria-hidden />
-          <h2 className="life-title text-[1.6rem]">
-            <LifeTitle text="Ative a verificação em duas etapas" />
-          </h2>
+          <h2 className="display-title text-[1.75rem] text-fg">Ative a verificação em duas etapas</h2>
           <ol className="space-y-3 text-[15px] leading-relaxed">
             <li className="flex gap-3"><Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />1. Instale um aplicativo autenticador (Google Authenticator, Microsoft Authenticator, 1Password ou similar).</li>
             <li className="flex gap-3"><KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />2. Escaneie o QR code ao lado ou digite a chave manualmente.</li>

@@ -30,7 +30,7 @@ const EnvSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_SECURE: bool(false),
-  MAIL_FROM: z.string().default("LIFE CLASS <nao-responda@exemplo.com.br>"),
+  MAIL_FROM: z.string().default("Vero Class <nao-responda@exemplo.com.br>"),
   CLAMAV_HOST: z.string().optional(),
   CLAMAV_PORT: z.coerce.number().int().positive().default(3310),
   SOFFICE_PATH: z.string().default("soffice"),

@@ -9,7 +9,7 @@ Atualizado com o código deste repositório. Três listas, conforme pedido na es
 ## A. Implementados
 
 ### Acesso e segurança
-- Login corporativo com mostrar/ocultar senha, estados de carregamento e erro e layout responsivo. Visual escuro com painel institucional e o logotipo do Grupo Life Brasil.
+- Login corporativo com mostrar/ocultar senha, estados de carregamento e erro e layout responsivo. Cartão centralizado com o logotipo da Vero Consórcios, como no CRM.
 - Cadastro **apenas por convite**: link pessoal, de uso único e com validade, sem cadastro público. Há também o comando `admin:create` para o primeiro administrador, sem senha fixa no código.
 - Senhas com Argon2id e política de senha (mínimo configurável, letras e números, sem nome, e-mail ou datas, sem senhas comuns, sem repetir as 5 últimas).
 - Recuperação de senha com resposta genérica e link de uso único que revoga as sessões. O administrador também pode gerar o link quando não há SMTP.
@@ -87,7 +87,7 @@ Atualizado com o código deste repositório. Três listas, conforme pedido na es
   - desenvolvimento: competências demonstradas, aplicações validadas, dias até concluir e até a primeira execução supervisionada, por cargo e por área;
   - exportações em CSV.
 - Auditoria com filtros e CSV, sessões ativas, política de sessão e senha, versões dos termos, retenção (LGPD) e status do ambiente.
-- **Identidade visual no "Modelo Life" do simulador de consórcio** aplicada como padrão (laranja Life sobre preto ou branco, Klavika/Titillium Web, títulos em caixa alta com a palavra-chave em laranja, cartões arredondados, indicadores em destaque com degradê, botões em pílula, logotipo oficial) e configurável sem alterar código: nome, frase, cores com verificação de contraste, fontes, logotipo para fundo claro e para fundo escuro, e modo claro, escuro ou igual ao sistema (padrão), que cada pessoa pode trocar no topo da tela.
+- **Identidade visual da Vero Consórcios** (manual v1.0, igual ao CRM) aplicada como padrão (paleta de azuis com névoa, Famels/Manrope e Poppins, moldura de vidro, menu lateral flutuante, cartões com degradê sutil, botões em pílula, logotipo oficial) e configurável sem alterar código: nome, frase, cores com verificação de contraste, fontes, logotipo para fundo claro e para fundo escuro, e modo claro, escuro ou igual ao sistema (padrão), que cada pessoa pode trocar no topo da tela.
 - Botões só com ícone mostram o nome da função ao passar o mouse ou com foco pelo teclado.
 
 ### Dados e qualidade

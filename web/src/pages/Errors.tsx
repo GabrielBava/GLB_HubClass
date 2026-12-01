@@ -11,7 +11,7 @@ export function AccessDeniedPage({ message }: { message?: string }) {
       <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-danger/40 text-danger">
         <ShieldAlert className="h-7 w-7" aria-hidden />
       </span>
-      <h1 className="mt-5 font-heading text-2xl font-bold">Acesso negado</h1>
+      <h1 className="mt-5 display-title text-[1.75rem]">Acesso negado</h1>
       <p className="mt-2 text-muted">{message ?? "Você não tem permissão para acessar esta página ou conteúdo. Se acredita que deveria ter acesso, fale com seu líder."}</p>
       <Link to="/" className="mt-6 inline-block">
         <Button variant="outline">Voltar ao início</Button>
@@ -23,10 +23,10 @@ export function AccessDeniedPage({ message }: { message?: string }) {
 export function NotFoundPage() {
   return (
     <div className="mx-auto max-w-lg py-16 text-center">
-      <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-border-strong text-muted">
+      <span className="icon-tile mx-auto h-14 w-14 rounded-[14px] text-muted">
         <Compass className="h-7 w-7" aria-hidden />
       </span>
-      <h1 className="mt-5 font-heading text-2xl font-bold">Página não encontrada</h1>
+      <h1 className="mt-5 display-title text-[1.75rem]">Página não encontrada</h1>
       <p className="mt-2 text-muted">O endereço pode ter mudado ou o conteúdo não está mais disponível.</p>
       <Link to="/" className="mt-6 inline-block">
         <Button variant="outline">Voltar ao início</Button>
@@ -45,7 +45,7 @@ export function AwaitingApprovalPage() {
   const firstName = me?.user.name.split(" ")[0] ?? "";
   return (
     <AuthLayout>
-      <span className="mb-6 grid h-12 w-12 place-items-center rounded-full border border-border-strong text-icon">
+      <span className="icon-tile mb-6 h-12 w-12 rounded-[12px]">
         <Hourglass className="h-6 w-6" aria-hidden />
       </span>
       <AuthTitle title={`Quase lá, ${firstName}!`} subtitle="Seu acesso foi ativado e aguarda a liberação do administrador." />

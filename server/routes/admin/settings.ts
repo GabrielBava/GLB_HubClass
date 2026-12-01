@@ -122,7 +122,8 @@ export async function adminSettingsRoutes(app: FastifyInstance) {
   app.post("/api/admin/settings/test-email", { config: { rateLimit: { max: 3, timeWindow: "1 minute" } } }, async (req) => {
     const admin = requireRole(req, "admin");
     if (!mailer.configured) throw badRequest("SMTP não configurado no servidor (variáveis SMTP_HOST, SMTP_USER...).");
-    await mailer.send({ to: admin.email, subject: "Teste de e-mail — LIFE CLASS", text: "Se você recebeu esta mensagem, o envio de e-mails está funcionando." });
+    const { platformName } = await settings.get("branding");
+    await mailer.send({ to: admin.email, subject: `Teste de e-mail — ${platformName}`, text: "Se você recebeu esta mensagem, o envio de e-mails está funcionando." });
     return { ok: true };
   });
 

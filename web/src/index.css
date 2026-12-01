@@ -3,136 +3,175 @@
 /* O modo escuro é controlado pela classe .dark no <html> (ou em um contêiner). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Fonte da marca (comercial): usada quando a Klavika está instalada no computador.
-   Sem ela, vale a Titillium Web (Google Fonts), de desenho próximo — o mesmo critério do simulador. */
-@font-face { font-family: "Klavika"; src: local("Klavika Light"), local("Klavika-Light"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Klavika"; src: local("Klavika Regular"), local("Klavika-Regular"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Klavika"; src: local("Klavika Medium"), local("Klavika-Medium"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Klavika"; src: local("Klavika Bold"), local("Klavika-Bold"); font-weight: 600 700; font-style: normal; font-display: swap; }
+/* Fonte primária da marca (comercial): usada quando a Famels está instalada no computador.
+   Sem ela, vale a Manrope (Google Fonts), a substituta oficial do manual — o mesmo critério do CRM. */
+@font-face { font-family: "Famels"; src: local("Famels Regular"), local("Famels"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Famels"; src: local("Famels Italic"); font-weight: 400 600; font-style: italic; font-display: swap; }
 
 /*
- * Tokens de design no "Modelo Life" do simulador de consórcio do Grupo Life Brasil:
- * preto ou branco com laranja Life, cartões de cantos bem arredondados, títulos em caixa alta e finos
- * com a palavra-chave em negrito e laranja, botões em pílula.
- * As cores da marca e as fontes são aplicadas em tempo de execução a partir da identidade visual
- * configurada pelo administrador (lib/branding.tsx); as variantes *-light/*-dark vêm de lá.
+ * Tokens de design da Vero Consórcios (manual de identidade visual v1.0, o mesmo do CRM):
+ * cinco tons de azul (noite, marinho, ardósia, aço e névoa) nos dois temas — o que muda é qual cor
+ * ocupa o fundo e qual ocupa o texto. Famels (ou Manrope) em títulos e números; Poppins no texto.
+ * As cores e fontes podem ser trocadas pelo administrador (lib/branding.tsx); com os padrões da Vero,
+ * valem exatamente os valores abaixo. As variantes *-light/*-dark de cada papel vêm de lá.
  *
- * --brand      laranja Life: preenchimentos, gráficos, palavra-chave dos títulos, item selecionado
- * --primary    laranja para texto e links (escurecido no claro, clareado no escuro: contraste de 6:1 ou mais)
- * --btn        laranja do botão principal, com texto branco
- * --icon       laranja dos ícones
- * --on-brand   texto sobre o laranja (contraste acima de 6:1)
+ * --brand      preenchimentos: barras de progresso, anéis, gráficos e interruptores
+ * --primary    destaque em texto e links (ardósia no claro, aço-claro no escuro)
+ * --btn        botão principal: azul-noite no claro, névoa no escuro (uma ação principal por tela)
+ * --icon       ícones em fundo suave
+ * --on-brand   texto sobre o --brand
  */
 :root {
-  --brand: #f05a00;
-  --accent: #f7a23a;
-  --on-brand: #1a0e05;
-  --primary-light: #b03d00;
-  --primary-dark: #ff7a2e;
-  --icon-light: #e05200;
-  --icon-dark: #ff7a2e;
-  --btn: #cc4800;
-  --btn-hover: #b84100;
-  --btn-fg: #ffffff;
-  --grad-brand: linear-gradient(135deg, var(--accent) 0%, var(--brand) 100%);
-  --font-heading: "Klavika", "Titillium Web", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-body: "Klavika", "Titillium Web", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Paleta base (não muda entre temas) */
+  --ink: #0d1b2a; /* azul-noite */
+  --navy: #1b263b; /* azul-marinho */
+  --slate: #415a77; /* azul-ardósia */
+  --steel: #778da9; /* azul-aço */
+  --mist: #e0e1dd; /* névoa */
+  --steel-lt: #a9b8cb; /* aço-claro (só interface digital) */
 
-  /* Fundo do tema escuro (cor institucional configurável) e as camadas derivadas dele. */
-  --bg-dark: #000000;
-  --sidebar-dark: #0b0b0b;
-  --card-dark: #111111;
-  --card-top-dark: #151515;
-  --subtle-dark: #181818;
+  /* Papéis por tema; o administrador pode trocar a cor da marca e o fundo escuro. */
+  --brand-light: #415a77;
+  --brand-dark: #a9b8cb;
+  --primary-light: #415a77;
+  --primary-dark: #a9b8cb;
+  --icon-light: #415a77;
+  --icon-dark: #a9b8cb;
+  --on-brand-light: #ffffff;
+  --on-brand-dark: #0d1b2a;
+  --btn-light: #0d1b2a;
+  --btn-hover-light: #1b263b;
+  --btn-fg-light: #ffffff;
+  --btn-dark: #e0e1dd;
+  --btn-hover-dark: #ecedea;
+  --btn-fg-dark: #0d1b2a;
+  --accent: #778da9;
+  --grad-brand: linear-gradient(160deg, var(--card-top) 0%, var(--card) 55%);
+  --font-heading: "Famels", "Manrope", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* ----- Tema claro: branco com laranja ----- */
+  /* Superfícies do tema escuro (azul-noite no padrão) */
+  --bg-dark: #08121d;
+  --shell-dark: #0d1b2a;
+  --sidebar-dark: #0b1724;
+  --card-dark: #1b263b;
+  --card-top-dark: #1f2b42;
+  --subtle-dark: #22304a;
+
+  /* ----- Tema claro: névoa e branco, texto em azul-noite, ardósia como destaque ----- */
+  --brand: var(--brand-light);
   --primary: var(--primary-light);
-  --primary-fg: #ffffff;
+  --primary-fg: var(--on-brand-light);
+  --on-brand: var(--on-brand-light);
   --icon: var(--icon-light);
-  --bg: #ece9e5;
-  --shell: #f7f5f2;
-  --sidebar: #f2efeb;
+  --btn: var(--btn-light);
+  --btn-hover: var(--btn-hover-light);
+  --btn-fg: var(--btn-fg-light);
+  --bg: #cfd3d6;
+  --shell: #ecedea;
+  --sidebar: #e4e6e2;
   --card: #ffffff;
   --card-top: #ffffff;
-  --subtle: #f7f5f2;
-  --input: #f7f5f2;
-  --fg: #201e1e;
-  --muted: #67615c;
-  --faint: #9c958f;
-  --border: rgba(32, 30, 30, 0.12);
-  --border-soft: rgba(32, 30, 30, 0.07);
-  --border-strong: rgba(32, 30, 30, 0.45);
-  --active: rgba(240, 90, 0, 0.09);
-  --pill: rgba(32, 30, 30, 0.04);
-  --pill-hover: rgba(32, 30, 30, 0.07);
-  --track: rgba(32, 30, 30, 0.08);
-  --success: #1f7a4d;
-  --warning: #a35f00;
-  --danger: #b83232;
-  --danger-btn: #b83232;
-  --info: #1f63c0;
-  --ring: rgba(240, 90, 0, 0.3);
-  --glow-1: rgba(240, 90, 0, 0.1);
-  --glow-2: rgba(200, 32, 58, 0.06);
-  --veil: rgba(32, 30, 30, 0.4);
-  --shadow-sm: 0 1px 2px rgba(32, 30, 30, 0.08);
-  --shadow-md: 0 1px 2px rgba(32, 30, 30, 0.05), 0 10px 24px -10px rgba(32, 30, 30, 0.18);
-  --shadow-lg: 0 2px 4px rgba(32, 30, 30, 0.06), 0 22px 44px -14px rgba(32, 30, 30, 0.26);
-  --shadow-float: 0 30px 60px -20px rgba(32, 30, 30, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.9);
-  /* Séries dos gráficos (paleta do simulador, validada para daltonismo e contraste em cada modo):
-     laranja Life para o foco e azul para a comparação. */
-  --chart-1: #e85500;
-  --chart-2: #1f63c0;
-  --chart-grid: rgba(32, 30, 30, 0.08);
+  --subtle: #f3f4f2;
+  --input: #f3f4f2;
+  --fg: #0d1b2a;
+  --muted: #415a77;
+  --faint: #778da9;
+  --border: rgba(65, 90, 119, 0.14);
+  --border-soft: rgba(65, 90, 119, 0.1);
+  --border-strong: rgba(65, 90, 119, 0.4);
+  --active: rgba(65, 90, 119, 0.12);
+  --pill: rgba(13, 27, 42, 0.04);
+  --pill-hover: rgba(13, 27, 42, 0.07);
+  --pill-active: rgba(255, 255, 255, 0.95);
+  --track: rgba(13, 27, 42, 0.08);
+  --avatar: #1b263b;
+  --glass-shell: rgba(236, 237, 234, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  /* Status dessaturados (mais escuros no claro para manter o contraste sobre o branco). */
+  --success: #2f7d55;
+  --warning: #a86f12;
+  --danger: #b84545;
+  --danger-btn: #b84545;
+  --info: #415a77;
+  --ring: rgba(65, 90, 119, 0.28);
+  --glow-1: rgba(119, 141, 169, 0.55);
+  --glow-2: rgba(65, 90, 119, 0.25);
+  --veil: rgba(8, 18, 29, 0.55);
+  --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.08);
+  --shadow-md: 0 1px 2px rgba(13, 27, 42, 0.05), 0 10px 24px -10px rgba(13, 27, 42, 0.2);
+  --shadow-lg: 0 2px 4px rgba(13, 27, 42, 0.06), 0 22px 44px -14px rgba(13, 27, 42, 0.3);
+  --shadow-float: 0 30px 60px -20px rgba(13, 27, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.9);
+  /* Escala de gráficos do manual (série 1 → 5). */
+  --chart-1: #0d1b2a;
+  --chart-2: #415a77;
+  --chart-3: #778da9;
+  --chart-4: #a9b8cb;
+  --chart-5: #d3d9e0;
+  --chart-grid: rgba(13, 27, 42, 0.08);
   color-scheme: light;
 }
 
-/* ----- Tema escuro: preto com laranja ----- */
+/* ----- Tema escuro (padrão da marca): fundos em azul-noite e marinho, texto em névoa ----- */
 .dark {
+  --brand: var(--brand-dark);
   --primary: var(--primary-dark);
-  --primary-fg: var(--on-brand);
+  --primary-fg: var(--on-brand-dark);
+  --on-brand: var(--on-brand-dark);
   --icon: var(--icon-dark);
+  --btn: var(--btn-dark);
+  --btn-hover: var(--btn-hover-dark);
+  --btn-fg: var(--btn-fg-dark);
   --bg: var(--bg-dark);
-  --shell: var(--bg-dark);
+  --shell: var(--shell-dark);
   --sidebar: var(--sidebar-dark);
   --card: var(--card-dark);
   --card-top: var(--card-top-dark);
   --subtle: var(--subtle-dark);
   --input: var(--subtle-dark);
-  --fg: #f7f5f2;
-  --muted: #a39e99;
-  --faint: #6e6964;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-soft: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.55);
-  --active: rgba(240, 90, 0, 0.14);
-  --pill: rgba(255, 255, 255, 0.04);
-  --pill-hover: rgba(255, 255, 255, 0.1);
-  --track: rgba(255, 255, 255, 0.08);
-  --success: #5cc98a;
-  --warning: #f2b33d;
-  --danger: #ff6b6b;
-  --info: #6fa3ee;
-  --ring: rgba(240, 90, 0, 0.38);
-  --glow-1: rgba(240, 90, 0, 0.14);
-  --glow-2: rgba(200, 32, 58, 0.1);
-  --veil: rgba(0, 0, 0, 0.76);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
-  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.65);
-  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 8px rgba(0, 0, 0, 0.4), 0 24px 48px -12px rgba(0, 0, 0, 0.75);
-  --shadow-float: 0 30px 60px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --chart-1: #f05a00;
-  --chart-2: #3a86e8;
-  --chart-grid: rgba(255, 255, 255, 0.08);
+  --fg: #e0e1dd;
+  /* Aço ajustado para AA em textos longos sobre os cards (recomendação do manual). */
+  --muted: #8296b1;
+  --faint: #415a77;
+  --border: rgba(119, 141, 169, 0.16);
+  --border-soft: rgba(119, 141, 169, 0.1);
+  --border-strong: rgba(119, 141, 169, 0.45);
+  --active: rgba(119, 141, 169, 0.16);
+  --pill: rgba(224, 225, 221, 0.04);
+  --pill-hover: rgba(224, 225, 221, 0.07);
+  --pill-active: rgba(224, 225, 221, 0.1);
+  --track: rgba(224, 225, 221, 0.08);
+  --avatar: #415a77;
+  --glass-shell: rgba(13, 27, 42, 0.62);
+  --glass-border: rgba(224, 225, 221, 0.08);
+  --success: #8cc5a2;
+  --warning: #e3be76;
+  --danger: #e38a8a;
+  --danger-btn: #e38a8a;
+  --info: #a9b8cb;
+  --ring: rgba(169, 184, 203, 0.3);
+  --glow-1: rgba(65, 90, 119, 0.55);
+  --glow-2: rgba(119, 141, 169, 0.22);
+  --veil: rgba(8, 18, 29, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: inset 0 1px 0 rgba(224, 225, 221, 0.05), 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: inset 0 1px 0 rgba(224, 225, 221, 0.07), 0 4px 8px rgba(0, 0, 0, 0.3), 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(224, 225, 221, 0.06);
+  --chart-1: #e0e1dd;
+  --chart-2: #a9b8cb;
+  --chart-3: #778da9;
+  --chart-4: #415a77;
+  --chart-5: #2e3f58;
+  --chart-grid: rgba(224, 225, 221, 0.08);
   color-scheme: dark;
 }
 
 /* Área sempre clara dentro do tema escuro (ex.: prévia do logotipo para fundo claro). */
 .light-scope {
   --primary: var(--primary-light);
-  --fg: #201e1e;
-  --muted: #67615c;
-  --border: rgba(32, 30, 30, 0.12);
+  --fg: #0d1b2a;
+  --muted: #415a77;
+  --border: rgba(65, 90, 119, 0.14);
 }
 
 @theme inline {
@@ -151,6 +190,8 @@
   --color-active: var(--active);
   --color-pill: var(--pill);
   --color-pill-hover: var(--pill-hover);
+  --color-pill-active: var(--pill-active);
+  --color-glass-border: var(--glass-border);
   --color-track: var(--track);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
@@ -168,10 +209,10 @@
   --color-info: var(--info);
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
-  --radius-card: 22px;
-  --radius-panel: 24px;
-  --radius-field: 10px;
-  --radius-box: 14px;
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  --radius-field: 8px;
+  --radius-box: 12px;
   --shadow-card: var(--shadow-md);
   --shadow-lift: var(--shadow-lg);
   --shadow-float: var(--shadow-float);
@@ -184,11 +225,11 @@ body,
   min-height: 100%;
 }
 
-/* Fundo com a luz ambiente do simulador: laranja no alto e carmim (do coração do logotipo) embaixo. */
+/* Luz ambiente atrás da moldura: ardósia no centro-alto e aço no canto inferior (no claro, os papéis se invertem). */
 body {
   background:
-    radial-gradient(ellipse 60% 55% at 58% 8%, var(--glow-1) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 6% 100%, var(--glow-2) 0%, transparent 70%),
+    radial-gradient(1100px 620px at 50% -12%, var(--glow-1), transparent 62%),
+    radial-gradient(820px 560px at 100% 105%, var(--glow-2), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   color: var(--fg);
@@ -198,9 +239,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Famels (ou Manrope) para tudo que é número ou título; Poppins para leitura e ação. */
 h1,
 h2,
 h3,
+h4,
 .font-heading {
   font-family: var(--font-heading);
   letter-spacing: -0.01em;
@@ -210,6 +253,7 @@ h3,
 .num {
   font-family: var(--font-heading);
   font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -224,62 +268,86 @@ h3,
 }
 
 ::selection {
-  background: var(--active);
+  background: color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
+/* Rolagem discreta */
 * {
-  scrollbar-color: color-mix(in oklab, var(--brand) 55%, transparent) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 @layer components {
-/* Cartão do Modelo Life: cantos de 22 px, borda sutil e leve degradê do topo. */
+/* Moldura do aplicativo: vidro translúcido sobre a luz ambiente, como no CRM. */
+.app-frame {
+  background: var(--glass-shell);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-float);
+}
+
+/* Cartão: degradê sutil de cima à esquerda (no claro, branco liso), cantos de 18 px e borda suave. */
 .lc-card {
-  border-radius: 22px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   background: linear-gradient(160deg, var(--card-top) 0%, var(--card) 55%);
   box-shadow: var(--shadow-md);
 }
 
-/* Indicador em destaque: degradê laranja com texto escuro (como "Crédito" e "Parcela" no simulador). */
+/* Indicador em destaque: o mesmo cartão, com a borda no tom de destaque. */
 .lc-highlight {
-  border-color: transparent;
-  background: var(--grad-brand);
-  color: var(--on-brand);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
+/* Ação principal com sombra um pouco mais presente (telas de acesso e chamadas de destaque). */
 .brand-glow {
-  box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--brand) 75%, transparent);
+  box-shadow: var(--shadow-md);
 }
 
-/* Título no Modelo Life: caixa alta e fino, com a palavra-chave em negrito e laranja, e um traço fino abaixo. */
-.life-title {
+/* Títulos: Famels/Manrope 500, espaçamento negativo e entrelinha compacta; só a inicial maiúscula. */
+.display-title {
   font-family: var(--font-heading);
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   text-wrap: balance;
 }
-.life-title .acento {
-  color: var(--brand);
-  font-weight: 700;
-}
-.life-rule {
-  display: block;
-  width: min(100%, 360px);
-  height: 1px;
-  background: var(--fg);
-  opacity: 0.35;
-}
 
-/* Rótulo acima dos títulos (ex.: "VISÃO GERAL"). */
+/* Rótulo acima dos títulos, em letras minúsculas com inicial maiúscula (o manual evita MAIÚSCULAS). */
 .eyebrow {
   font-family: var(--font-body);
-  font-size: 0.76rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+/* Grupo do menu lateral: a única exceção do manual às MAIÚSCULAS ("ADMINISTRAÇÃO"). */
+.nav-group {
+  font-family: var(--font-body);
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Barras de progresso: degradê do tom escuro ao claro do destaque, como no CRM. */
+.progress-fill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 55%, var(--ink)), var(--brand));
+}
+
+/* Ícone em quadrado suave, como nos indicadores do CRM. */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--pill);
+  border: 1px solid var(--glass-border);
+  color: var(--icon);
 }
 }
 
@@ -328,4 +396,15 @@ h3,
 
 .scrollbar-thin {
   scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }

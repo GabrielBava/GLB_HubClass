@@ -173,9 +173,9 @@ export function CertificatePage() {
       <Card className="relative overflow-hidden p-10 text-center sm:p-14">
         <div className="absolute inset-x-0 top-0 h-2 bg-primary" aria-hidden />
         <Brand size="md" className="justify-center" />
-        <p className="mt-10 text-sm uppercase tracking-[0.3em] text-muted">Certificado de conclusão</p>
+        <p className="mt-10 text-sm font-medium tracking-[0.02em] text-muted">Certificado de conclusão</p>
         <p className="mt-6 text-muted">Certificamos que</p>
-        <p className="mt-2 font-heading text-3xl font-bold">{data.name}</p>
+        <p className="mt-2 display-title text-[2rem]">{data.name}</p>
         <p className="mt-4 text-muted">concluiu a trilha de formação</p>
         <p className="mt-2 font-heading text-2xl font-semibold text-primary">{data.trackTitle}</p>
         <p className="mt-8 text-sm text-muted">

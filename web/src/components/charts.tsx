@@ -8,7 +8,7 @@ const monthLabel = (ym: string) => {
   return `${MONTHS[Number(m) - 1]}/${y?.slice(2)}`;
 };
 
-/** Trilhas iniciadas × concluídas por mês (duas séries, com legenda, dica e tabela). Concluídas em laranja: é o foco. */
+/** Trilhas iniciadas × concluídas por mês (duas séries, com legenda, dica e tabela). Concluídas na série 1 da escala do manual: é o foco. */
 export function MonthlyEvolution({ data }: { data: { month: string; started: number; completed: number }[] }) {
   const [table, setTable] = useState(false);
   const rows = data.map((d) => ({ ...d, label: monthLabel(d.month) }));

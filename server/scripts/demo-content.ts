@@ -15,9 +15,9 @@ export interface DemoDocument {
   sections: DemoSection[];
 }
 
-const INK = rgb(0.09, 0.11, 0.12);
-const MUTED = rgb(0.42, 0.45, 0.47);
-const ACCENT = rgb(0.12, 0.72, 0.45);
+const INK = rgb(0.051, 0.106, 0.165);
+const MUTED = rgb(0.255, 0.353, 0.467);
+const ACCENT = rgb(0.467, 0.553, 0.663);
 
 function wrap(text: string, font: PDFFont, size: number, width: number): string[] {
   const words = text.split(/\s+/);
@@ -37,7 +37,7 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
 export async function renderDemoPdf(doc: DemoDocument): Promise<Buffer> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(doc.title);
-  pdf.setAuthor("LIFE CLASS — material de demonstração");
+  pdf.setAuthor("Vero Class — material de demonstração");
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const W = 595;
@@ -59,12 +59,12 @@ export async function renderDemoPdf(doc: DemoDocument): Promise<Buffer> {
 
   // Capa
   newPage();
-  page!.drawRectangle({ x: 0, y: H - 260, width: W, height: 260, color: rgb(0.05, 0.08, 0.07) });
+  page!.drawRectangle({ x: 0, y: H - 260, width: W, height: 260, color: rgb(0.051, 0.106, 0.165) });
   // Título em quantas linhas forem necessárias; subtítulo e traço descem junto.
   const titleLines = wrap(doc.title, bold, 26, W - 2 * M);
   titleLines.forEach((line, i) => page!.drawText(line, { x: M, y: H - 120 - i * 32, size: 26, font: bold, color: rgb(1, 1, 1) }));
   const below = H - 120 - (titleLines.length - 1) * 32;
-  page!.drawText(doc.subtitle, { x: M, y: below - 34, size: 12, font: regular, color: rgb(0.75, 0.85, 0.8), maxWidth: W - 2 * M });
+  page!.drawText(doc.subtitle, { x: M, y: below - 34, size: 12, font: regular, color: rgb(0.663, 0.722, 0.796), maxWidth: W - 2 * M });
   page!.drawRectangle({ x: M, y: below - 62, width: 60, height: 4, color: ACCENT });
   page!.drawText("Sumário", { x: M, y: H - 320, size: 14, font: bold, color: INK });
   doc.sections.forEach((s, i) => {
@@ -172,17 +172,17 @@ export const CONSORCIO_TAXAS: DemoDocument = {
 
 export const BOAS_VINDAS: DemoDocument = {
   title: "Guia de Boas-vindas",
-  subtitle: "Institucional · Grupo Life Brasil (conteúdo fictício de demonstração)",
+  subtitle: "Institucional · Vero Consórcios (conteúdo fictício de demonstração)",
   sections: [
     {
-      title: "Bem-vindo ao Grupo Life Brasil",
+      title: "Boas-vindas à Vero Consórcios",
       paragraphs: [
-        "Este guia apresenta, de forma resumida, como funciona o seu início na empresa e como usar o LIFE CLASS, o ambiente de aprendizado e desenvolvimento do grupo. Os textos institucionais definitivos — história, missão, visão e valores — serão publicados pela equipe responsável.",
+        "Este guia apresenta, de forma resumida, como funciona o seu início na empresa e como usar o Vero Class, o ambiente de aprendizado e desenvolvimento da empresa. Os textos institucionais definitivos — história, missão, visão e valores — serão publicados pela equipe responsável.",
         "Nosso princípio de formação é simples: aprender, praticar e executar. Cada trilha combina leitura, exercícios de fixação, simulações e atividades acompanhadas pelo seu líder.",
       ],
     },
     {
-      title: "Como estudar no LIFE CLASS",
+      title: "Como estudar no Vero Class",
       paragraphs: [
         "• Comece pelas trilhas obrigatórias indicadas no seu painel.",
         "• Leia as apostilas no leitor da plataforma; o progresso é salvo automaticamente.",
@@ -195,7 +195,7 @@ export const BOAS_VINDAS: DemoDocument = {
       title: "Confidencialidade",
       paragraphs: [
         "Os materiais de formação são de uso interno. Cada página exibida contém uma marca d'água com seu nome e identificador, para rastrear eventuais compartilhamentos indevidos. Não fotografe, imprima ou repasse conteúdos a terceiros.",
-        "Em caso de dúvida sobre o uso de um material, fale com seu líder ou com o suporte do LIFE CLASS.",
+        "Em caso de dúvida sobre o uso de um material, fale com seu líder ou com o suporte do Vero Class.",
       ],
     },
   ],
@@ -261,9 +261,9 @@ export async function renderDemoCover(title: string, subtitle: string): Promise<
   const H = 800;
   const canvas = createCanvas(W, H);
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#111111";
+  ctx.fillStyle = "#0D1B2A";
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#F05A00";
+  ctx.fillStyle = "#778DA9";
   ctx.fillRect(0, 0, 18, H);
   // Linhas finas, como nos materiais do guia de identidade.
   ctx.strokeStyle = "rgba(255,255,255,0.08)";
@@ -274,7 +274,7 @@ export async function renderDemoCover(title: string, subtitle: string): Promise<
     ctx.lineTo(420 + i * 60, H);
     ctx.stroke();
   }
-  ctx.fillStyle = "#F05A00";
+  ctx.fillStyle = "#778DA9";
   ctx.font = "bold 22px LCCoverBold";
   ctx.fillText(subtitle.toUpperCase(), 60, 120);
   ctx.fillStyle = "#FFFFFF";
@@ -291,10 +291,10 @@ export async function renderDemoCover(title: string, subtitle: string): Promise<
     } else line = test;
   }
   if (line) ctx.fillText(line, 60, y);
-  ctx.fillStyle = "#F05A00";
+  ctx.fillStyle = "#778DA9";
   ctx.fillRect(60, y + 40, 90, 6);
   ctx.fillStyle = "rgba(255,255,255,0.6)";
   ctx.font = "22px LCCover";
-  ctx.fillText("Grupo Life Brasil · material de demonstração", 60, H - 60);
+  ctx.fillText("Vero Consórcios · material de demonstração", 60, H - 60);
   return canvas.toBuffer("image/png");
 }

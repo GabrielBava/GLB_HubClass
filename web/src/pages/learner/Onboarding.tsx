@@ -101,7 +101,7 @@ export function OnboardingPage() {
           {step === 0 && (
             <div className="mx-auto max-w-2xl text-center">
               <Brand size="lg" className="justify-center" />
-              <h1 className="mt-8 font-heading text-3xl font-bold">Bem-vindo ao {data.platformName}!</h1>
+              <h1 className="mt-8 display-title text-[2rem]">Bem-vindo ao {data.platformName}!</h1>
               <p className="mt-4 text-lg leading-relaxed text-muted">{data.welcomeMessage}</p>
               <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
                 {[
@@ -119,7 +119,7 @@ export function OnboardingPage() {
           )}
           {step === 1 && (
             <div>
-              <h1 className="font-heading text-2xl font-bold">Como utilizar o {data.platformName}</h1>
+              <h1 className="display-title text-[1.75rem]">Como utilizar o {data.platformName}</h1>
               <p className="mt-1 text-muted">Você pode rever estas instruções a qualquer momento no menu Ajuda.</p>
               <div className="mt-6">
                 <HowToUse supportContact={data.supportContact} />
@@ -128,7 +128,7 @@ export function OnboardingPage() {
           )}
           {step === 2 && (
             <div>
-              <h1 className="font-heading text-2xl font-bold">Segurança e confidencialidade</h1>
+              <h1 className="display-title text-[1.75rem]">Segurança e confidencialidade</h1>
               <p className="mt-1 text-muted">Leia os termos de uso, as regras de confidencialidade e o aviso de privacidade. Sua ciência fica registrada com data e versão.</p>
               {data.terms ? (
                 <>
@@ -164,7 +164,7 @@ export function OnboardingPage() {
           {step === 3 && (
             <div className="space-y-6">
               <div>
-                <h1 className="font-heading text-2xl font-bold">Minha jornada</h1>
+                <h1 className="display-title text-[1.75rem]">Minha jornada</h1>
                 <p className="mt-1 text-muted">Trilhas definidas para o seu cargo, área e permissões.</p>
               </div>
               <div>
@@ -183,10 +183,10 @@ export function OnboardingPage() {
           )}
           {step === 4 && (
             <div className="mx-auto max-w-xl py-6 text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-border-strong text-icon">
+              <span className="icon-tile mx-auto h-16 w-16 rounded-[16px]">
                 <Rocket className="h-8 w-8" aria-hidden />
               </span>
-              <h1 className="mt-6 font-heading text-3xl font-bold">Tudo pronto!</h1>
+              <h1 className="mt-6 display-title text-[2rem]">Tudo pronto!</h1>
               <p className="mt-3 text-muted">Seu painel mostra as trilhas obrigatórias, a próxima atividade recomendada e o botão “Continuar de onde parei”.</p>
               <Button size="lg" glow className="mt-8" icon={CheckCircle2} loading={complete.isPending} disabled={!termsOk} onClick={() => complete.mutate(undefined)}>
                 Iniciar minha capacitação

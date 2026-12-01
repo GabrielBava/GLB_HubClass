@@ -1,4 +1,4 @@
-# Publicar o LIFE CLASS na Vercel
+# Publicar o Vero Class na Vercel
 
 Este guia leva a plataforma do repositório para o ar na Vercel. Ao final, ela fica com:
 - banco PostgreSQL da Neon;

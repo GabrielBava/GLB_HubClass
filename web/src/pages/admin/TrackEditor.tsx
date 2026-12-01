@@ -205,7 +205,7 @@ export function TrackEditorPage() {
               {data.track.coverFileId ? (
                 <img src={`/api/files/${data.track.coverFileId}/image`} alt="Capa da trilha" className="h-36 w-full rounded-xl object-cover" />
               ) : (
-                <div className="h-36 rounded-xl" style={{ background: `linear-gradient(135deg, ${form.coverColor ?? data.area.color}, #050807)` }} aria-hidden />
+                <div className="h-36 rounded-xl" style={{ background: `linear-gradient(135deg, ${form.coverColor ?? data.area.color}, #0d1b2a)` }} aria-hidden />
               )}
               <Field label="Cor da capa" htmlFor="f-color"><Input id="f-color" type="color" disabled={!p.canEdit} value={form.coverColor ?? data.area.color} onChange={(e) => set({ coverColor: e.target.value })} className="h-11 p-1" /></Field>
               {p.canEdit && (
