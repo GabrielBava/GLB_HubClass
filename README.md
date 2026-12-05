@@ -1,4 +1,4 @@
-# Vero Class
+# Vero Academy
 
 Universidade corporativa da Vero Consórcios: trilhas de formação, apostilas protegidas, exercícios, avaliações, aplicação prática acompanhada pelo líder e indicadores de capacitação.
 

@@ -214,6 +214,7 @@ export const NOTIFICATION_TYPES = [
   "request_received",
   "access_pending",
   "access_released",
+  "question_posted",
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 export const NOTIFICATION_TYPE_LABEL: Record<NotificationType, string> = {
@@ -233,6 +234,7 @@ export const NOTIFICATION_TYPE_LABEL: Record<NotificationType, string> = {
   request_received: "Nova solicitação recebida",
   access_pending: "Novo acesso aguardando liberação",
   access_released: "Acesso liberado",
+  question_posted: "Nova dúvida de colaborador",
 };
 
 export function userCode(seq: number): string {

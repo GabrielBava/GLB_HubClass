@@ -101,7 +101,7 @@ export function OnboardingPage() {
           {step === 0 && (
             <div className="mx-auto max-w-2xl text-center">
               <Brand size="lg" className="justify-center" />
-              <h1 className="mt-8 display-title text-[2rem]">Bem-vindo ao {data.platformName}!</h1>
+              <h1 className="mt-8 display-title text-[2rem]">Boas-vindas!</h1>
               <p className="mt-4 text-lg leading-relaxed text-muted">{data.welcomeMessage}</p>
               <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
                 {[
@@ -119,7 +119,7 @@ export function OnboardingPage() {
           )}
           {step === 1 && (
             <div>
-              <h1 className="display-title text-[1.75rem]">Como utilizar o {data.platformName}</h1>
+              <h1 className="display-title text-[1.75rem]">Como utilizar a plataforma</h1>
               <p className="mt-1 text-muted">Você pode rever estas instruções a qualquer momento no menu Ajuda.</p>
               <div className="mt-6">
                 <HowToUse supportContact={data.supportContact} />

@@ -1,7 +1,7 @@
 import { and, lt, sql } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import type { DB } from "../db/client.js";
-import { auditLogs, notifications, readingSessions, sessions } from "../db/schema.js";
+import { auditLogs, notifications, readingSessions, sessions, ssoTokens } from "../db/schema.js";
 import { applyDueOffboardings } from "./offboarding.js";
 
 const DAY = 86_400_000;
@@ -14,6 +14,8 @@ const DAY = 86_400_000;
 export async function applyRetention(db: DB, privacy: { auditRetentionDays: number; readingSessionRetentionDays: number; notificationRetentionDays: number }) {
   const now = Date.now();
   const expiredSessions = await db.delete(sessions).where(lt(sessions.expiresAt, new Date(now - 30 * DAY))).returning({ id: sessions.id });
+  // Tokens do login único já vencidos não precisam mais ser lembrados (vencidos, são recusados de qualquer forma).
+  await db.delete(ssoTokens).where(lt(ssoTokens.expiresAt, new Date(now - DAY)));
   const oldReading = await db
     .delete(readingSessions)
     .where(lt(readingSessions.startedAt, new Date(now - privacy.readingSessionRetentionDays * DAY)))

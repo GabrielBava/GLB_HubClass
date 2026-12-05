@@ -157,7 +157,7 @@ Atualizado com o código deste repositório. Três listas, conforme pedido na es
 
 | Item | Situação |
 | --- | --- |
-| Login corporativo (SSO) | Parcial: com `CRM_URL`, o login aceita o mesmo e-mail e senha do CRM da Vero, conferidos pelo próprio CRM (ver `DEPLOY-VERCEL.md`, passo 6.1). SSO com provedor de identidade (SAML/OIDC) não implementado. |
+| Login corporativo (SSO) | Implementado com o CRM da Vero: login único pelo menu Treinamentos, acesso só pelo CRM e avisos no sino do CRM (`DEPLOY-VERCEL.md`, passo 6.1). Também é possível entrar com o e-mail e senha do CRM na própria tela (passo 6.2). SSO com provedor de identidade (SAML/OIDC) não implementado. |
 | Vídeos, gravações e áudios hospedados com proteção | Parcial: hoje são links `https` externos (a plataforma de vídeo controla o acesso). Streaming próprio é da fase 2. |
 | Avaliações multimídia e estudos de caso avançados | Fase 2. Hoje o estudo de caso usa contexto em texto e resposta discursiva. |
 | Integração com CRM e indicadores comerciais | Fase 3. A seção está reservada nos relatórios, com aviso sobre correlação e causalidade. |

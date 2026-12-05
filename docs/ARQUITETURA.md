@@ -1,4 +1,4 @@
-# Arquitetura do Vero Class
+# Arquitetura da Vero Academy
 
 ## Visão geral
 
@@ -210,6 +210,7 @@ Rotina diária (Vercel Cron, Authorization: Bearer CRON_SECRET): retenção, des
 | Extensão | Onde encaixa |
 | --- | --- |
 | SSO corporativo (OIDC/SAML) | Nova rota em `server/routes/auth.ts`, que cria a sessão com o mesmo `createSession`. O cadastro por convite e o MFA podem ser delegados ao provedor. |
+| Login único pelo CRM (implementado) | `GET /api/auth/crm-sso` recebe o token assinado pelo CRM (HMAC-SHA256 com chave derivada de `CRM_ACADEMY_SECRET`, 60 s, uso único registrado em `sso_tokens`), cria ou reconhece a conta e abre a sessão com o mesmo `createSession`. Com o login único, a tela de entrada leva ao CRM e só administradores entram com senha (emergência). `services/notifications.ts` envia cada aviso também ao sino do CRM (`POST /api/integracoes/academy/notificacoes`, Bearer com a chave de avisos). |
 | Login com a senha do CRM (implementado) | `server/services/crm.ts` confere o e-mail e a senha no próprio CRM (`POST /api/login` com `x-requested-with: crm`, `GET /api/me` e `POST /api/logout`) quando `CRM_URL` está definido. A rota de login usa essa conferência quando a senha local não confere, cria a conta no primeiro acesso (perfil admin → administrador, gestor → líder, demais → colaborador) e mantém bloqueios, desligamentos e MFA da plataforma. |
 | Vídeos e áudios hospedados | Hoje são links `https` externos (`contents.external_url`). Para streaming protegido, um novo tipo de armazenamento com URLs de curta duração por sessão, autorizadas pela mesma política. |
 | CRM e indicadores comerciais | A seção "Resultados comerciais" de `/api/admin/reports/overview` já está reservada. A integração cruza a data de conclusão das trilhas com eventos do CRM, sem presumir causalidade. |

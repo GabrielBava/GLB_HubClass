@@ -327,7 +327,7 @@ function UserMenu() {
                 onClick={async () => {
                   close();
                   await logout();
-                  navigate("/entrar", { replace: true });
+                  navigate("/entrar?saiu=1", { replace: true });
                 }}
                 className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2 text-[13px] text-danger hover:bg-active"
               >

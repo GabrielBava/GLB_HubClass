@@ -21,7 +21,10 @@ export async function publicRoutes(app: FastifyInstance) {
       logoUrl: b.logoFileId ? `/api/public/logo?v=${b.logoFileId.slice(0, 8)}` : null,
       logoDarkUrl: b.logoDarkFileId ? `/api/public/logo?variant=dark&v=${b.logoDarkFileId.slice(0, 8)}` : null,
       // Com CRM_URL, o login aceita o mesmo e-mail e senha do CRM (a tela de login avisa).
-      loginWithCrm: !!config.crmUrl,
+      loginWithCrm: !!config.crmUrl && !config.crmOnlyAccess,
+      // Acesso só pelo CRM: a tela de entrada leva ao menu Treinamentos do CRM (login único).
+      accessViaCrmOnly: config.crmOnlyAccess,
+      crmEntryUrl: config.crmSso && config.crmUrl ? `${config.crmUrl}/api/academy/abrir` : null,
     };
   });
 
@@ -69,14 +72,23 @@ export async function publicRoutes(app: FastifyInstance) {
       crm = await fetch(`${config.crmUrl}/api/setup`, { headers: { accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(5000) })
         .then((r) => (r.ok ? "ok" : "sem resposta"))
         .catch(() => "sem resposta" as const);
-      if (crm !== "ok") warnings.push(`O CRM em ${new URL(config.crmUrl).host} não respondeu: o login com a senha do CRM fica indisponível até ele voltar. Confira a variável CRM_URL.`);
+      if (crm !== "ok") warnings.push(`O CRM em ${new URL(config.crmUrl).host} não respondeu: o login pelo CRM fica indisponível até ele voltar. Confira a variável CRM_URL.`);
     }
+    if (config.crmUrl && !config.crmSso) warnings.push("Login único pelo menu Treinamentos do CRM desligado: cadastre CRM_ACADEMY_SECRET (o mesmo valor no CRM e aqui).");
     reply.header("Cache-Control", "no-store");
     if (database !== "ok") reply.status(503);
     return {
       ok: problems.length === 0,
       time: new Date().toISOString(),
-      checks: { database, administrator, storage: storage.kind, environment: config.serverless ? "vercel" : config.env, crm },
+      checks: {
+        database,
+        administrator,
+        storage: storage.kind,
+        environment: config.serverless ? "vercel" : config.env,
+        crm,
+        crmSso: !!config.crmSso,
+        crmOnlyAccess: config.crmOnlyAccess,
+      },
       problems,
       warnings,
     };

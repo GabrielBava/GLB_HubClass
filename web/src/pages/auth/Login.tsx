@@ -1,16 +1,25 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, ExternalLink } from "lucide-react";
 import { AuthLayout, AuthTitle } from "../../components/AuthLayout";
-import { Alert, Button, Field, Input, PasswordInput } from "../../components/ui";
+import { Alert, Button, Field, Input, PasswordInput, Spinner } from "../../components/ui";
 import { api, ApiError, errorMessage, safeNext } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { useBranding } from "../../lib/branding";
 
+/** Motivos de recusa do login único (voltam do servidor em /entrar?sso=…). */
+const SSO_MESSAGES: Record<string, string> = {
+  expirado: "O link do CRM expirou. Abra de novo pelo menu Treinamentos do CRM.",
+  reutilizado: "Este link do CRM já foi usado. Abra de novo pelo menu Treinamentos do CRM.",
+  invalido: "Não foi possível confirmar seu acesso pelo CRM. Abra de novo pelo menu Treinamentos do CRM.",
+  sem_acesso: "Seu acesso à plataforma está desativado. Fale com o administrador.",
+  desligado: "O acesso pelo CRM ainda não está configurado. Fale com o administrador.",
+};
+
 export function LoginPage() {
   const { me, refresh } = useAuth();
-  const { branding } = useBranding();
+  const { branding, loaded } = useBranding();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const next = safeNext(params.get("next"));
@@ -21,7 +30,49 @@ export function LoginPage() {
   // Banco recém-criado (sem administrador): oferece a configuração inicial.
   const setup = useQuery({ queryKey: ["setup-status"], queryFn: () => api.get<{ available: boolean }>("/api/setup/status"), staleTime: 60_000, retry: false });
 
+  // Acesso só pelo CRM: a entrada é o menu Treinamentos. Sem motivo para parar aqui, segue direto para o CRM,
+  // que abre a plataforma já logada (ou leva à LP de consórcios, para quem não está logado no CRM).
+  const crmOnly = !!branding.accessViaCrmOnly && !!branding.crmEntryUrl;
+  const crmLink = branding.crmEntryUrl ? `${branding.crmEntryUrl}?destino=${encodeURIComponent(next)}` : null;
+  const ssoReason = params.get("sso");
+  const stop = ssoReason !== null || params.has("saiu") || params.has("emergencia");
+  const goToCrm = loaded && crmOnly && !stop && !me?.mfa.satisfied;
+  useEffect(() => {
+    if (goToCrm && crmLink) window.location.replace(crmLink);
+  }, [goToCrm, crmLink]);
+
   if (me?.mfa.satisfied) return <Navigate to={next} replace />;
+  if (!loaded && !params.has("emergencia")) {
+    return (
+      <AuthLayout>
+        <Spinner label="Carregando…" />
+      </AuthLayout>
+    );
+  }
+  if (goToCrm) {
+    return (
+      <AuthLayout>
+        <AuthTitle title="Abrindo pelo CRM" subtitle="Você será levado ao CRM da Vero para confirmar o acesso." />
+        <Spinner label="Redirecionando…" />
+      </AuthLayout>
+    );
+  }
+  if (crmOnly && !params.has("emergencia")) {
+    return (
+      <AuthLayout>
+        <AuthTitle
+          title={ssoReason !== null ? "Não foi possível entrar" : "Você saiu"}
+          subtitle={ssoReason !== null ? (SSO_MESSAGES[ssoReason] ?? SSO_MESSAGES.invalido) : `Para voltar à ${branding.platformName}, use o menu Treinamentos do CRM.`}
+        />
+        <a href={crmLink!} className="block">
+          <Button size="lg" glow icon={ExternalLink} className="w-full">
+            Abrir pelo CRM
+          </Button>
+        </a>
+        <p className="mt-6 text-center text-xs font-light text-muted">O acesso é feito pelo menu Treinamentos do CRM, com a sua conta de lá.</p>
+      </AuthLayout>
+    );
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -44,7 +95,15 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <AuthTitle title="Entrar" subtitle={branding.loginWithCrm ? "Use o mesmo e-mail e senha do CRM da Vero." : branding.loginMessage} />
+      <AuthTitle
+        title={crmOnly ? "Acesso de emergência" : "Entrar"}
+        subtitle={crmOnly ? "Só para administradores, quando o CRM estiver indisponível. Os demais entram pelo menu Treinamentos do CRM." : branding.loginWithCrm ? "Use o mesmo e-mail e senha do CRM da Vero." : branding.loginMessage}
+      />
+      {ssoReason !== null && !crmOnly && (
+        <div className="mb-5">
+          <Alert tone="warning">{SSO_MESSAGES[ssoReason] ?? SSO_MESSAGES.invalido}</Alert>
+        </div>
+      )}
       {params.get("expirou") && !error && (
         <p className="mb-5 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
           Sua sessão expirou. Entre novamente para continuar.

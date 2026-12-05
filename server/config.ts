@@ -30,7 +30,7 @@ const EnvSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_SECURE: bool(false),
-  MAIL_FROM: z.string().default("Vero Class <nao-responda@exemplo.com.br>"),
+  MAIL_FROM: z.string().default("Vero Academy <nao-responda@exemplo.com.br>"),
   CLAMAV_HOST: z.string().optional(),
   CLAMAV_PORT: z.coerce.number().int().positive().default(3310),
   SOFFICE_PATH: z.string().default("soffice"),
@@ -51,6 +51,10 @@ const EnvSchema = z.object({
   SETUP_TOKEN: z.string().optional(),
   /** Endereço do CRM da Vero: com ele, o login aceita o mesmo e-mail e senha do CRM. */
   CRM_URL: z.string().optional(),
+  /** Segredo compartilhado com o CRM (o mesmo valor nos dois projetos): login único pelo menu Treinamentos e avisos no sino do CRM. */
+  CRM_ACADEMY_SECRET: z.string().optional(),
+  /** Com o login único ligado, o acesso é só pelo CRM (padrão); "0" volta a aceitar e-mail e senha na tela de login. */
+  CRM_ONLY_ACCESS: bool(true),
 });
 
 export interface AppConfig {
@@ -91,6 +95,10 @@ export interface AppConfig {
   setupToken: string | null;
   /** Endereço do CRM (sem barra no fim) para conferir o e-mail e a senha; null desliga o login pelo CRM. */
   crmUrl: string | null;
+  /** Login único a partir do CRM (menu Treinamentos) e avisos enviados ao sino do CRM. */
+  crmSso: { secret: string } | null;
+  /** Acesso só pelo CRM: a tela de login leva ao CRM e só administradores entram com senha (acesso de emergência). */
+  crmOnlyAccess: boolean;
 }
 
 function devSecret(dataDir: string): string {
@@ -126,6 +134,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (missing.length) throw new Error(`Faltam variáveis de ambiente obrigatórias: ${missing.join("; ")}.`);
 
   const crmUrl = parseCrmUrl(e.CRM_URL, production);
+  const ssoSecret = (e.CRM_ACADEMY_SECRET ?? "").trim();
+  if (ssoSecret && ssoSecret.length < 32) throw new Error("CRM_ACADEMY_SECRET deve ter pelo menos 32 caracteres (use o mesmo valor no CRM e no Academy).");
+  if (ssoSecret && !crmUrl) throw new Error("CRM_ACADEMY_SECRET exige CRM_URL (o endereço do CRM).");
+  const crmSso = ssoSecret ? { secret: ssoSecret } : null;
 
   const appSecret = e.APP_SECRET || devSecret(dataDir);
   if (appSecret.length < 32) throw new Error("APP_SECRET deve ter pelo menos 32 caracteres.");
@@ -184,6 +196,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     cronSecret: e.CRON_SECRET && e.CRON_SECRET.length >= 16 ? e.CRON_SECRET : null,
     setupToken: e.SETUP_TOKEN && e.SETUP_TOKEN.length >= 16 ? e.SETUP_TOKEN : null,
     crmUrl,
+    crmSso,
+    crmOnlyAccess: !!crmSso && e.CRM_ONLY_ACCESS,
   };
 }
 

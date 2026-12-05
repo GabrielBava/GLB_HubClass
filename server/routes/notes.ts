@@ -1,13 +1,13 @@
 import { and, asc, desc, eq, ilike, inArray, isNull, or } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { bookmarks, comments, contents, highlights, modules, notes, tracks, users } from "../db/schema.js";
+import { bookmarks, comments, contents, highlights, leaderAreas, modules, notes, tracks, users } from "../db/schema.js";
 import { forbidden, notFound } from "../lib/errors.js";
 import { audit, currentUser } from "../lib/http.js";
 import { parse } from "../lib/validate.js";
 import { contentForUser } from "../services/access.js";
 import { canManageArea, loadScope } from "../authz/policy.js";
-import { notify } from "../services/notifications.js";
+import { notify, notifyMany } from "../services/notifications.js";
 
 const idParams = z.object({ id: z.string().uuid() });
 
@@ -271,6 +271,23 @@ export async function notesRoutes(app: FastifyInstance) {
         body: `${c.lc.user.name} respondeu em “${c.content.title}”.`,
         link: `/conteudos/${id}?painel=comentarios`,
         dedupeKey: `reply:${row!.id}`,
+      });
+    }
+    if (!parent) {
+      // Nova dúvida: avisa os líderes da área e os administradores (também no sino do CRM, com o login único).
+      const admins = await db.select({ id: users.id }).from(users).where(and(eq(users.role, "admin"), eq(users.status, "active")));
+      const leaders = await db
+        .select({ id: leaderAreas.userId })
+        .from(leaderAreas)
+        .innerJoin(users, eq(users.id, leaderAreas.userId))
+        .where(and(eq(leaderAreas.areaId, c.area.id), eq(users.status, "active")));
+      const recipients = [...new Set([...admins, ...leaders].map((u) => u.id))].filter((uid) => uid !== c.lc.user.id);
+      await notifyMany(app.ctx, recipients, {
+        type: "question_posted",
+        title: "Nova dúvida de colaborador",
+        body: `${c.lc.user.name} perguntou em “${c.content.title}”: ${body.body.length > 140 ? `${body.body.slice(0, 140)}…` : body.body}`,
+        link: `/conteudos/${id}?painel=comentarios`,
+        dedupeKey: `question:${row!.id}`,
       });
     }
     return { id: row!.id };

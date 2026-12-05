@@ -36,6 +36,13 @@
       "when": 1796123680928,
       "tag": "0004_identidade_vero",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796476499872,
+      "tag": "0005_login_unico_crm",
+      "breakpoints": true
     }
   ]
 }

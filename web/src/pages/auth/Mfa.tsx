@@ -73,7 +73,7 @@ export function MfaVerifyPage() {
         <button className="text-primary hover:underline" onClick={() => { setUseRecovery((v) => !v); setCode(""); setError(null); }}>
           {useRecovery ? "Usar o código do aplicativo" : "Perdi o acesso ao aplicativo — usar código de recuperação"}
         </button>
-        <button className="text-muted hover:text-fg" onClick={async () => { await logout(); navigate("/entrar", { replace: true }); }}>
+        <button className="text-muted hover:text-fg" onClick={async () => { await logout(); navigate("/entrar?saiu=1", { replace: true }); }}>
           Entrar com outra conta
         </button>
       </div>

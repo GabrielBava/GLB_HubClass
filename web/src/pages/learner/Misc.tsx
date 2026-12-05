@@ -227,7 +227,7 @@ export function ProfilePage() {
                 onClick={async () => {
                   await api.post("/api/auth/logout-all");
                   await logout();
-                  navigate("/entrar", { replace: true });
+                  navigate("/entrar?saiu=1", { replace: true });
                 }}
               >
                 Sair de todas

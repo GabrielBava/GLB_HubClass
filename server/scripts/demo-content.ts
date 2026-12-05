@@ -37,7 +37,7 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
 export async function renderDemoPdf(doc: DemoDocument): Promise<Buffer> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(doc.title);
-  pdf.setAuthor("Vero Class — material de demonstração");
+  pdf.setAuthor("Vero Academy — material de demonstração");
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const W = 595;
@@ -177,12 +177,12 @@ export const BOAS_VINDAS: DemoDocument = {
     {
       title: "Boas-vindas à Vero Consórcios",
       paragraphs: [
-        "Este guia apresenta, de forma resumida, como funciona o seu início na empresa e como usar o Vero Class, o ambiente de aprendizado e desenvolvimento da empresa. Os textos institucionais definitivos — história, missão, visão e valores — serão publicados pela equipe responsável.",
+        "Este guia apresenta, de forma resumida, como funciona o seu início na empresa e como usar a Vero Academy, o ambiente de aprendizado e desenvolvimento da empresa. Os textos institucionais definitivos — história, missão, visão e valores — serão publicados pela equipe responsável.",
         "Nosso princípio de formação é simples: aprender, praticar e executar. Cada trilha combina leitura, exercícios de fixação, simulações e atividades acompanhadas pelo seu líder.",
       ],
     },
     {
-      title: "Como estudar no Vero Class",
+      title: "Como estudar na Vero Academy",
       paragraphs: [
         "• Comece pelas trilhas obrigatórias indicadas no seu painel.",
         "• Leia as apostilas no leitor da plataforma; o progresso é salvo automaticamente.",
@@ -195,7 +195,7 @@ export const BOAS_VINDAS: DemoDocument = {
       title: "Confidencialidade",
       paragraphs: [
         "Os materiais de formação são de uso interno. Cada página exibida contém uma marca d'água com seu nome e identificador, para rastrear eventuais compartilhamentos indevidos. Não fotografe, imprima ou repasse conteúdos a terceiros.",
-        "Em caso de dúvida sobre o uso de um material, fale com seu líder ou com o suporte do Vero Class.",
+        "Em caso de dúvida sobre o uso de um material, fale com seu líder ou com o suporte da Vero Academy.",
       ],
     },
   ],

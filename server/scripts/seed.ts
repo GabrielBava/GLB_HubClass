@@ -71,7 +71,7 @@ const [terms] = await db
     title: "Termos de uso, confidencialidade e aviso de privacidade",
     isCurrent: true,
     body: [
-      "1. Finalidade. O Vero Class é o ambiente corporativo de capacitação da Vero Consórcios. O acesso é pessoal, intransferível e limitado aos conteúdos liberados para você.",
+      "1. Finalidade. A Vero Academy é o ambiente corporativo de capacitação da Vero Consórcios. O acesso é pessoal, intransferível e limitado aos conteúdos liberados para você.",
       "2. Confidencialidade. Apostilas, metodologias, vídeos e demais materiais são de propriedade da empresa ou de seus licenciantes e destinam-se exclusivamente ao uso interno. É proibido copiar, fotografar, imprimir, gravar, distribuir ou compartilhar esses conteúdos com terceiros, dentro ou fora da empresa, sem autorização expressa.",
       "3. Rastreabilidade. As páginas exibidas contêm marca d'água com seu nome, identificador interno e data da sessão. Acessos e eventos relevantes (abertura de documentos, tentativas de impressão, downloads autorizados) são registrados para fins de segurança e auditoria.",
       "4. Dados tratados. Tratamos dados de identificação (nome, e-mail, cargo, área e equipe), dados de uso educacional (progresso, tempo ativo de leitura, notas, entregas e feedbacks) e registros de segurança (data, endereço IP e navegador das sessões). As anotações pessoais são privadas e não são compartilhadas com líderes.",
@@ -333,7 +333,7 @@ async function addUser(opts: { name: string; email: string; role: "admin" | "lea
   return u!;
 }
 
-const admin = await addUser({ name: "Administração Vero Class", email: "admin.demo@exemplo.com.br", role: "admin", dept: "Gestão e Pessoas" });
+const admin = await addUser({ name: "Administração Vero Academy", email: "admin.demo@exemplo.com.br", role: "admin", dept: "Gestão e Pessoas" });
 const leaderCons = await addUser({ name: "Renata Alves (Líder Consórcios)", email: "renata.lider@exemplo.com.br", role: "leader", job: "Líder de Equipe", dept: "Consórcios" });
 const leaderPlan = await addUser({ name: "Marcos Lima (Líder Planejamento)", email: "marcos.lider@exemplo.com.br", role: "leader", job: "Líder de Equipe", dept: "Planejamento Financeiro" });
 const ana = await addUser({ name: "Ana Souza", email: "ana.souza@exemplo.com.br", role: "collaborator", job: "Especialista de Consórcios", dept: "Consórcios", team: "Consórcios" });
@@ -439,12 +439,12 @@ async function addActivity(trackTitle: string, moduleId: string, title: string, 
 
 // Institucional: Boas-vindas (obrigatória para todos)
 const onb = "Boas-vindas e onboarding";
-const mOnb = await addModule(onb, "Conheça o Vero Class e a Vero", { sort: 0, description: "Primeiros passos na empresa e na plataforma." });
-const cOnb = await addDocument(mOnb.id, BOAS_VINDAS, { sort: 0, objective: "Entender como estudar no Vero Class e as regras de confidencialidade." });
+const mOnb = await addModule(onb, "Conheça a Vero Academy", { sort: 0, description: "Primeiros passos na empresa e na plataforma." });
+const cOnb = await addDocument(mOnb.id, BOAS_VINDAS, { sort: 0, objective: "Entender como estudar na Vero Academy e as regras de confidencialidade." });
 await addAssessment(onb, mOnb.id, "Fixação: primeiros passos", "fixation", [
   {
     type: "true_false",
-    prompt: "Minhas anotações no Vero Class são privadas e não ficam visíveis para o líder.",
+    prompt: "Minhas anotações na Vero Academy são privadas e não ficam visíveis para o líder.",
     options: {},
     answerKey: { value: true },
     explanation: "As anotações pessoais são privadas. Dúvidas só ficam visíveis quando você as publica no espaço de comentários.",
@@ -635,7 +635,7 @@ const file = path.join(config.dataDir, "demo-credentials.txt");
 writeFileSync(
   file,
   [
-    "Vero Class — usuários FICTÍCIOS de demonstração (não versionar, não usar em produção)",
+    "Vero Academy — usuários FICTÍCIOS de demonstração (não versionar, não usar em produção)",
     "Administradores e líderes configuram a verificação em duas etapas (MFA) no primeiro login.",
     "",
     ...credentials,

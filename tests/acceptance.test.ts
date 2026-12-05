@@ -51,7 +51,7 @@ describe("Critérios de aceitação da Fase 1", () => {
     expect(me.onboardingCompleted).toBe(false);
     expect(me.termsAccepted).toBe(false);
     const ob = (await collaborator.get("/api/onboarding")).json();
-    expect(ob.welcomeMessage).toContain("Vero Class");
+    expect(ob.welcomeMessage).toContain("Vero Academy");
     expect((await collaborator.post("/api/onboarding/complete")).statusCode).toBe(400);
     await collaborator.post("/api/onboarding/terms", { termsVersionId: ob.terms.id, accepted: true });
     expect((await collaborator.post("/api/onboarding/complete")).statusCode).toBe(200);

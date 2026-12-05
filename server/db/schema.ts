@@ -750,6 +750,13 @@ export const certificates = pgTable(
   (t) => [uniqueIndex("certificates_user_track_unique").on(t.userId, t.trackId)],
 );
 
+/** Login único vindo do CRM: cada token é usado uma vez só (impede reaproveitar um link interceptado). */
+export const ssoTokens = pgTable("sso_tokens", {
+  jti: text("jti").primaryKey(),
+  expiresAt: ts("expires_at").notNull(),
+  usedAt: ts("used_at").notNull().defaultNow(),
+});
+
 export const notifications = pgTable(
   "notifications",
   {

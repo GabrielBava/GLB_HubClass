@@ -106,7 +106,7 @@ export type SettingsKey = keyof AllSettings;
 
 export const DEFAULT_SETTINGS: AllSettings = {
   branding: {
-    platformName: "Vero Class",
+    platformName: "Vero Academy",
     organizationName: "Vero Consórcios",
     tagline: "Universidade corporativa da Vero Consórcios. Aprender, praticar e executar.",
     loginMessage: "Acesse seu ambiente de aprendizado e desenvolvimento.",
@@ -169,7 +169,7 @@ export const DEFAULT_SETTINGS: AllSettings = {
   },
   onboarding: {
     welcomeMessage:
-      "Boas-vindas ao Vero Class! Este é o seu ambiente de aprendizado e desenvolvimento dentro da Vero Consórcios. Aqui você encontrará o conhecimento, as metodologias e as ferramentas para evoluir profissionalmente e transformar aprendizado em resultados.",
+      "Boas-vindas à Vero Academy! Este é o seu ambiente de aprendizado e desenvolvimento dentro da Vero Consórcios. Aqui você encontrará o conhecimento, as metodologias e as ferramentas para evoluir profissionalmente e transformar aprendizado em resultados.",
     supportContact: "suporte@exemplo.com.br",
     required: true,
     approvalRequired: false,

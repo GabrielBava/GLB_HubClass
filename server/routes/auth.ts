@@ -5,12 +5,13 @@ import { createSession, MFA_REQUIRED_ROLES, revokeSession, revokeUserSessions, S
 import { dummyVerify, hashPassword, passwordProblems, verifyPassword } from "../auth/password.js";
 import { generateMfaSecret, generateRecoveryCodes, hashRecoveryCode, mfaEnrollmentData, verifyTotp } from "../auth/mfa.js";
 import { consumeToken, findValidToken, issueAuthToken } from "../auth/tokens.js";
-import { authTokens, mfaRecoveryCodes, passwordHistory, sessions, users } from "../db/schema.js";
+import { authTokens, mfaRecoveryCodes, passwordHistory, sessions, ssoTokens, users } from "../db/schema.js";
 import { badRequest, forbidden, HttpError, notFound, unauthorized } from "../lib/errors.js";
 import { audit, currentUser } from "../lib/http.js";
 import { parse } from "../lib/validate.js";
 import { resetEmail } from "../services/emails.js";
 import { checkCrmLogin, roleFromCrm, type CrmCheck, type CrmUser } from "../services/crm.js";
+import { safeNextPath, verifyCrmSsoToken } from "../services/crm-sso.js";
 import { buildMe } from "../services/me.js";
 import { notifyMany } from "../services/notifications.js";
 import { executeOffboarding, offboardingDue } from "../services/offboarding.js";
@@ -19,6 +20,8 @@ import { sha256 } from "../lib/crypto.js";
 const INVALID_LOGIN = "E-mail ou senha inválidos.";
 const LOCKED_LOGIN = "Acesso temporariamente bloqueado por excesso de tentativas. Aguarde alguns minutos ou use “Esqueceu sua senha?”.";
 const CRM_UNAVAILABLE = "Não foi possível confirmar sua senha com o CRM agora. Tente novamente em instantes.";
+// Acesso só pelo CRM: a mesma mensagem para qualquer recusa (não revela quem é administrador).
+const CRM_ONLY_LOGIN = "Entre pelo menu Treinamentos do CRM. Aqui, o acesso com e-mail e senha é só para administradores.";
 
 const emailSchema = z.string().trim().toLowerCase().email("Informe um e-mail válido.").max(254);
 
@@ -62,7 +65,8 @@ export async function authRoutes(app: FastifyInstance) {
    * a contagem de tentativas da plataforma continua valendo em todos os casos.
    */
   async function crmCheck(req: FastifyRequest, email: string, password: string): Promise<CrmCheck | null> {
-    if (!config.crmUrl) return null;
+    // Com o acesso só pelo CRM, a senha do CRM não abre a plataforma por fora: a entrada é o menu Treinamentos.
+    if (!config.crmUrl || config.crmOnlyAccess) return null;
     const result = await checkCrmLogin(config.crmUrl, email, password);
     if (!result.ok && result.reason === "unavailable") req.log.warn({ detail: result.detail }, "CRM indisponível para conferir o login");
     return result;
@@ -148,7 +152,7 @@ export async function authRoutes(app: FastifyInstance) {
         ghostFailures.set(key, ghost);
         if (ghostFailures.size > 10_000) ghostFailures.clear();
         await audit(req, "auth.login", { outcome: "failure", actorEmail: body.email, metadata: { reason: crm && !crm.ok && crm.reason !== "invalid" ? `crm_${crm.reason}` : "unknown_email" } });
-        throw crmRefusal(crm) ?? new HttpError(401, "invalid_credentials", INVALID_LOGIN);
+        throw crmRefusal(crm) ?? new HttpError(401, "invalid_credentials", config.crmOnlyAccess ? CRM_ONLY_LOGIN : INVALID_LOGIN);
       }
 
       if (user.lockedUntil && user.lockedUntil.getTime() > now) {
@@ -170,8 +174,10 @@ export async function authRoutes(app: FastifyInstance) {
       const valid = validLocal || viaCrm;
       // Convite ainda não ativado: o login pelo CRM ativa a conta (como a ativação pelo link do convite).
       const canSignIn = SESSION_STATUSES.includes(user.status) || (viaCrm && user.status === "invited");
-      if (!valid || !canSignIn) {
-        if (canSignIn) {
+      // Acesso só pelo CRM: e-mail e senha valem apenas para administradores (entrada de emergência, com MFA).
+      const allowedHere = !config.crmOnlyAccess || user.role === "admin";
+      if (!valid || !canSignIn || !allowedHere) {
+        if (canSignIn && !valid) {
           const failed = user.failedLoginCount + 1;
           const lock = failed >= security.maxFailedLogins;
           await db
@@ -184,9 +190,9 @@ export async function authRoutes(app: FastifyInstance) {
           outcome: "failure",
           actorId: user.id,
           actorEmail: user.email,
-          metadata: { reason: !canSignIn ? `status_${user.status}` : crm && !crm.ok && crm.reason !== "invalid" ? `crm_${crm.reason}` : "bad_password" },
+          metadata: { reason: !canSignIn ? `status_${user.status}` : !valid ? (crm && !crm.ok && crm.reason !== "invalid" ? `crm_${crm.reason}` : "bad_password") : "crm_only_access" },
         });
-        throw (canSignIn ? crmRefusal(crm) : null) ?? new HttpError(401, "invalid_credentials", INVALID_LOGIN);
+        throw (canSignIn ? crmRefusal(crm) : null) ?? new HttpError(401, "invalid_credentials", config.crmOnlyAccess ? CRM_ONLY_LOGIN : INVALID_LOGIN);
       }
 
       let signedIn = user;
@@ -200,6 +206,58 @@ export async function authRoutes(app: FastifyInstance) {
       }
       await audit(req, "auth.login", { actorId: user.id, actorEmail: user.email, metadata: viaCrm ? { via: "crm" } : undefined });
       return loginResponse(req, reply, signedIn!);
+    },
+  );
+
+  /**
+   * Login único pelo menu Treinamentos do CRM: o CRM assina um token de 60 segundos com quem está logado lá.
+   * Vale uma vez só; cria a conta no primeiro acesso (perfil equivalente) e respeita desligamentos e o MFA.
+   * Qualquer recusa volta para a tela de entrada com o motivo, sem nova tentativa automática (evita laços).
+   */
+  app.get(
+    "/api/auth/crm-sso",
+    { config: { public: true, allowPartial: true, rateLimit: { max: 30, timeWindow: "1 minute" } } },
+    async (req, reply) => {
+      const q = req.query as { token?: unknown; next?: unknown };
+      const next = safeNextPath(q.next);
+      reply.header("Cache-Control", "no-store").header("Referrer-Policy", "no-referrer");
+      const fail = async (motivo: string, metadata: Record<string, unknown> = {}, actor: { actorId?: string; actorEmail?: string } = {}) => {
+        await audit(req, "auth.login", { outcome: "failure", ...actor, metadata: { via: "crm_sso", reason: motivo, ...metadata } });
+        return reply.redirect(`/entrar?sso=${motivo}`, 302);
+      };
+      if (!config.crmSso) return fail("desligado");
+      const check = verifyCrmSsoToken(typeof q.token === "string" ? q.token : "", config.crmSso.secret);
+      if (!check.ok) return fail(check.reason === "expired" ? "expirado" : "invalido", { detail: check.reason });
+      const c = check.claims;
+      const [fresh] = await db.insert(ssoTokens).values({ jti: c.jti, expiresAt: new Date(c.exp * 1000) }).onConflictDoNothing().returning({ jti: ssoTokens.jti });
+      if (!fresh) return fail("reutilizado", {}, { actorEmail: c.email });
+
+      let [user] = await db.select().from(users).where(sql`lower(${users.email}) = ${c.email}`).limit(1);
+      if (user && offboardingDue(user, Date.now())) {
+        await executeOffboarding(db, user.id, { by: user.offboardedBy, reason: user.offboardReason, at: user.offboardAt! });
+        await audit(req, "user.offboarded", { targetType: "user", targetId: user.id, metadata: { scheduled: true, trigger: "login" } });
+        user.status = "inactive";
+      }
+      if (!user) {
+        user = await provisionFromCrm(req, { name: c.name, email: c.email, crmRole: c.role, jobTitle: c.job_title ?? null });
+      } else if (user.status === "invited") {
+        const status = user.approvalRequired ? "pending_approval" : "active";
+        [user] = await db.update(users).set({ status }).where(eq(users.id, user.id)).returning();
+        await audit(req, "auth.invite.accepted", { actorId: user!.id, actorEmail: user!.email, metadata: { via: "crm_sso", awaitingApproval: status === "pending_approval" } });
+        if (status === "pending_approval") await notifyPendingApproval(user!, "ativou o acesso pelo menu Treinamentos do CRM");
+      }
+      if (!SESSION_STATUSES.includes(user!.status)) return fail("sem_acesso", { status: user!.status }, { actorId: user!.id, actorEmail: user!.email });
+
+      // Outra pessoa já logada neste navegador: encerra aquela sessão antes de abrir a nova.
+      if (req.auth) await revokeSession(db, req.auth.session.id, "sso_switch");
+      await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, user!.id));
+      await audit(req, "auth.login", { actorId: user!.id, actorEmail: user!.email, metadata: { via: "crm_sso", crmRole: c.role } });
+      const { status } = await loginResponse(req, reply, user!);
+      const target =
+        status === "ok"
+          ? next
+          : `/entrar/${status === "mfa_required" ? "verificacao" : "configurar-mfa"}?next=${encodeURIComponent(next)}`;
+      return reply.redirect(target, 302);
     },
   );
 

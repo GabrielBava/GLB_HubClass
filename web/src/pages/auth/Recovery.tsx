@@ -132,7 +132,7 @@ export function ResetPasswordPage() {
 }
 
 const steps = (platform: string) => [
-  `Você receberá um convite no seu e-mail corporativo, enviado pelo administrador do ${platform}. Não há cadastro aberto.`,
+  `Você receberá um convite no seu e-mail corporativo, enviado pelo administrador da plataforma (${platform}). Não há cadastro aberto.`,
   "Abra o link do convite (ele é pessoal, de uso único e tem validade limitada).",
   "Crie uma senha segura seguindo as orientações da tela.",
   "Líderes e administradores configuram a verificação em duas etapas com um aplicativo autenticador.",
@@ -143,7 +143,7 @@ export function OnboardingStepsAside({ title }: { title?: string }) {
   const { branding } = useBranding();
   return (
     <div className="space-y-6">
-      <h2 className="display-title text-[1.75rem] sm:text-[2rem]">{title ?? `Como ativar seu acesso ao ${branding.platformName}?`}</h2>
+      <h2 className="display-title text-[1.75rem] sm:text-[2rem]">{title ?? "Como ativar seu acesso à plataforma?"}</h2>
       <p className="text-base font-light text-muted">Boas-vindas! Siga os passos abaixo para ativar seu acesso:</p>
       <ol className="space-y-4 text-[15px] leading-relaxed text-muted">
         {steps(branding.platformName).map((s, i) => (
@@ -158,10 +158,9 @@ export function OnboardingStepsAside({ title }: { title?: string }) {
 }
 
 export function FirstAccessManualPage() {
-  const { branding } = useBranding();
   return (
     <AuthLayout aside={<OnboardingStepsAside />}>
-      <AuthTitle title="Primeiro acesso" subtitle={`O acesso ao ${branding.platformName} é liberado por convite. Se você ainda não recebeu, fale com seu líder ou com a área de Pessoas.`} />
+      <AuthTitle title="Primeiro acesso" subtitle="O acesso à plataforma é liberado por convite. Se você ainda não recebeu, fale com seu líder ou com a área de Pessoas." />
       <div className="space-y-3 text-sm text-muted">
         <p>Já recebeu o convite? Abra o link do e-mail para criar sua senha.</p>
         <p>Esqueceu a senha de uma conta já ativa? Use a recuperação de acesso.</p>

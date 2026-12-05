@@ -16,10 +16,14 @@ export interface Branding {
   logoDarkUrl: string | null;
   /** O login aceita o mesmo e-mail e senha do CRM da Vero. */
   loginWithCrm?: boolean;
+  /** Acesso só pelo CRM: a entrada é o menu Treinamentos do CRM (login único). */
+  accessViaCrmOnly?: boolean;
+  /** Endereço do CRM que abre a plataforma já logada (ou leva à LP, sem login no CRM). */
+  crmEntryUrl?: string | null;
 }
 
 export const FALLBACK_BRANDING: Branding = {
-  platformName: "Vero Class",
+  platformName: "Vero Academy",
   organizationName: "Vero Consórcios",
   tagline: "Universidade corporativa da Vero Consórcios. Aprender, praticar e executar.",
   loginMessage: "Acesse seu ambiente de aprendizado e desenvolvimento.",
@@ -34,6 +38,8 @@ type ThemePref = "light" | "dark" | "system";
 
 interface BrandingContextValue {
   branding: Branding;
+  /** A identidade veio do servidor (até lá, valem os padrões). */
+  loaded: boolean;
   theme: ThemePref;
   setTheme: (t: ThemePref) => void;
   isDark: boolean;
@@ -216,7 +222,7 @@ function readPref(): ThemePref | null {
 }
 
 export function BrandingProvider({ children }: { children: ReactNode }) {
-  const { data } = useQuery({ queryKey: ["branding"], queryFn: () => api.get<Branding>("/api/public/branding"), staleTime: 5 * 60_000 });
+  const { data, isFetched } = useQuery({ queryKey: ["branding"], queryFn: () => api.get<Branding>("/api/public/branding"), staleTime: 5 * 60_000 });
   const branding = data ?? FALLBACK_BRANDING;
   const [pref, setPref] = useState<ThemePref | null>(readPref);
   const theme = pref ?? branding.defaultMode;
@@ -254,7 +260,7 @@ export function BrandingProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ branding, theme, setTheme, isDark }), [branding, theme, setTheme, isDark]);
+  const value = useMemo(() => ({ branding, loaded: isFetched, theme, setTheme, isDark }), [branding, isFetched, theme, setTheme, isDark]);
   return <BrandingContext.Provider value={value}>{children}</BrandingContext.Provider>;
 }
 
