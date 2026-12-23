@@ -59,7 +59,13 @@ export async function publicRoutes(app: FastifyInstance) {
     if (database === "sem tabelas") problems.push("O banco está conectado, mas as tabelas não existem: faça Redeploy (o build cria as tabelas).");
     if (database === "sem conexão") problems.push("Sem conexão com o banco: confira o Neon em Storage (ligado a este ambiente) e faça Redeploy.");
     if (administrator === false) {
-      problems.push("Nenhum administrador: cadastre BOOTSTRAP_ADMIN_EMAIL e BOOTSTRAP_ADMIN_PASSWORD e faça Redeploy, ou use /configuracao-inicial com o SETUP_TOKEN.");
+      problems.push(
+        config.crmSso
+          ? "Nenhum administrador ainda: o primeiro administrador do CRM que abrir o menu Treinamentos vira administrador aqui (ou use /configuracao-inicial com o SETUP_TOKEN)."
+          : config.serverless
+            ? "Nenhum administrador: cadastre BOOTSTRAP_ADMIN_EMAIL e BOOTSTRAP_ADMIN_PASSWORD e faça Redeploy, ou use /configuracao-inicial com o SETUP_TOKEN."
+            : "Nenhum administrador: rode o instalador de novo com BOOTSTRAP_ADMIN_EMAIL e BOOTSTRAP_ADMIN_PASSWORD, ou use /configuracao-inicial com o SETUP_TOKEN.",
+      );
     }
     if (storage.kind === "vercel-blob" && !process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) {
       problems.push("Armazenamento de arquivos não conectado: crie a loja Blob como Private em Storage, ligue à Production e faça Redeploy.");
