@@ -162,10 +162,6 @@ $([ -n "$CRM_IP_FIXO" ] && [ -n "$CRM_HOST" ] && printf '    extra_hosts:\n     
         max-size: "10m"
         max-file: "3"
 
-  caddy:
-    depends_on:
-      - academy
-
 volumes:
   academy_db:
   academy_data:
@@ -237,9 +233,14 @@ cmp -s Caddyfile "Caddyfile.antes-da-academy-$AGORA" && cmp -s .env ".env.antes-
   && rm -f "Caddyfile.antes-da-academy-$AGORA" ".env.antes-da-academy-$AGORA"
 
 etapa "Subindo a Academy"
-docker compose up -d --remove-orphans
+# O Caddy (e com ele o WhatsApp) fica de pé mesmo se a Academy não subir: ela sobe à parte, e o Caddy só recarrega
+docker compose up -d --no-deps caddy >/dev/null 2>&1 || true
+ACADEMY_SUBIU=1
+docker compose up -d academy-db academy || ACADEMY_SUBIU=0
+docker compose up -d --no-deps caddy >/dev/null 2>&1 || true
 docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
   || docker compose restart caddy >/dev/null 2>&1 || true
+[ "$ACADEMY_SUBIU" = 1 ] || aviso "a Academy não subiu (o WhatsApp continua no ar). Veja: vero-academy registros"
 
 if [ -n "${BOOTSTRAP_ADMIN_EMAIL:-}" ] && [ -n "${BOOTSTRAP_ADMIN_PASSWORD:-}" ]; then
   docker compose exec -T -e BOOTSTRAP_ADMIN_EMAIL="$BOOTSTRAP_ADMIN_EMAIL" -e BOOTSTRAP_ADMIN_PASSWORD="$BOOTSTRAP_ADMIN_PASSWORD" \
