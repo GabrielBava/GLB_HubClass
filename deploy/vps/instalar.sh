@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-# Vero Academy — instalação num servidor VPS Ubuntu 22.04 ou 24.04 (ex.: VPS da HostGator), com HTTPS no subdomínio.
+# Vero Academy — instalação num servidor VPS Ubuntu 22.04 ou 24.04 (Locaweb, HostGator ou outra), com HTTPS no subdomínio.
+#
+# Duas formas, escolhidas sozinhas:
+#   - VPS que já roda o conector do WhatsApp Lite do CRM (pasta /opt/vero-whatsapp, como a VPS da Locaweb): a Academy
+#     entra no mesmo Docker, atrás do mesmo Caddy (deploy/vps/instalar-com-conector.sh). Nada do WhatsApp é desligado.
+#   - VPS sem o conector: Node.js, PostgreSQL e Caddy instalados direto no sistema (o restante deste arquivo).
 #
 # Uso (como root, dentro da pasta do sistema baixada do GitHub):
 #   sudo DOMINIO=academy.veroconsorciosbr.com.br \
@@ -34,6 +39,15 @@ WORD="${WORD:-0}"
 
 falha() { echo "ERRO: $*" >&2; exit 1; }
 [ "$(id -u)" -eq 0 ] || falha "rode como root: sudo DOMINIO=... bash deploy/vps/instalar.sh"
+# VPS que já roda o conector do WhatsApp Lite do CRM (e o n8n), como a da Locaweb: o Caddy dele ocupa as portas 80 e
+# 443, então a Academy entra no mesmo Docker Compose, atrás dele (MODO=servidor força a instalação comum).
+if [ -f "${VERO_PASTA:-/opt/vero-whatsapp}/docker-compose.yml" ] && [ "${MODO:-}" != "servidor" ]; then
+  echo "==> Conector do WhatsApp encontrado nesta VPS: a Academy vai rodar junto dele, atrás do mesmo Caddy."
+  exec bash "$(dirname "$0")/instalar-com-conector.sh"
+fi
+if command -v ss >/dev/null 2>&1 && ss -Hltn '( sport = :443 )' 2>/dev/null | grep -q . && ! systemctl is-active --quiet caddy 2>/dev/null; then
+  falha "a porta 443 já está em uso por outro programa nesta VPS (outro servidor web?). Libere a porta ou fale com o suporte antes de instalar."
+fi
 command -v apt-get >/dev/null 2>&1 || falha "este instalador é para Ubuntu (escolha Ubuntu 22.04 ou 24.04 ao contratar a VPS)."
 [ -n "$DOMINIO" ] || falha "informe o subdomínio: DOMINIO=academy.veroconsorciosbr.com.br"
 [ -f "$APP_DIR/package.json" ] || falha "rode a partir da pasta do sistema (git clone ... && cd ... && bash deploy/vps/instalar.sh)."

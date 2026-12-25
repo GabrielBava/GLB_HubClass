@@ -16,7 +16,8 @@ Esta é a **Fase 1 (MVP operacional)**: autenticação real, banco de dados rela
 - Requisitos implementados, pendentes e dependentes de infraestrutura: [`docs/REQUISITOS.md`](docs/REQUISITOS.md)
 - Capturas de tela (computador e celular): [`docs/capturas/`](docs/capturas)
 - **Publicar na Vercel** (banco Neon, arquivos no Vercel Blob privado, produção vazia): [`docs/DEPLOY-VERCEL.md`](docs/DEPLOY-VERCEL.md)
-- **Hospedar numa VPS (ex.: HostGator) com subdomínio próprio** (`academy.veroconsorciosbr.com.br`), com instalador automático, HTTPS e backup diário: [`docs/HOSTGATOR-VPS.md`](docs/HOSTGATOR-VPS.md)
+- **Hospedar na VPS da Locaweb, junto do WhatsApp Lite do CRM** (`academy.veroconsorciosbr.com.br`), com instalador automático, HTTPS e backup diário: [`docs/VPS-LOCAWEB.md`](docs/VPS-LOCAWEB.md)
+- **Hospedar numa VPS só para a Academy (ex.: HostGator)**: [`docs/HOSTGATOR-VPS.md`](docs/HOSTGATOR-VPS.md)
 - **Roteiro para subir os materiais de apoio** pelo painel: [`docs/PUBLICAR-MATERIAIS.md`](docs/PUBLICAR-MATERIAIS.md)
 
 ## Experimentar sem instalar

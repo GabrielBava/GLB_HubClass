@@ -5,6 +5,8 @@ Este roteiro coloca a Vero Academy num **Servidor VPS da HostGator**, no endere�
 - quem não está logado no CRM vai para a LP;
 - os avisos da Academy aparecem no sino do CRM.
 
+> **Já tem a VPS da Locaweb com o WhatsApp Lite do CRM?** Siga [`VPS-LOCAWEB.md`](VPS-LOCAWEB.md): a Academy entra na mesma VPS, sem contratar outra. O instalador é o mesmo e percebe sozinho o conector.
+
 ## Antes de começar: qual plano da HostGator
 
 | Plano | Serve para a Academy? |
