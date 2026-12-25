@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, CalendarClock, Copy, DoorClosed, KeyRound, Lock, LogOut, Mail, Plus, Search, ShieldOff, UserCheck, UserX } from "lucide-react";
+import { ArrowLeft, CalendarClock, Copy, DoorClosed, KeyRound, Link2, Lock, LogOut, Mail, Plus, RefreshCw, Search, ShieldOff, UserCheck, UserX } from "lucide-react";
 import { ROLES, ROLE_LABEL, USER_STATUS, USER_STATUS_LABEL, LEARNER_TRACK_STATUS_LABEL, type LearnerTrackStatus, type Role, type UserStatus } from "../../../../shared/domain";
 import { useToast } from "../../components/toast";
 import { Alert, Badge, Button, Card, CardHeader, Checkbox, ConfirmButton, EmptyState, ErrorState, Field, Input, KeyValue, Modal, PageHeader, PageLoader, Select, TableWrap, Textarea, td, th } from "../../components/ui";
 import { api, ApiError } from "../../lib/api";
+import { useBranding } from "../../lib/branding";
 import { formatDate, formatDateTime, relativeTime } from "../../lib/format";
 import { useAction, useApi, useDebounced, useDocumentTitle } from "../../lib/hooks";
 import { NotFoundPage } from "../Errors";
@@ -24,6 +25,7 @@ interface UserRow {
   lockedUntil: string | null;
   approvalRequired: boolean;
   offboardAt: string | null;
+  crmLinked: boolean;
 }
 export interface Org {
   departments: { id: string; name: string }[];
@@ -55,7 +57,20 @@ function InviteResult({ link, onClose, kind = "invite" }: { link: string | null;
   );
 }
 
+interface CrmSyncSummary {
+  total: number;
+  created: number;
+  updated: number;
+  deactivated: number;
+  reactivated: number;
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 export function UsersPage() {
+  const { branding } = useBranding();
+  const viaCrm = !!branding.crmEntryUrl;
+  const toast = useToast();
   const [q, setQ] = useState("");
   const dq = useDebounced(q);
   const [role, setRole] = useState("");
@@ -92,9 +107,43 @@ export function UsersPage() {
       },
     },
   );
+  const syncCrm = useAction(() => api.post<{ summary: CrmSyncSummary }>("/api/admin/crm/sincronizar", {}), {
+    invalidate: ["/api/admin/users", "/api/admin/org"],
+    onSuccess: ({ summary: r }) => {
+      const parts = [
+        r.created && plural(r.created, "pessoa nova", "pessoas novas"),
+        r.updated && plural(r.updated, "atualizada", "atualizadas"),
+        r.deactivated && plural(r.deactivated, "desativada", "desativadas"),
+        r.reactivated && plural(r.reactivated, "reativada", "reativadas"),
+      ].filter(Boolean);
+      toast.success(parts.length ? `Conferido com o CRM: ${parts.join(", ")}.` : `Tudo igual ao CRM (${plural(r.total, "pessoa conferida", "pessoas conferidas")}).`);
+    },
+  });
+  const inviteButton = (
+    <Button icon={Plus} variant={viaCrm ? "outline" : undefined} onClick={() => { setInvite(null); setOpen(true); }}>
+      Convidar usuário
+    </Button>
+  );
   return (
     <div>
-      <PageHeader title="Usuários e convites" description="Cadastro por convite: não há cadastro público. Administradores e líderes usam verificação em duas etapas." actions={<Button icon={Plus} onClick={() => { setInvite(null); setOpen(true); }}>Convidar usuário</Button>} />
+      <PageHeader
+        title="Usuários e convites"
+        description={
+          viaCrm
+            ? "As pessoas vêm do CRM: quem tem o módulo Treinamentos lá entra pelo menu Treinamentos. Perfil, equipe, liderança e cargo seguem o CRM; desativar no CRM tranca o acesso aqui."
+            : "Cadastro por convite: não há cadastro público. Administradores e líderes usam verificação em duas etapas."
+        }
+        actions={
+          viaCrm ? (
+            <div className="flex flex-wrap gap-2">
+              <Button icon={RefreshCw} loading={syncCrm.isPending} onClick={() => syncCrm.mutate(undefined)}>Atualizar do CRM</Button>
+              {inviteButton}
+            </div>
+          ) : (
+            inviteButton
+          )
+        }
+      />
       <Card className="mb-4 grid grid-cols-1 gap-2 p-4 sm:grid-cols-[1fr_200px_200px]">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
@@ -113,6 +162,7 @@ export function UsersPage() {
               <tr key={u.id} className="hover:bg-subtle/50">
                 <td className={td}>
                   <Link to={`/admin/usuarios/${u.id}`} className="font-medium hover:text-primary">{u.name}</Link>
+                  {u.crmLinked && <Badge tone="info" icon={Link2} className="ml-2">CRM</Badge>}
                   <p className="text-xs text-muted">{u.email} · {u.code}</p>
                 </td>
                 <td className={td}>{ROLE_LABEL[u.role]}</td>
@@ -187,6 +237,8 @@ interface UserDetail {
     approvedAt: string | null;
     offboardAt: string | null;
     offboardReason: string | null;
+    crmLinked: boolean;
+    crmSyncedAt: string | null;
   };
   leaderAreas: { areaId: string; name: string }[];
   leaderTeams: { teamId: string; name: string }[];
@@ -293,6 +345,14 @@ export function UserDetailPage() {
         <Card>
           <CardHeader title="Dados e organização" action={!edit && <Button size="sm" variant="outline" onClick={() => setEdit({ name: u.name, role: u.role, jobTitleId: u.jobTitleId ?? "", departmentId: u.departmentId ?? "", teamId: u.teamId ?? "" })}>Editar</Button>} />
           <div className="p-5">
+            {u.crmLinked && (
+              <div className="mb-4">
+                <Alert tone="info" title="Vinculado ao CRM">
+                  Nome, perfil, equipe, liderança e cargo seguem o CRM e são atualizados a cada entrada
+                  {u.crmSyncedAt ? ` (última: ${formatDateTime(u.crmSyncedAt)})` : ""}. Para mudar, altere no CRM.
+                </Alert>
+              </div>
+            )}
             {edit ? (
               <div className="space-y-3">
                 <Field label="Nome" htmlFor="e-name"><Input id="e-name" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} /></Field>

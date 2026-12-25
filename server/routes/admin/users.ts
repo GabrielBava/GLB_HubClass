@@ -103,6 +103,8 @@ export async function adminUserRoutes(app: FastifyInstance) {
       createdAt: u.createdAt,
       approvalRequired: u.approvalRequired,
       offboardAt: u.offboardAt,
+      crmLinked: !!u.crmUserId,
+      crmSyncedAt: u.crmSyncedAt,
     }));
   });
 
@@ -185,6 +187,8 @@ export async function adminUserRoutes(app: FastifyInstance) {
         approvedAt: u.approvedAt,
         offboardAt: u.offboardAt,
         offboardReason: u.offboardReason,
+        crmLinked: !!u.crmUserId,
+        crmSyncedAt: u.crmSyncedAt,
       },
       leaderAreas: areas,
       leaderTeams: led,

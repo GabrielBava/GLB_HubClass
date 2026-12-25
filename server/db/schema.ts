@@ -99,6 +99,8 @@ export const teams = pgTable("teams", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull().unique(),
   departmentId: uuid("department_id").references(() => departments.id, { onDelete: "set null" }),
+  /** Equipe espelhada do CRM (id da equipe lá): nome, membros e líder vêm do CRM a cada entrada. */
+  crmId: text("crm_id").unique(),
   createdAt: createdAt(),
 });
 
@@ -142,6 +144,9 @@ export const users = pgTable(
     offboardAt: ts("offboard_at"),
     offboardReason: text("offboard_reason"),
     offboardedBy: uuid("offboarded_by"),
+    /** Conta vinculada ao CRM (id do usuário lá): nome, função, equipe e cargo são atualizados a cada entrada. */
+    crmUserId: text("crm_user_id").unique(),
+    crmSyncedAt: ts("crm_synced_at"),
   },
   (t) => [uniqueIndex("users_email_unique").on(sql`lower(${t.email})`), index("users_team_idx").on(t.teamId)],
 );

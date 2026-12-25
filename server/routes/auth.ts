@@ -12,6 +12,7 @@ import { parse } from "../lib/validate.js";
 import { resetEmail } from "../services/emails.js";
 import { checkCrmLogin, roleFromCrm, type CrmCheck, type CrmUser } from "../services/crm.js";
 import { safeNextPath, verifyCrmSsoToken } from "../services/crm-sso.js";
+import { applyCrmProfile, findCrmUser, lockedByCrm, reactivateFromCrm } from "../services/crm-sync.js";
 import { buildMe } from "../services/me.js";
 import { notifyMany } from "../services/notifications.js";
 import { executeOffboarding, offboardingDue } from "../services/offboarding.js";
@@ -232,7 +233,7 @@ export async function authRoutes(app: FastifyInstance) {
       const [fresh] = await db.insert(ssoTokens).values({ jti: c.jti, expiresAt: new Date(c.exp * 1000) }).onConflictDoNothing().returning({ jti: ssoTokens.jti });
       if (!fresh) return fail("reutilizado", {}, { actorEmail: c.email });
 
-      let [user] = await db.select().from(users).where(sql`lower(${users.email}) = ${c.email}`).limit(1);
+      let user = await findCrmUser(db, c.sub, c.email);
       if (user && offboardingDue(user, Date.now())) {
         await executeOffboarding(db, user.id, { by: user.offboardedBy, reason: user.offboardReason, at: user.offboardAt! });
         await audit(req, "user.offboarded", { targetType: "user", targetId: user.id, metadata: { scheduled: true, trigger: "login" } });
@@ -245,8 +246,27 @@ export async function authRoutes(app: FastifyInstance) {
         [user] = await db.update(users).set({ status }).where(eq(users.id, user.id)).returning();
         await audit(req, "auth.invite.accepted", { actorId: user!.id, actorEmail: user!.email, metadata: { via: "crm_sso", awaitingApproval: status === "pending_approval" } });
         if (status === "pending_approval") await notifyPendingApproval(user!, "ativou o acesso pelo menu Treinamentos do CRM");
+      } else if (lockedByCrm(user)) {
+        // Desativada pelo CRM e reativada lá (o CRM só abre a Academy para quem está ativo)
+        user = await reactivateFromCrm(db, user);
+        await audit(req, "user.reactivated_from_crm", { actorId: user.id, actorEmail: user.email, targetType: "user", targetId: user.id });
       }
       if (!SESSION_STATUSES.includes(user!.status)) return fail("sem_acesso", { status: user!.status }, { actorId: user!.id, actorEmail: user!.email });
+
+      // Perfil, equipe, liderança e cargo seguem o CRM a cada entrada
+      const synced = await applyCrmProfile(db, user!, {
+        crmUserId: c.sub,
+        email: c.email,
+        name: c.name,
+        role: c.role,
+        jobTitle: c.job_title ?? null,
+        team: c.team,
+        leads: c.leads,
+      });
+      user = synced.user;
+      if (synced.changed.length) {
+        await audit(req, "user.updated_from_crm", { actorId: user.id, actorEmail: user.email, targetType: "user", targetId: user.id, metadata: { changed: synced.changed } });
+      }
 
       // Outra pessoa já logada neste navegador: encerra aquela sessão antes de abrir a nova.
       if (req.auth) await revokeSession(db, req.auth.session.id, "sso_switch");

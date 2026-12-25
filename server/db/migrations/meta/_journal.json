@@ -43,6 +43,13 @@
       "when": 1796476499872,
       "tag": "0005_login_unico_crm",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798168419188,
+      "tag": "0006_vinculos_do_crm",
+      "breakpoints": true
     }
   ]
 }

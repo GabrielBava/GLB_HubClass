@@ -112,6 +112,7 @@ Com o login único, o item **Treinamentos** do CRM abre a Vero Academy numa nova
 - **Sem login no CRM:** a pessoa vai para a tela inicial do site (LP de consórcios).
 - **Acesso por fora:** a plataforma passa a abrir só por esse caminho. Quem tenta entrar direto pelo endereço da Academy é mandado ao CRM.
 - **Avisos:** os avisos da Academy também chegam ao sino do CRM. Por exemplo, nova dúvida de colaborador para o líder da área e os administradores. O item Treinamentos mostra quantos ainda não foram vistos.
+- **Cadastro espelhado:** cada pessoa entra com o perfil, a equipe, as equipes que lidera e o cargo do CRM. Ao salvar um usuário ou uma equipe no CRM, a Academy é avisada na hora. Desativar alguém no CRM (ou tirar o módulo Treinamentos dessa pessoa) tranca o acesso aqui.
 
 Configuração:
 1. Gere um segredo uma vez: `openssl rand -base64 48`.
@@ -125,8 +126,8 @@ Configuração:
 6. Abra `/api/health` da Academy. Deve aparecer `"crm": "ok"`, `"crmSso": true` e `"crmOnlyAccess": true`.
 
 Como funciona:
-- **Login:** ao clicar em Treinamentos, o CRM assina um token com quem está logado (e-mail, nome e perfil), válido por 60 segundos e uma única vez. A Academy confere a assinatura com o segredo compartilhado. O segredo nunca trafega.
-- **Primeiro acesso:** cria a conta com o perfil equivalente:
+- **Login:** ao clicar em Treinamentos, o CRM assina um token com quem está logado (e-mail, nome, perfil, equipe, equipes que lidera e cargo), válido por 60 segundos e uma única vez. A Academy confere a assinatura com o segredo compartilhado. O segredo nunca trafega.
+- **Perfil (a cada entrada):** segue o CRM:
 
   | Perfil no CRM | Perfil aqui |
   | --- | --- |
@@ -135,9 +136,13 @@ Como funciona:
   | Especialista e leitura | Colaborador |
 
   Se "novos convites aguardam liberação" estiver ligado (Configurações › Primeiro acesso), a conta nova também aguarda.
-- **Contas que já existem aqui:** são reconhecidas pelo e-mail. O perfil e a equipe continuam os definidos aqui.
+- **Equipe e liderança:** cada equipe do CRM existe aqui com o mesmo nome (renomear lá renomeia aqui). O líder da equipe no CRM é líder dela aqui: acompanha o progresso, as validações e as dúvidas do time. Equipes e lideranças criadas só aqui não são mexidas.
+- **Cargo:** o cargo do CRM vira o cargo aqui (filtra as trilhas recomendadas). Sem cargo no CRM, fica o definido aqui.
+- **Contas que já existem aqui:** são ligadas ao CRM pelo e-mail no primeiro acesso. Depois, o vínculo é pelo id do CRM (trocar o e-mail lá atualiza aqui). Em **Usuários**, quem está ligado tem o selo **CRM**.
+- **Atualizações:** o CRM avisa na hora quando alguém muda. A Academy também confere a lista completa a cada 6 horas (e na rotina diária, na Vercel). Para conferir na hora, use **Usuários › Atualizar do CRM**. Pessoas novas no CRM já aparecem aqui antes do primeiro acesso, para receberem trilhas.
+- **Desativado no CRM:** o acesso é trancado na hora (sessões encerradas, liderança removida). O histórico de aprendizagem fica guardado. Reativada no CRM, a pessoa volta a entrar.
 - **Verificação em duas etapas:** administradores e líderes continuam confirmando com o aplicativo autenticador.
-- **Contas desligadas aqui:** continuam bloqueadas, mesmo logadas no CRM.
+- **Contas desligadas aqui:** continuam bloqueadas, mesmo ativas no CRM.
 - **Sair:** a pessoa fica na tela de saída. Para voltar, usa o menu Treinamentos do CRM.
 - **Acesso de emergência:** com o CRM fora do ar, administradores entram em `/entrar?emergencia=1` com o e-mail e a senha da própria plataforma (e a verificação em duas etapas). Para os demais, e-mail e senha não abrem a plataforma.
 - **Voltar a aceitar e-mail e senha para todos:** cadastre `CRM_ONLY_ACCESS=0`.

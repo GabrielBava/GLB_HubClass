@@ -10,6 +10,7 @@ import { directUploadPrefix } from "../lib/upload.js";
 import { parse } from "../lib/validate.js";
 import { inviteEmail } from "../services/emails.js";
 import { processVersion } from "../services/documents/pipeline.js";
+import { pullFromCrm } from "../services/crm-sync.js";
 import { applyRetention } from "../services/maintenance.js";
 import { applyDueOffboardings } from "../services/offboarding.js";
 import type { VercelBlobStorage } from "../services/storage/vercel-blob.js";
@@ -73,7 +74,14 @@ export async function platformRoutes(app: FastifyInstance) {
       await processVersion(app.ctx, v.id).catch((err) => req.log.error({ err, version: v.id }, "falha ao reprocessar documento"));
       documents++;
     }
-    const result = { offboarded, retention, staleUploads, documents, pendingDocuments: pending.length - documents };
+    // Conferência dos usuários com o CRM (o CRM também avisa na hora; isto cobre avisos perdidos)
+    let crm: unknown = null;
+    if (config.crmSso && config.crmUrl) {
+      crm = await pullFromCrm(db, config.crmUrl, config.crmSso.secret, { approvalRequired: (await settings.get("onboarding")).approvalRequired }).catch(
+        (err: Error) => ({ error: err.message }),
+      );
+    }
+    const result = { offboarded, retention, staleUploads, documents, pendingDocuments: pending.length - documents, crm };
     req.log.info({ result }, "rotina diária concluída");
     return { ok: true, ...result };
   });

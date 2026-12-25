@@ -30,7 +30,7 @@ const MeSchema = z.object({
 const TIMEOUT_MS = 8000;
 const COOKIE = "crm_sid";
 
-/** Perfil do CRM → perfil da plataforma (usado só ao criar a conta no primeiro login). */
+/** Perfil do CRM → perfil da plataforma (aplicado a cada entrada pelo CRM e quando o CRM avisa uma alteração). */
 export function roleFromCrm(crmRole: string): Role {
   if (crmRole === "admin") return "admin";
   if (crmRole === "gestor") return "leader";

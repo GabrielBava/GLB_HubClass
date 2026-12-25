@@ -8,12 +8,18 @@ import { z } from "zod";
  *   que vale 60 segundos e uma única vez. O token traz quem está logado no CRM (e-mail, nome e perfil).
  * - Avisos: cada notificação criada aqui também é enviada ao sino do CRM, que abre o Academy já no lugar certo.
  *
- * Do segredo saem duas chaves diferentes (uma por finalidade): a do login nunca trafega, e a dos avisos vai no
+ * - Cadastro: equipe, liderança, cargo, perfil e desligamento vêm do CRM (no login, quando o CRM muda alguém e numa
+ *   conferência periódica). Ver services/crm-sync.ts.
+ *
+ * Do segredo saem chaves diferentes (uma por finalidade): a do login nunca trafega; a dos avisos e a do cadastro vão no
  * cabeçalho Authorization, só por HTTPS.
  */
-export function crmKey(secret: string, purpose: "sso" | "notify"): Buffer {
+export function crmKey(secret: string, purpose: "sso" | "notify" | "sync"): Buffer {
   return createHmac("sha256", secret).update(`vero-academy:${purpose}`).digest();
 }
+
+/** Equipe do CRM (id e nome lá). */
+export const CrmTeamSchema = z.object({ id: z.coerce.string().min(1).max(40), name: z.string().trim().min(1).max(200) });
 
 const ClaimsSchema = z.object({
   iss: z.literal("vero-crm"),
@@ -23,6 +29,9 @@ const ClaimsSchema = z.object({
   name: z.string().trim().min(1).max(200),
   role: z.string().trim().max(40),
   job_title: z.string().nullish(),
+  /** Equipe da pessoa no CRM e equipes que ela lidera (CRMs antigos não enviam: o cadastro fica como está). */
+  team: CrmTeamSchema.nullish(),
+  leads: z.array(CrmTeamSchema).max(50).optional(),
   iat: z.number().int(),
   exp: z.number().int(),
   jti: z.string().min(16).max(100),

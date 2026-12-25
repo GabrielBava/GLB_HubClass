@@ -33,8 +33,11 @@ function startFakeCrm(): Promise<string> {
 
 function token(over: Partial<CrmSsoClaims> = {}, secret = SECRET) {
   const now = Math.floor(Date.now() / 1000);
+  const email = over.email ?? "ana.crm@vero.com.br";
+  // Cada pessoa tem o seu id no CRM (aqui, derivado do e-mail)
+  const sub = over.sub ?? `crm-${email}`;
   return signCrmSsoToken(
-    { iss: "vero-crm", aud: "vero-academy", sub: "7", email: "ana.crm@vero.com.br", name: "Ana do CRM", role: "consultor", job_title: null, iat: now, exp: now + 60, jti: randomBytes(16).toString("base64url"), ...over },
+    { iss: "vero-crm", aud: "vero-academy", sub, email, name: "Ana do CRM", role: "consultor", job_title: null, iat: now, exp: now + 60, jti: randomBytes(16).toString("base64url"), ...over },
     secret,
   );
 }

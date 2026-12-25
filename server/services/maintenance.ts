@@ -2,6 +2,7 @@ import { and, lt, sql } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import type { DB } from "../db/client.js";
 import { auditLogs, notifications, readingSessions, sessions, ssoTokens } from "../db/schema.js";
+import { pullFromCrm } from "./crm-sync.js";
 import { applyDueOffboardings } from "./offboarding.js";
 
 const DAY = 86_400_000;
@@ -52,8 +53,25 @@ export function startMaintenance(app: FastifyInstance) {
       .catch((err) => app.log.error({ err }, "falha ao executar desligamentos agendados"));
   }, 10 * 60_000);
   offboard.unref();
+  // Conferência com o CRM a cada 6 horas (o CRM também avisa na hora; isto cobre avisos perdidos)
+  const { config } = app.ctx;
+  const crm = config.crmSso && config.crmUrl ? { url: config.crmUrl, secret: config.crmSso.secret } : null;
+  const crmRun = async () => {
+    if (!crm) return;
+    try {
+      const { approvalRequired } = await app.ctx.settings.get("onboarding");
+      const summary = await pullFromCrm(app.ctx.db, crm.url, crm.secret, { approvalRequired });
+      app.log.info({ summary }, "usuários conferidos com o CRM");
+    } catch (err) {
+      app.log.warn({ err: (err as Error).message }, "não foi possível conferir os usuários com o CRM");
+    }
+  };
+  const crmTimer = setInterval(crmRun, 6 * 3_600_000);
+  crmTimer.unref();
+  setTimeout(crmRun, 2 * 60_000).unref();
   app.addHook("onClose", async () => {
     clearInterval(timer);
     clearInterval(offboard);
+    clearInterval(crmTimer);
   });
 }

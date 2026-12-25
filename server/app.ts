@@ -44,6 +44,8 @@ declare module "fastify" {
     public?: boolean;
     /** Rota acessível com sessão parcial, antes de concluir o MFA. */
     allowPartial?: boolean;
+    /** Chamada de outro servidor (sem navegador, sem cookie): dispensa a origem; a rota exige a chave própria. */
+    serverToServer?: boolean;
   }
 }
 
@@ -142,7 +144,7 @@ export async function buildApp(config: AppConfig, opts: { database?: Database; s
   app.addHook("onRequest", async (req) => {
     if (!req.url.startsWith("/api/")) return;
     const routeConfig = req.routeOptions.config ?? {};
-    if (UNSAFE_METHODS.has(req.method)) {
+    if (UNSAFE_METHODS.has(req.method) && !(routeConfig.serverToServer && !req.headers.cookie)) {
       if (!originAllowed(req, config.allowedOrigins)) {
         throw new HttpError(403, "bad_origin", "Origem da requisição não autorizada.");
       }

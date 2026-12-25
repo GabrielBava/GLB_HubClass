@@ -29,6 +29,8 @@ Para gerar de novo: `npm run seed`, servidor em execução, `npm run demo:record
 
 ## Acesso de colaboradores
 
+- **Só pelo CRM (com o login único ligado):** a Academy é exclusiva de colaboradores internos. Abre pelo menu **Treinamentos** do CRM, já logada com a conta de lá. Quem não está logado no CRM vai para a LP de consórcios; acesso direto pelo endereço da Academy é mandado ao CRM.
+- **Cadastro espelhado do CRM:** perfil (administrador, gestor → líder, demais → colaborador), equipe, liderança de equipe e cargo seguem o CRM a cada entrada e a cada alteração lá. Desativar alguém no CRM tranca o acesso aqui na hora. Configuração em [`docs/DEPLOY-VERCEL.md`](docs/DEPLOY-VERCEL.md), seção 6.1.
 - **Convite e primeiro acesso:** o administrador convida. Em Configurações › Primeiro acesso, define se o primeiro acesso é obrigatório e se novos convites aguardam liberação depois da ativação (ajustável em cada convite).
 - **Liberação:** quem aguarda liberação faz o primeiro acesso, mas só estuda depois que um administrador libera em Usuários. Os administradores são avisados.
 - **Desligamento:** na ficha do usuário, imediato ou agendado, com motivo. Tranca o acesso, encerra sessões, invalida links e remove lideranças, preservando o histórico.

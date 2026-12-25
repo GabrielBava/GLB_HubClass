@@ -5,6 +5,7 @@ import { assessmentRoutes } from "./assessments.js";
 import { authRoutes } from "./auth.js";
 import { catalogRoutes } from "./catalog.js";
 import { communityRoutes } from "./community.js";
+import { crmIntegrationRoutes } from "./crm-integration.js";
 import { dashboardRoutes } from "./dashboard.js";
 import { leaderRoutes } from "./leader.js";
 import { notesRoutes } from "./notes.js";
@@ -24,6 +25,7 @@ export async function registerRoutes(app: FastifyInstance) {
     publicRoutes,
     platformRoutes,
     authRoutes,
+    crmIntegrationRoutes,
     accountRoutes,
     dashboardRoutes,
     catalogRoutes,
