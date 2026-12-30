@@ -138,3 +138,16 @@ Ajustes, se houver, na revisão linha a linha.
 - Quem assina o certificado (nome e cargo)? Com assinatura em imagem?
 - A carga horária é informada à mão em cada trilha, ou calculada pelo tempo estimado?
 - Haverá certificado também para os cursos externos no futuro, com o mesmo modelo?
+
+### 7. Recomendações de leitura e Biblioteca, com "modelos" (30/12/2026)
+**Pedido:** manter as recomendações de leitura e a Biblioteca, e ter também "os modelos". O Gabriel vai experimentar a tela para entender melhor.
+
+**Como está hoje:**
+- O Início tem o bloco "Recomendações de leitura", com um link para a Biblioteca.
+- A Biblioteca aceita livro, artigo, e-book, publicação, vídeo, podcast e link.
+- Não existe um tipo "modelo".
+
+**Pergunta em aberto:** o que são "os modelos"?
+- Modelos de documentos para baixar e usar no dia a dia (proposta, contrato, roteiro de abordagem, mensagens de WhatsApp, planilhas)?
+- Ou outra coisa?
+- Se forem documentos: entra o tipo "Modelo" na Biblioteca, com arquivo para baixar e um filtro próprio.
