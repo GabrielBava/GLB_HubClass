@@ -214,7 +214,6 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 
 **A fazer na execução:** nada na fase operacional. Os ajustes visuais ficam para a fase final (Liquid Glass). Na revisão linha a linha, confirmar se falta algo na página da trilha.
 
-
 ## Fase final: Liquid Glass (design)
 **Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
 - Fica bem separado e é a última etapa, depois de a plataforma estar operacional.
