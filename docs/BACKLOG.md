@@ -267,11 +267,25 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 - Botão "Marcar este momento": guarda o minuto e a anotação. A lista de marcações fica ao lado do vídeo; clicar volta ao minuto.
 - As marcações aparecem também em "Minhas anotações", junto das anotações das apostilas.
 
-**Perguntas em aberto:**
-- Onde ficam os vídeos: enviados para a própria plataforma, ou num serviço de vídeo (YouTube não listado, Vimeo, Panda Video)?
-  - Enviar à plataforma protege mais, mas pesa no servidor.
-  - Os serviços de vídeo são mais leves.
-- Qual tempo mínimo padrão: 80%, 90% ou o vídeo inteiro?
+**Decidido (30/12/2026):**
+- **Tempo mínimo: 80%** do vídeo, contado pelo tempo realmente assistido.
+- **Hospedagem: YouTube.** O Gabriel posta no YouTube e coloca o link na plataforma.
+  - O vídeo precisa estar como **"Não listado"**, e não como "Privado": o YouTube não deixa vídeo privado tocar dentro de outro site.
+  - No não listado, só quem tem o link assiste, e ele não aparece em buscas nem no canal.
+
+**Como fica na execução:**
+- O vídeo do YouTube toca dentro da Academy pelo player oficial do YouTube.
+- Esse player permite à plataforma:
+  - medir o tempo assistido (regra dos 80%);
+  - levar ao minuto marcado (marcações por tempo).
+- Controles próprios da Academy por cima do vídeo: tocar, pausar, marcar momento e velocidade. Assim dá para impedir que a pessoa pule o vídeo antes dos 80%.
+- Marca d'água com o nome e o código da pessoa por cima do vídeo, como nas apostilas, para desencorajar gravar a tela.
+- No cadastro do conteúdo, o administrador só cola o link do YouTube.
+
+**Limites do YouTube (conhecidos e aceitos para a fase interna):**
+- Quem tiver o link do vídeo não listado consegue assistir fora da Academy. Não dá para impedir 100% que alguém copie e repasse o link. O termo de confidencialidade (item 1) cobre isso.
+- O YouTube não impede programas de terceiros de baixar o vídeo.
+- **Para os cursos externos e pagos (futuro):** trocar para um serviço com bloqueio por domínio, em que o vídeo só toca dentro da Academy, e proteção contra download, como Panda Video ou Vimeo. A plataforma deve aceitar os dois tipos de link para essa troca não exigir refazer nada.
 
 ## Fase final: Liquid Glass (design)
 **Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
