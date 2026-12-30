@@ -224,6 +224,55 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 - Botão "Ver como colaborador" na trilha, para conferir o que o especialista enxerga.
 - Mostrar na lista do administrador quando a apostila ainda está "Na fila", "Processando" ou "Falhou".
 
+### 11. Leitor de apostilas em PDF: sumário à esquerda e rolagem contínua (30/12/2026)
+**Pedido:** dentro do módulo, a apostila em PDF tem que funcionar como um livro online. O objetivo é treinar as pessoas a ler, anotar e fazer.
+- **Sumário à esquerda:** mostra o que vai ser falado e o que tem em cada página, para a pessoa se localizar antes e depois do ponto em que está.
+- **Seletor de página:** de 1 até a última, para ir direto à página escolhida (por exemplo, a 8).
+- **Rolagem contínua:** a pessoa rola para baixo e as páginas vão passando, sem precisar clicar página a página. O indicador acompanha a rolagem ("9 de 16").
+- **Manter:** anotações, marcações e comentários na apostila.
+- **Proteção:** sem download, sem baixar e sem acesso fora da plataforma (itens 1 e 7).
+
+**Como está hoje:**
+- O leitor tem o painel "Sumário", mas ele só mostra os títulos se o PDF já vier com sumário interno (marcadores do PDF). Embaixo há uma grade com os números das páginas.
+- A leitura é **uma página por vez**: precisa clicar para passar. O Gabriel achou isso ruim e feio.
+- O indicador "Página X de Y · % lido" já existe.
+- Já existem anotações, marcadores e comentários por página, e a marca d'água individual. Não existe download.
+
+**A fazer na execução:**
+- Trocar para rolagem contínua, carregando as páginas conforme a pessoa rola, e atualizando "X de Y" e o progresso pela página visível.
+- Sumário sempre presente, com o título de cada página:
+  - vem do sumário do PDF quando existir;
+  - senão, do primeiro título encontrado na página;
+  - o administrador pode ajustar.
+- Campo "Ir para a página" (de 1 ao total), além da grade de páginas.
+- Manter a proteção atual: páginas como imagem com marca d'água, sem arquivo para baixar.
+
+### 12. Vídeo dentro da plataforma, com tempo mínimo e marcações por minuto (30/12/2026)
+**Pedido:**
+- Quando o conteúdo for vídeo, ele toca dentro da plataforma.
+- Tem um **tempo mínimo** para contar como assistido, com configurações de capacitação.
+- **Marcações por tempo:** em 2:31 a pessoa marca o momento e escreve a anotação do que achou interessante.
+- Cada marcação fica guardada com o minuto exato, como nas anotações da apostila, para a pessoa voltar direto àquele ponto e lembrar por que marcou.
+- **Proteção:** sem download nem acesso fora da plataforma.
+
+**Como está hoje:** o vídeo **não toca na plataforma**. Aparece o aviso "Reprodução integrada prevista para a Fase 2", um botão "Abrir conteúdo" (link externo) e "Marcar como concluído". As anotações só existem por página, para apostilas.
+
+**A fazer na execução:**
+- Player de vídeo dentro da plataforma, sem botão de download, tocando o vídeo enviado à plataforma ou de um serviço de vídeo com link privado.
+- Tempo mínimo configurável por vídeo (por exemplo, 90% assistido), contado pelo tempo realmente assistido. Pular para o fim não conta.
+- Configurações por vídeo:
+  - se a pessoa pode avançar o vídeo antes de assistir;
+  - a velocidade máxima;
+  - se o vídeo é obrigatório para concluir o módulo.
+- Botão "Marcar este momento": guarda o minuto e a anotação. A lista de marcações fica ao lado do vídeo; clicar volta ao minuto.
+- As marcações aparecem também em "Minhas anotações", junto das anotações das apostilas.
+
+**Perguntas em aberto:**
+- Onde ficam os vídeos: enviados para a própria plataforma, ou num serviço de vídeo (YouTube não listado, Vimeo, Panda Video)?
+  - Enviar à plataforma protege mais, mas pesa no servidor.
+  - Os serviços de vídeo são mais leves.
+- Qual tempo mínimo padrão: 80%, 90% ou o vídeo inteiro?
+
 ## Fase final: Liquid Glass (design)
 **Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
 - Fica bem separado e é a última etapa, depois de a plataforma estar operacional.
