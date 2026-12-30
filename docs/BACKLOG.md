@@ -197,3 +197,16 @@ Ajustes, se houver, na revisão linha a linha.
 - Quando o Liquid Glass entrar (item 4), aplicar também aqui.
 
 **Pergunta em aberto:** a área bloqueada mostra só o nome e o "Em breve", ou também uma prévia do que vai ter (por exemplo, os nomes das trilhas futuras)?
+
+### 9. Catálogo de trilhas: manter (30/12/2026)
+O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e organiza bem:
+- **Áreas de conhecimento:** a visão geral, por área (item 8).
+- **Catálogo de trilhas:** cada trilha abre com mais detalhes:
+  - os módulos;
+  - como a trilha funciona;
+  - a carga estimada;
+  - os objetivos.
+
+**Como está hoje:** a página da trilha já mostra a carga estimada, a lista de módulos (com o progresso, o tempo e o motivo do bloqueio, quando houver) e os objetivos.
+
+**A fazer na execução:** só ajustes visuais junto do Liquid Glass (item 4). Na revisão linha a linha, confirmar se falta algo na página da trilha.
