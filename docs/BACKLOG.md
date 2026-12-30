@@ -274,17 +274,21 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
   - No não listado, só quem tem o link assiste, e ele não aparece em buscas nem no canal.
 
 **Como fica na execução:**
-- O vídeo do YouTube toca dentro da Academy pelo player oficial do YouTube.
-- Esse player permite à plataforma:
+- No cadastro do conteúdo de vídeo, o administrador cola o link do YouTube. A plataforma busca sozinha o título e a capa. A duração vem do próprio player.
+- O vídeo toca dentro da Academy pelo player oficial do YouTube. Esse player permite à plataforma:
   - medir o tempo assistido (regra dos 80%);
   - levar ao minuto marcado (marcações por tempo).
-- Controles próprios da Academy por cima do vídeo: tocar, pausar, marcar momento e velocidade. Assim dá para impedir que a pessoa pule o vídeo antes dos 80%.
-- Marca d'água com o nome e o código da pessoa por cima do vídeo, como nas apostilas, para desencorajar gravar a tela.
-- No cadastro do conteúdo, o administrador só cola o link do YouTube.
+- Pedido do Gabriel: **não deixar a pessoa abrir o vídeo direto no YouTube**. Ele fica só na tela da Academy.
+  - A Academy não mostra o link em lugar nenhum.
+  - Os controles do YouTube ficam escondidos, e os controles da Academy (tocar, pausar, marcar momento, velocidade) ficam **abaixo** do vídeo, não por cima. Assim dá para impedir que a pessoa pule o vídeo antes dos 80%.
+  - Ao fim do vídeo, a Academy para o player antes das sugestões de outros vídeos do YouTube.
+- Marca d'água com o nome e o código da pessoa **na moldura ao redor** do vídeo, não por cima dele.
 
-**Limites do YouTube (conhecidos e aceitos para a fase interna):**
+**Limites do YouTube:**
+- As regras do YouTube proíbem colocar qualquer coisa por cima do player dele (botões, camadas, marca d'água). Por isso, o título e o logotipo do YouTube continuam no vídeo, e clicar neles abre o YouTube. Dentro dessas regras, não dá para bloquear isso.
 - Quem tiver o link do vídeo não listado consegue assistir fora da Academy. Não dá para impedir 100% que alguém copie e repasse o link. O termo de confidencialidade (item 1) cobre isso.
 - O YouTube não impede programas de terceiros de baixar o vídeo.
+- **Pergunta em aberto:** aceitar esse limite na fase interna, ou já usar Vimeo ou Panda Video, que deixam esconder todos os links e só tocam o vídeo dentro da Academy?
 - **Para os cursos externos e pagos (futuro):** trocar para um serviço com bloqueio por domínio, em que o vídeo só toca dentro da Academy, e proteção contra download, como Panda Video ou Vimeo. A plataforma deve aceitar os dois tipos de link para essa troca não exigir refazer nada.
 
 ## Fase final: Liquid Glass (design)
