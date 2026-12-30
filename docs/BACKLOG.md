@@ -5,7 +5,7 @@
 ## Como funciona
 - Cada ideia ou ajuste das nossas conversas entra aqui como um item, com a data e o que foi pedido.
 - Quando algo ainda não estiver decidido, entra como **pergunta em aberto**, e não como tarefa.
-- Na liberação, a lista é revisada com o Gabriel e executada na ordem combinada.
+- Na liberação, a lista é revisada **linha a linha** com o Gabriel: o que entra, o que sai e a ordem. Só então é executada.
 
 ## Rumo da plataforma
 - **Hoje:** capacitação interna. Só entram colaboradores ativos no CRM, pelo menu Treinamentos, com o perfil do CRM (administrador, líder ou colaborador).
@@ -87,3 +87,25 @@ Esses conteúdos vão sendo ligados à jornada de cada pessoa.
 - Fazer o botão levar direto à primeira trilha obrigatória da Jornada inicial; sem trilha obrigatória, ao painel.
 
 **Pergunta em aberto:** o botão leva direto à primeira trilha, ou ao painel com a Jornada inicial em destaque?
+
+### 4. Pontos falados na ligação (30/12/2026) — confirmar na revisão linha a linha
+Registrados a pedido do Gabriel ("vai anotando"). Vieram da conversa por voz, então o texto exato deve ser confirmado na revisão.
+
+- **Logo da Vero Academy:** o Gabriel vai enviar o logo criado para a Vero Academy.
+  - Hoje o login e o menu mostram o logotipo completo da Vero com o nome "Academy" embaixo.
+  - Na execução: usar o logo novo no login e na plataforma, mantendo o nome "Vero Academy".
+- **Boas-vindas:** deixar claro o propósito: **aprender, praticar e executar**.
+  - Hoje a etapa "Boas-vindas" do primeiro acesso tem um texto genérico.
+- **Como usar, mais visual:** pensar em quem está entrando agora.
+  - Mostrar de forma simples:
+    - o acesso às trilhas e aos dados (painel e evolução);
+    - como fazer o reporte;
+    - as anotações;
+    - como fazer perguntas;
+    - como pedir suporte.
+  - Hoje a etapa "Como utilizar" tem 7 cartões só de texto (trilhas, apostilas, progresso, exercícios, anotações, feedbacks e suporte).
+- **Layout Liquid Glass:** depois, levar as telas para o modelo visual da Vero, o Liquid Glass. Isso muda o visual de todas as telas, então entra depois dos ajustes de conteúdo.
+  - **Pergunta em aberto:** qual é a referência do Liquid Glass (telas do CRM, um arquivo de design, um site)?
+
+### 5. Área de Início (30/12/2026)
+O Gabriel achou a área de Início interessante. Os detalhes do que mudar ou manter ficam para a próxima conversa.
