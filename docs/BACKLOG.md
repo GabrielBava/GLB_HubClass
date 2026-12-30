@@ -91,7 +91,7 @@ Esses conteúdos vão sendo ligados à jornada de cada pessoa.
 ### 4. Pontos falados na ligação (30/12/2026) — confirmar na revisão linha a linha
 Registrados a pedido do Gabriel ("vai anotando"). Vieram da conversa por voz, então o texto exato deve ser confirmado na revisão.
 
-- **Logo da Vero Academy:** o Gabriel vai enviar o logo criado para a Vero Academy.
+- **Logos:** o Gabriel vai enviar os logos, entre eles o da Vero Academy e o V da Vero. Usar cada um no lugar certo: login, menu, ícone da aba, telas do primeiro acesso e certificado.
   - Hoje o login e o menu mostram o logotipo completo da Vero com o nome "Academy" embaixo.
   - Na execução: usar o logo novo no login e na plataforma, mantendo o nome "Vero Academy".
 - **Boas-vindas:** deixar claro o propósito: **aprender, praticar e executar**.
@@ -108,4 +108,33 @@ Registrados a pedido do Gabriel ("vai anotando"). Vieram da conversa por voz, en
   - **Pergunta em aberto:** qual é a referência do Liquid Glass (telas do CRM, um arquivo de design, um site)?
 
 ### 5. Área de Início (30/12/2026)
-O Gabriel achou a área de Início interessante. Os detalhes do que mudar ou manter ficam para a próxima conversa.
+O Gabriel achou a área de Início bem interessante como está. Manter:
+- a evolução geral;
+- os prazos;
+- as avaliações;
+- as certificações.
+
+Ajustes, se houver, na revisão linha a linha.
+
+### 6. Modelo Vero de certificado (30/12/2026)
+**Pedido:** criar o modelo de certificado da Vero para as capacitações. É um modelo único; mudam só os dados de cada certificado:
+- o nome da pessoa;
+- a capacitação concluída;
+- a carga horária;
+- e dados parecidos, como data e código.
+
+**Como está hoje:**
+- O certificado é ligado à trilha e liberado trilha a trilha (opção "Com certificado").
+- A página do certificado é simples: logotipo, nome da pessoa, trilha, empresa, data de emissão e código, com um botão "Imprimir".
+- Não tem carga horária nem um layout próprio da Vero.
+
+**A fazer na execução:**
+- Desenhar o modelo Vero, com os logos enviados, e gerar o certificado em PDF pronto para baixar e imprimir.
+- Incluir a carga horária, informada na trilha ou calculada pelo tempo estimado dos conteúdos.
+- Criar uma página pública de conferência pelo código, para qualquer pessoa confirmar que o certificado é verdadeiro.
+- Permitir que o administrador veja e reemita os certificados.
+
+**Perguntas em aberto:**
+- Quem assina o certificado (nome e cargo)? Com assinatura em imagem?
+- A carga horária é informada à mão em cada trilha, ou calculada pelo tempo estimado?
+- Haverá certificado também para os cursos externos no futuro, com o mesmo modelo?
