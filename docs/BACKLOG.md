@@ -139,15 +139,23 @@ Ajustes, se houver, na revisão linha a linha.
 - A carga horária é informada à mão em cada trilha, ou calculada pelo tempo estimado?
 - Haverá certificado também para os cursos externos no futuro, com o mesmo modelo?
 
-### 7. Recomendações de leitura e Biblioteca, com "modelos" (30/12/2026)
-**Pedido:** manter as recomendações de leitura e a Biblioteca, e ter também "os modelos". O Gabriel vai experimentar a tela para entender melhor.
+### 7. Biblioteca: livros para ler e baixar (30/12/2026)
+**Pedido:**
+- A Biblioteca é onde o Gabriel posta livros para os colaboradores lerem.
+- Ali a pessoa pode ler na plataforma e também baixar.
+- A Biblioteca é **o único lugar com download**. As apostilas e os conteúdos das trilhas são só para ler na plataforma.
+- O bloco "Recomendações de leitura" do Início continua apontando para a Biblioteca.
 
 **Como está hoje:**
-- O Início tem o bloco "Recomendações de leitura", com um link para a Biblioteca.
 - A Biblioteca aceita livro, artigo, e-book, publicação, vídeo, podcast e link.
-- Não existe um tipo "modelo".
+- Cada item tem o tipo de licença: próprio, licenciado para distribuição interna, licença aberta ou só indicação, sem cópia hospedada.
+- Cada item tem a opção "permitir download", desligada por padrão.
+- Os conteúdos das trilhas também têm a opção "permitir download", desligada por padrão. O administrador pode ligar em cada conteúdo.
 
-**Pergunta em aberto:** o que são "os modelos"?
-- Modelos de documentos para baixar e usar no dia a dia (proposta, contrato, roteiro de abordagem, mensagens de WhatsApp, planilhas)?
-- Ou outra coisa?
-- Se forem documentos: entra o tipo "Modelo" na Biblioteca, com arquivo para baixar e um filtro próprio.
+**A fazer na execução:**
+- Tirar a opção de download dos conteúdos das trilhas, para que só a Biblioteca permita baixar.
+- Na Biblioteca, deixar o download ligado por padrão nos livros com arquivo próprio ou licenciado.
+- Quem baixar recebe o arquivo com a marca d'água individual (nome, código e data). Isso liga o download ao termo de confidencialidade do item 1.
+- Direitos autorais: livros de terceiros só com licença que permita a distribuição interna. Sem licença, o item fica como "só indicação" (link para comprar ou ler fora), sem arquivo.
+
+**Resolvido:** "os modelos" não são modelos de documentos. A Biblioteca é para livros.
