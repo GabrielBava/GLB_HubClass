@@ -139,23 +139,28 @@ Ajustes, se houver, na revisão linha a linha.
 - A carga horária é informada à mão em cada trilha, ou calculada pelo tempo estimado?
 - Haverá certificado também para os cursos externos no futuro, com o mesmo modelo?
 
-### 7. Biblioteca: livros para ler e baixar (30/12/2026)
-**Pedido:**
-- A Biblioteca é onde o Gabriel posta livros para os colaboradores lerem.
-- Ali a pessoa pode ler na plataforma e também baixar.
-- A Biblioteca é **o único lugar com download**. As apostilas e os conteúdos das trilhas são só para ler na plataforma.
+### 7. Biblioteca: dicas de leitura com link externo (30/12/2026, revisado no mesmo dia)
+**Pedido (versão final):**
+- A Biblioteca não guarda os livros. Cada livro vira uma **dica de leitura**:
+  - por que ler: o benefício e o que agrega no dia a dia de quem vende consórcio;
+  - os prós e os contras do livro;
+  - o **link externo** para baixar ou acessar.
+- Assim, a responsabilidade pelo arquivo fica fora da Vero Academy.
+- Com isso, **a plataforma não tem download em lugar nenhum**: as apostilas e os conteúdos das trilhas são só para ler na plataforma, e a Biblioteca só aponta para fora.
 - O bloco "Recomendações de leitura" do Início continua apontando para a Biblioteca.
 
 **Como está hoje:**
-- A Biblioteca aceita livro, artigo, e-book, publicação, vídeo, podcast e link.
-- Cada item tem o tipo de licença: próprio, licenciado para distribuição interna, licença aberta ou só indicação, sem cópia hospedada.
-- Cada item tem a opção "permitir download", desligada por padrão.
-- Os conteúdos das trilhas também têm a opção "permitir download", desligada por padrão. O administrador pode ligar em cada conteúdo.
+- Cada item da Biblioteca tem título, autor, categoria, tema, descrição, nível, tempo estimado, capa e link externo.
+- Cada item também pode ter um arquivo próprio, com a opção "permitir download".
+- Os conteúdos das trilhas também têm a opção "permitir download", desligada por padrão.
 
 **A fazer na execução:**
-- Tirar a opção de download dos conteúdos das trilhas, para que só a Biblioteca permita baixar.
-- Na Biblioteca, deixar o download ligado por padrão nos livros com arquivo próprio ou licenciado.
-- Quem baixar recebe o arquivo com a marca d'água individual (nome, código e data). Isso liga o download ao termo de confidencialidade do item 1.
-- Direitos autorais: livros de terceiros só com licença que permita a distribuição interna. Sem licença, o item fica como "só indicação" (link para comprar ou ler fora), sem arquivo.
+- Livros sempre como indicação, com link externo, sem arquivo hospedado na Biblioteca.
+- Campos próprios na dica de leitura, para todas ficarem no mesmo formato:
+  - "Por que ler" (benefício e o que agrega);
+  - "Prós";
+  - "Contras";
+  - o botão "Acessar o livro", que abre o link externo.
+- Tirar a opção de download dos conteúdos das trilhas.
 
-**Resolvido:** "os modelos" não são modelos de documentos. A Biblioteca é para livros.
+**Cuidado com os links:** usar só fontes legítimas: editora, loja (Amazon, Google Livros), o site do autor ou obras em domínio público. Link para cópia pirata não tira a responsabilidade da Vero; pelo contrário, ela passa a divulgar a cópia ilegal.
