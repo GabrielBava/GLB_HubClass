@@ -214,6 +214,16 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 
 **A fazer na execução:** nada na fase operacional. Os ajustes visuais ficam para a fase final (Liquid Glass). Na revisão linha a linha, confirmar se falta algo na página da trilha.
 
+### 10. Aviso de conteúdo em rascunho dentro de trilha publicada (30/12/2026, sugestão para decidir na revisão)
+**Situação vista pelo Gabriel:** a trilha de Consórcio aparece liberada para o especialista, mas sem a apostila. No administrador, ela aparece.
+
+**Por que acontece:** o colaborador só vê módulos e conteúdos **publicados**. O administrador vê também os rascunhos, com o selo "Rascunho", então as duas telas ficam diferentes sem aviso.
+
+**Sugestão:**
+- Avisar o administrador quando uma trilha publicada tiver módulo ou conteúdo em rascunho ou em revisão, com o atalho "Publicar".
+- Botão "Ver como colaborador" na trilha, para conferir o que o especialista enxerga.
+- Mostrar na lista do administrador quando a apostila ainda está "Na fila", "Processando" ou "Falhou".
+
 ## Fase final: Liquid Glass (design)
 **Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
 - Fica bem separado e é a última etapa, depois de a plataforma estar operacional.
