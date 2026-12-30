@@ -14,6 +14,10 @@
   - **Externo:** para a pessoa entender como funcionam os cursos, as trilhas e a capacitação. Cursos de vendas monetizados, com o termo próprio do comprador (item 1). Sem as indicações de livros.
 - **Por enquanto, tudo é só para o público interno.** Vamos liberando aos poucos.
 
+## Ordem de execução (30/12/2026)
+1. **Primeiro, a plataforma operacional:** tudo o que faz a Academy funcionar no dia a dia (itens 1 a 9, menos o visual).
+2. **Por último, o Liquid Glass:** a parte de design, separada e só no final. O Gabriel envia a referência depois.
+
 ## Pendências para colocar no ar (ações do Gabriel)
 - [x] Juntar o pedido do CRM (Treinamentos com login único). Juntado.
 - [ ] DNS: registro A `academy` na HostGator, com o mesmo IP do `whatsapp`.
@@ -107,8 +111,7 @@ Registrados a pedido do Gabriel ("vai anotando"). Vieram da conversa por voz, en
     - como fazer perguntas;
     - como pedir suporte.
   - Hoje a etapa "Como utilizar" tem 7 cartões só de texto (trilhas, apostilas, progresso, exercícios, anotações, feedbacks e suporte).
-- **Layout Liquid Glass:** depois, levar as telas para o modelo visual da Vero, o Liquid Glass. Isso muda o visual de todas as telas, então entra depois dos ajustes de conteúdo.
-  - **Pergunta em aberto:** qual é a referência do Liquid Glass (telas do CRM, um arquivo de design, um site)?
+- **Layout Liquid Glass:** foi para a fase final, separada (ver "Fase final: Liquid Glass").
 
 ### 5. Área de Início (30/12/2026)
 O Gabriel achou a área de Início bem interessante como está. Manter:
@@ -194,7 +197,7 @@ Ajustes, se houver, na revisão linha a linha.
 - Criar as 5 áreas com ícone e cor próprios.
 - Criar o estado "Em breve" para a área: aparece só com o nome, um cadeado e o selo "Em breve", e não abre.
 - Melhorar o layout dos cartões das áreas e dos temas dentro de cada área.
-- Quando o Liquid Glass entrar (item 4), aplicar também aqui.
+- O visual final das áreas entra na fase final (Liquid Glass).
 
 **Resolvido:** a área bloqueada mostra só o nome e o selo "Em breve", sem prévia das trilhas.
 
@@ -209,4 +212,11 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 
 **Como está hoje:** a página da trilha já mostra a carga estimada, a lista de módulos (com o progresso, o tempo e o motivo do bloqueio, quando houver) e os objetivos.
 
-**A fazer na execução:** só ajustes visuais junto do Liquid Glass (item 4). Na revisão linha a linha, confirmar se falta algo na página da trilha.
+**A fazer na execução:** nada na fase operacional. Os ajustes visuais ficam para a fase final (Liquid Glass). Na revisão linha a linha, confirmar se falta algo na página da trilha.
+
+
+## Fase final: Liquid Glass (design)
+**Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
+- Fica bem separado e é a última etapa, depois de a plataforma estar operacional.
+- O Gabriel envia a referência depois.
+- Entram aqui os ajustes visuais citados nos itens 8 (áreas e temas) e 9 (página da trilha).
