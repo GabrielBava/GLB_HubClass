@@ -192,11 +192,11 @@ Ajustes, se houver, na revisão linha a linha.
 
 **A fazer na execução:**
 - Criar as 5 áreas com ícone e cor próprios.
-- Criar o estado "Em breve" para a área: aparece com um cadeado e o selo "Em breve", e não abre.
+- Criar o estado "Em breve" para a área: aparece só com o nome, um cadeado e o selo "Em breve", e não abre.
 - Melhorar o layout dos cartões das áreas e dos temas dentro de cada área.
 - Quando o Liquid Glass entrar (item 4), aplicar também aqui.
 
-**Pergunta em aberto:** a área bloqueada mostra só o nome e o "Em breve", ou também uma prévia do que vai ter (por exemplo, os nomes das trilhas futuras)?
+**Resolvido:** a área bloqueada mostra só o nome e o selo "Em breve", sem prévia das trilhas.
 
 ### 9. Catálogo de trilhas: manter (30/12/2026)
 O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e organiza bem:
