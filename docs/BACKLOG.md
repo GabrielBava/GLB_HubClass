@@ -99,6 +99,7 @@ Esses conteúdos vão sendo ligados à jornada de cada pessoa.
 Registrados a pedido do Gabriel ("vai anotando"). Vieram da conversa por voz, então o texto exato deve ser confirmado na revisão.
 
 - **Logos:** o Gabriel vai enviar os logos, entre eles o da Vero Academy e o V da Vero. Usar cada um no lugar certo: login, menu, ícone da aba, telas do primeiro acesso e certificado.
+  - Com o logo da Vero Academy, **só o logo aparece**: sai o texto "Academy" que hoje fica embaixo do logotipo da Vero, no menu e no login.
   - Hoje o login e o menu mostram o logotipo completo da Vero com o nome "Academy" embaixo.
   - Na execução: usar o logo novo no login e na plataforma, mantendo o nome "Vero Academy".
 - **Boas-vindas:** deixar claro o propósito: **aprender, praticar e executar**.
@@ -224,7 +225,7 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 - Botão "Ver como colaborador" na trilha, para conferir o que o especialista enxerga.
 - Mostrar na lista do administrador quando a apostila ainda está "Na fila", "Processando" ou "Falhou".
 
-### 11. Leitor de apostilas em PDF: sumário à esquerda e rolagem contínua (30/12/2026)
+### 11. Leitor de apostilas em PDF: sumário à esquerda e rolagem contínua (30/12/2026, validado pelo Gabriel)
 **Pedido:** dentro do módulo, a apostila em PDF tem que funcionar como um livro online. O objetivo é treinar as pessoas a ler, anotar e fazer.
 - **Sumário à esquerda:** mostra o que vai ser falado e o que tem em cada página, para a pessoa se localizar antes e depois do ponto em que está.
 - **Seletor de página:** de 1 até a última, para ir direto à página escolhida (por exemplo, a 8).
@@ -288,11 +289,31 @@ O Gabriel gostou do Catálogo de trilhas e quer manter. Ele ajuda no estudo e or
 - As regras do YouTube proíbem colocar qualquer coisa por cima do player dele (botões, camadas, marca d'água). Por isso, o título e o logotipo do YouTube continuam no vídeo, e clicar neles abre o YouTube. Dentro dessas regras, não dá para bloquear isso.
 - Quem tiver o link do vídeo não listado consegue assistir fora da Academy. Não dá para impedir 100% que alguém copie e repasse o link. O termo de confidencialidade (item 1) cobre isso.
 - O YouTube não impede programas de terceiros de baixar o vídeo.
-- **Pergunta em aberto:** aceitar esse limite na fase interna, ou já usar Vimeo ou Panda Video, que deixam esconder todos os links e só tocam o vídeo dentro da Academy?
+- **Resolvido (30/12/2026):** na fase interna, segue o YouTube, aceitando esse limite.
 - **Para os cursos externos e pagos (futuro):** trocar para um serviço com bloqueio por domínio, em que o vídeo só toca dentro da Academy, e proteção contra download, como Panda Video ou Vimeo. A plataforma deve aceitar os dois tipos de link para essa troca não exigir refazer nada.
+
+### 13. Menu lateral e barra do topo (30/12/2026)
+**Pedido:**
+- **No alto do menu lateral:** quem está logado (foto ou iniciais, nome e perfil).
+- **Dentro do menu lateral:** "Ajuda e suporte".
+- **Canto superior direito:** só dois ícones, sem texto:
+  - as notificações;
+  - um botão de tema claro ou escuro, com ícone de sol ou lua.
+- **Sai** o seletor com as palavras "Claro | Escuro".
+
+**Como está hoje:**
+- No topo, à direita: o seletor "Claro | Escuro" (com texto), o sino de notificações e o menu da pessoa (foto, nome, Ajuda e Sair).
+- "Ajuda e suporte" fica no rodapé do menu lateral.
+
+**A fazer na execução:**
+- Levar a pessoa logada para o alto do menu lateral, com as opções da conta e o "Sair".
+- Deixar "Ajuda e suporte" no menu.
+- No topo, só o sino e o ícone de tema. O ícone troca na hora entre claro e escuro.
+- Fazer o mesmo no celular, dentro do menu que abre pelo botão.
 
 ## Fase final: Liquid Glass (design)
 **Pedido:** levar todas as telas para o modelo visual da Vero, o Liquid Glass.
 - Fica bem separado e é a última etapa, depois de a plataforma estar operacional.
 - O Gabriel envia a referência depois.
 - Entram aqui os ajustes visuais citados nos itens 8 (áreas e temas) e 9 (página da trilha).
+- **Refatoração visual total** nessa fase, mantendo os temas claro e escuro, que o Gabriel considera ideais.
