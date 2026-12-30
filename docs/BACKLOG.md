@@ -9,7 +9,10 @@
 
 ## Rumo da plataforma
 - **Hoje:** capacitação interna. Só entram colaboradores ativos no CRM, pelo menu Treinamentos, com o perfil do CRM (administrador, líder ou colaborador).
-- **Futuro:** capacitação também para o público externo.
+- **Futuro:** capacitação também para o público externo, com acessos separados (30/12/2026):
+  - **Interno (colaboradores):** acesso completo à capacitação, à Biblioteca e aos conteúdos da Vero.
+  - **Externo:** para a pessoa entender como funcionam os cursos, as trilhas e a capacitação. Cursos de vendas monetizados, com o termo próprio do comprador (item 1). Sem as indicações de livros.
+- **Por enquanto, tudo é só para o público interno.** Vamos liberando aos poucos.
 
 ## Pendências para colocar no ar (ações do Gabriel)
 - [x] Juntar o pedido do CRM (Treinamentos com login único). Juntado.
@@ -148,6 +151,7 @@ Ajustes, se houver, na revisão linha a linha.
 - Assim, a responsabilidade pelo arquivo fica fora da Vero Academy.
 - Com isso, **a plataforma não tem download em lugar nenhum**: as apostilas e os conteúdos das trilhas são só para ler na plataforma, e a Biblioteca só aponta para fora.
 - O bloco "Recomendações de leitura" do Início continua apontando para a Biblioteca.
+- As indicações de livros são **só para colaboradores internos**. O público externo, no futuro, não vê a Biblioteca.
 
 **Como está hoje:**
 - Cada item da Biblioteca tem título, autor, categoria, tema, descrição, nível, tempo estimado, capa e link externo.
@@ -164,3 +168,32 @@ Ajustes, se houver, na revisão linha a linha.
 - Tirar a opção de download dos conteúdos das trilhas.
 
 **Cuidado com os links:** usar só fontes legítimas: editora, loja (Amazon, Google Livros), o site do autor ou obras em domínio público. Link para cópia pirata não tira a responsabilidade da Vero; pelo contrário, ela passa a divulgar a cópia ilegal.
+
+### 8. Áreas de conhecimento: 5 áreas, 2 abertas agora (30/12/2026)
+**Pedido:**
+- O Gabriel gostou das Áreas de conhecimento. Dá para melhorar o layout dos temas.
+- As áreas, nesta ordem de liberação:
+
+  | Área | Agora |
+  | --- | --- |
+  | Institucional | aberta, com os primeiros treinamentos |
+  | Consórcio | aberta, com os primeiros treinamentos |
+  | Seguros | aparece na tela, bloqueada |
+  | Planejamento | aparece na tela, bloqueada |
+  | Investimentos | aparece na tela, bloqueada |
+
+- As áreas bloqueadas aparecem na tela, para mostrar o que vem por aí, mas não abrem. Elas serão liberadas aos poucos.
+- Tudo só para o público interno, por enquanto.
+
+**Como está hoje:**
+- As áreas têm nome, descrição, ícone, cor, ordem e a opção "visível" (aparece ou some).
+- Não existe o estado "aparece, mas bloqueada".
+- Os dados de demonstração têm outras áreas e precisam ser trocados por estas 5.
+
+**A fazer na execução:**
+- Criar as 5 áreas com ícone e cor próprios.
+- Criar o estado "Em breve" para a área: aparece com um cadeado e o selo "Em breve", e não abre.
+- Melhorar o layout dos cartões das áreas e dos temas dentro de cada área.
+- Quando o Liquid Glass entrar (item 4), aplicar também aqui.
+
+**Pergunta em aberto:** a área bloqueada mostra só o nome e o "Em breve", ou também uma prévia do que vai ter (por exemplo, os nomes das trilhas futuras)?
