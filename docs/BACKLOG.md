@@ -20,4 +20,70 @@
 - [ ] Testar: saúde, entrada pelo Treinamentos, "Atualizar do CRM" e janela anônima.
 
 ## Itens das conversas
-_Nenhum ainda._
+
+### 1. Confidencialidade e LGPD reforçadas (30/12/2026)
+**Pedido:** um processo forte de LGPD e confidencialidade. A pessoa se compromete, de forma registrada, que as informações da plataforma ficam privadas, sem distribuição, repasse ou comercialização.
+- **Agora:** especialistas (colaboradores internos).
+- **Futuro:** quem comprar os cursos de vendas da Vero também não pode revender nem repassar o conteúdo.
+
+**O que já existe (ponto de partida):**
+- Termos versionados ("Termos de uso, confidencialidade e aviso de privacidade"), com aceite registrado: data, IP cifrado e navegador.
+- Uma versão nova pede um novo aceite.
+- O aceite só bloqueia os conteúdos quando o primeiro acesso está como obrigatório nas configurações.
+- Marca d'água individual (nome, código e data) nas páginas das apostilas.
+- Desligamento com o histórico guardado e anonimização da conta.
+
+**A fazer na execução:**
+- Deixar o aceite dos termos sempre obrigatório para entrar nos conteúdos, sem depender da configuração do primeiro acesso.
+- Reescrever o termo com cláusulas explícitas:
+  - uso só para estudo e trabalho na Vero;
+  - proibição de copiar, gravar, fotografar, repassar, publicar, revender ou comercializar;
+  - vale também depois do desligamento;
+  - consequências do descumprimento.
+- Fazer o aceite ativo: marcações específicas (ex.: "não vou distribuir nem comercializar"), e não só um botão de ciência.
+- Separar em dois documentos:
+  - o termo de confidencialidade;
+  - o aviso de privacidade da LGPD, com os dados tratados, a finalidade, a base legal, o prazo de guarda, os direitos do titular e o contato do encarregado.
+- Comprovante do aceite: o administrador consulta e exporta quem aceitou, qual versão e quando.
+- Futuro (externos): um termo próprio do comprador, com licença pessoal e intransferível, aceito junto da compra.
+- Não prometer bloqueio total de prints: a plataforma desencoraja e identifica a origem (marca d'água); o termo cobre a parte legal.
+
+**Perguntas em aberto:**
+- O texto vem do jurídico da Vero, ou eu escrevo uma primeira versão para o advogado revisar?
+- Quem é o encarregado de dados (DPO) da Vero, para constar no aviso de privacidade?
+- Por quanto tempo guardar os dados de quem é desligado?
+
+### 2. Jornada inicial do especialista (30/12/2026)
+**Pedido:** no primeiro acesso, a "Minha jornada" vira a **Jornada inicial**:
+- com as trilhas **obrigatórias** e as **recomendadas**;
+- com uma explicação na tela de como funciona e do passo a passo;
+- com o lado institucional: a empresa, como funciona, os processos e o simulador.
+
+Esses conteúdos vão sendo ligados à jornada de cada pessoa.
+
+**O que já existe (ponto de partida):**
+- Primeiro acesso em etapas, com a "Minha jornada" listando as trilhas obrigatórias (atribuídas) e as recomendadas (pelo cargo).
+- Painel com as obrigatórias pendentes, a próxima atividade recomendada e o botão "Continuar de onde parei".
+
+**A fazer na execução:**
+- Renomear para "Jornada inicial" e explicar o passo a passo na própria tela, pensando em quem está entrando agora.
+- Montar a jornada institucional (empresa, como funciona, processos, simulador) como trilha obrigatória para todos.
+- Ligar as jornadas ao perfil, à equipe e ao cargo que vêm do CRM, para cada pessoa receber a sua jornada sozinha.
+
+**Perguntas em aberto:**
+- Quais trilhas entram como obrigatórias para todos e quais variam por cargo ou equipe?
+- Existe prazo para concluir a jornada inicial (ex.: 30 dias)? O líder deve ser avisado de quem está atrasado?
+
+### 3. Última tela do primeiro acesso: "Tudo pronto" com o V da Vero (30/12/2026)
+**Pedido:** a última tela, "Tudo pronto", mostra o símbolo da Vero (só o V) e leva a pessoa para a capacitação.
+
+**Como está hoje:**
+- Ícone de foguete, o título "Tudo pronto!" e o botão "Iniciar minha capacitação".
+- O botão leva ao painel inicial.
+- A Academy tem só o logotipo completo da Vero, sem o V separado.
+
+**A fazer na execução:**
+- Trocar o foguete pelo V da Vero, usando o arquivo que o Gabriel vai enviar.
+- Fazer o botão levar direto à primeira trilha obrigatória da Jornada inicial; sem trilha obrigatória, ao painel.
+
+**Pergunta em aberto:** o botão leva direto à primeira trilha, ou ao painel com a Jornada inicial em destaque?
